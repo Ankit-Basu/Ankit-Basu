@@ -292,8 +292,8 @@ def build_chapter(i, d):
 
     # columns swap every chapter
     ww = 514
-    wx = 46 if flip else W - 46 - ww
-    x0 = (46 + ww + 50) if flip else 52
+    wx = PAD if flip else W - PAD - ww
+    x0 = (PAD + ww + 50) if flip else PAD
 
     # kicker: an amber diamond and the chapter's label - the big outlined
     # number below already says which chapter this is

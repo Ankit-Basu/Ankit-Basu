@@ -153,7 +153,7 @@ def build_hero(d):
     the right a live `neofetch` window."""
     s = "h"
     H = 580
-    x0 = 56
+    x0 = PAD
     tc = int(d.get("total_contributions") or 0)
     lvl = max(1, tc // 100)
     tier = next(t for c, t in TIERS if tc >= c)
@@ -203,7 +203,7 @@ def build_hero(d):
 
     # -- neofetch window
     nx = 640
-    nf, ncss = _neofetch(s, d, nx, 76, W - 46 - nx, 452)
+    nf, ncss = _neofetch(s, d, nx, 76, W - PAD - nx, 452)
     css.append(ncss)
     body.append(f'<g class="ev2">{nf}</g>')
 

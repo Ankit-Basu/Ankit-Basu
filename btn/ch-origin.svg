@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 121 43" width="121" height="43" role="img">
-<style>text{font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace}</style>
-<path d="M8.5 1.5H112.5A7 7 0 0 1 119.5 8.5V34.5A7 7 0 0 1 112.5 41.5H8.5A7 7 0 0 1 1.5 34.5V8.5A7 7 0 0 1 8.5 1.5Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
-<text x="23.5" y="26.1" text-anchor="middle" font-size="13" font-weight="700" fill="#ffb020">01</text>
-<rect x="43.5" y="12.5" width="1" height="18" fill="#ffffff" opacity="0.14"/>
-<text x="55.5" y="26.0" font-size="12.5" font-weight="700" fill="#ececec" letter-spacing="1.4" textLength="52.0" lengthAdjust="spacing">ORIGIN</text>
-</svg>

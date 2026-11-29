@@ -146,6 +146,7 @@ BASE_CSS = """
     .sans { font-family:SANS_; }
     .disp { font-family:DISP_; font-weight:800; }
     text { font-family:SANS_; }
+    @media (prefers-color-scheme: dark) { .ground { fill-opacity:0; } }
     @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
     @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
@@ -201,12 +202,14 @@ def lighten(hexcol, amt=0.42):
 
 # ---------------------------------------------------------------- pieces
 def frame(scope, w, h, blobs=None, grid=True, vignette=True):
-    """The panel ground, in GitHub's own page colour with no border and no
-    texture, so on the dark theme a panel has no visible edge at all and the
-    README reads as one surface. The rounded corners only show on the light
-    theme, where they make each panel a deliberate card. grid / blobs /
-    vignette are accepted and ignored."""
-    return '<rect width="%s" height="%s" rx="16" fill="%s"/>' % (w, h, BG0)
+    """The panel ground. GitHub's dark themes don't share one background
+    (default #0d1117, high contrast #010409, ...), so no single fill can be
+    seamless on all of them. Instead the ground turns transparent under a dark
+    colour scheme and the visitor's own page shows through - no edge, on any
+    dark theme. Under a light scheme it stays a solid dark card with rounded
+    corners, because the light text needs it. grid / blobs / vignette are
+    accepted and ignored."""
+    return '<rect class="ground" width="%s" height="%s" rx="16" fill="%s"/>' % (w, h, BG0)
 
 
 def grain(scope, w, h):

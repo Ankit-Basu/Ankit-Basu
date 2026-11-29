@@ -15,6 +15,7 @@ from design import (INK, DIM, FAINT, SIG, LIME, RAMP, BG1,
                     esc, page, section_header, uid, ev, mix)
 
 HW = 600
+PAD = 46   # the margin every panel shares
 
 
 def fmt(n):
@@ -36,7 +37,7 @@ def build_radar(d):
            ".hand{animation:sweep2 9s linear infinite;transform-origin:%.0fpx %.0fpx}"
            "@keyframes core{0%%,100%%{opacity:.55}50%%{opacity:1}}.core{animation:core 2.6s ease-in-out infinite}"
            % (cx, cy))
-    body = [section_header(s, 34, 56, "YEAR RADAR", "365 days, one sweep")]
+    body = [section_header(s, PAD, 56, "YEAR RADAR", "365 days, one sweep")]
     # guide rings
     for rr_ in (r0, (r0 + rmax) / 2, rmax):
         body.append(f'<circle cx="{cx}" cy="{cy}" r="{rr_:.0f}" fill="none" stroke="#ffffff" stroke-opacity="0.06"/>')
@@ -93,7 +94,7 @@ def build_orbit(d):
     tot = sum(v["size"] for _, v in langs) or 1
     cx, cy = 400, 250
     css = []
-    body = [section_header(s, 34, 56, "LANGUAGE ORBIT", "What the code is made of")]
+    body = [section_header(s, PAD, 56, "LANGUAGE ORBIT", "What the code is made of")]
     # core
     body.append(f'<circle cx="{cx}" cy="{cy}" r="26" fill="{SIG}" fill-opacity="0.12" stroke="{SIG}" stroke-opacity="0.5"/>'
                 f'<text class="mono" x="{cx}" y="{cy + 4}" text-anchor="middle" font-size="9" font-weight="700" '
@@ -127,7 +128,7 @@ def build_orbit(d):
         share = 100.0 * meta["size"] / tot
         col = mix(SIG, "#5a5a5a", k / 6.0) if k else SIG
         y = 120 + k * 40
-        body.append(f'<g class="{ev(2 + k)}"><circle cx="40" cy="{y - 4}" r="5" fill="{col}"/>'
-                    f'<text x="54" y="{y}" font-size="13" font-weight="600" fill="{INK}">{esc(name)}</text>'
-                    f'<text class="mono" x="54" y="{y + 16}" font-size="10" fill="{DIM}">{share:.1f}%</text></g>')
+        body.append(f'<g class="{ev(2 + k)}"><circle cx="{PAD + 6}" cy="{y - 4}" r="5" fill="{col}"/>'
+                    f'<text x="{PAD + 20}" y="{y}" font-size="13" font-weight="600" fill="{INK}">{esc(name)}</text>'
+                    f'<text class="mono" x="{PAD + 20}" y="{y + 16}" font-size="10" fill="{DIM}">{share:.1f}%</text></g>')
     return page(s, HW, H, "\n    ".join(css), "\n  ".join(body), None)

@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 105 43" width="105" height="43" role="img">
-<style>text{font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace}.nd{animation:nd 2.4s cubic-bezier(.45,0,.25,1) infinite}@keyframes nd{0%,55%,100%{transform:none}75%{transform:translateX(3px)}}@keyframes beam{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}.bm{animation:beam 4.5s linear -0.14s infinite}</style>
-<path d="M8.5 1.5H96.5A7 7 0 0 1 103.5 8.5V34.5A7 7 0 0 1 96.5 41.5H8.5A7 7 0 0 1 1.5 34.5V8.5A7 7 0 0 1 8.5 1.5Z" fill="#ffb020"/>
-<text x="17.5" y="26.0" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#050505" textLength="52.0" lengthAdjust="spacing">ORIGIN</text>
-<g class="nd"><path d="M78.5 16.5l5 5-5 5" fill="none" stroke="#050505" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
-</svg>

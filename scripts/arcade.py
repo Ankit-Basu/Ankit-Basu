@@ -70,7 +70,7 @@ def build_companion(d):
     H = 400
     mood, line, col = _mood(d)
     px = 11  # one sprite cell
-    sx, sy = 46, 118
+    sx, sy = PAD, 118
     css = """
     @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}55%{transform:translateY(-16px)}}
     @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -106,7 +106,7 @@ def build_companion(d):
                     for c, r in face["mouth"])
 
     gw = 16 * px
-    body = [section_header(s, 34, 56, "COMPANION", "Meet BYTE", MINT)]
+    body = [section_header(s, PAD, 56, "COMPANION", "Meet BYTE", MINT)]
     body.append(f'<ellipse cx="{sx + gw / 2}" cy="{sy + 15 * px + 16}" rx="{gw * 0.42}" ry="8" fill="{PURPLE}" '
                 f'style="animation:shad {"1.1s" if mood == "hyped" else "2.4s"} ease-in-out infinite;'
                 f'transform-origin:{sx + gw / 2}px {sy + 15 * px + 16}px"/>')
@@ -148,7 +148,7 @@ def build_companion(d):
                     f'<text class="sans" x="{x + 12}" y="266" font-size="22" font-weight="800" '
                     f'fill="{INK}">{esc(val)}</text></g>')
 
-    st, _ = sticker(34, H - 70, "BYTE · LVL %d COMPANION" % max(1, int(d.get("longest") or 0) // 10),
+    st, _ = sticker(PAD, H - 70, "BYTE · LVL %d COMPANION" % max(1, int(d.get("longest") or 0) // 10),
                     MINT, ROSE, fs=9.6, h=24, off=3)
     body.append(f'<g class="ev5">{st}</g>')
     blobs = [(150, 220, 200, MINT, 0.22, "drift"), (460, 160, 200, ROSE, 0.2, "drift2")]
@@ -179,20 +179,20 @@ def build_ticker(d):
     .ma{animation:ma 2.6s cubic-bezier(.45,.05,.35,1)}
     @keyframes live{0%,100%{opacity:1}50%{opacity:.2}}
     """
-    body = [section_header(s, 34, 56, "MARKET", "$ANKIT · commits, as candles", CREAM)]
-    body.append(f'<text class="sans ev1" x="34" y="132" font-size="34" font-weight="800" fill="{INK}" '
+    body = [section_header(s, PAD, 56, "MARKET", "$ANKIT · commits, as candles", CREAM)]
+    body.append(f'<text class="sans ev1" x="{PAD}" y="132" font-size="34" font-weight="800" fill="{INK}" '
                 f'letter-spacing="-1">{fmt(this7)}</text>')
-    body.append(f'<text class="mono ev1" x="{34 + len(fmt(this7)) * 20 + 14}" y="130" font-size="13" '
+    body.append(f'<text class="mono ev1" x="{PAD + len(fmt(this7)) * 20 + 14}" y="130" font-size="13" '
                 f'font-weight="700" fill="{tcol}">{"&#9650;" if up else "&#9660;"} {abs(chg):.0f}%</text>')
-    body.append(f'<text class="mono ev1" x="34" y="150" font-size="9.4" letter-spacing="1.4" fill="{DIM}">'
+    body.append(f'<text class="mono ev1" x="{PAD}" y="150" font-size="9.4" letter-spacing="1.4" fill="{DIM}">'
                 f'CONTRIBUTIONS THIS WEEK VS LAST</text>')
-    body.append(f'<g class="ev1"><circle cx="{HW - 120}" cy="125" r="4" fill="{ROSE}" '
+    body.append(f'<g class="ev1"><circle cx="{HW - PAD - 86}" cy="125" r="4" fill="{ROSE}" '
                 f'style="animation:live 1.4s steps(1) infinite"/>'
-                f'<text class="mono" x="{HW - 108}" y="129" font-size="10" letter-spacing="1.6" fill="{ROSE}" '
+                f'<text class="mono" x="{HW - PAD - 74}" y="129" font-size="10" letter-spacing="1.6" fill="{ROSE}" '
                 f'font-weight="700">LIVE &#183; 26W</text></g>')
 
-    x0, x1, y0, y1 = 40, HW - 40, 170, 316
-    body.append(card(s, 24, 160, HW - 48, 168, r=14, tint=PURPLE, tint_op=0.14, shadow=False))
+    x0, x1, y0, y1 = PAD + 16, HW - PAD - 16, 170, 316
+    body.append(card(s, PAD, 160, HW - 2 * PAD, 168, r=14, tint=PURPLE, tint_op=0.14, shadow=False))
     for g in range(4):
         y = y0 + 8 + g * (y1 - y0 - 8) / 3
         body.append(f'<rect x="{x0}" y="{y:.0f}" width="{x1 - x0}" height="1" fill="#ffffff" opacity="0.06"/>')
@@ -326,14 +326,19 @@ def build_marquee(flip=False):
                 f'letter-spacing="2.4" textLength="{L:.1f}" lengthAdjust="spacing" xml:space="preserve">'
                 f'{"".join(spans)}</text>')
 
-    fade = "mf_" + s
-    body = [f'<rect x="0" y="14" width="{W}" height="1" fill="#ffffff" opacity="0.08"/>',
-            f'<rect x="0" y="{H - 15}" width="{W}" height="1" fill="#ffffff" opacity="0.08"/>',
-            f'<g style="animation:{anim} {len(unit_txt) * 0.32:.0f}s linear infinite">{copy(0)}{copy(L)}</g>',
-            f'<linearGradient id="{fade}" x1="0" y1="0" x2="1" y2="0">'
-            f'<stop offset="0" stop-color="{BG0}"/><stop offset="0.12" stop-color="{BG0}" stop-opacity="0"/>'
-            f'<stop offset="0.88" stop-color="{BG0}" stop-opacity="0"/><stop offset="1" stop-color="{BG0}"/>'
-            f'</linearGradient><rect width="{W}" height="{H}" fill="url(#{fade})"/>']
+    # The edges fade through a luminance mask rather than by painting a
+    # background colour over them, so the fade is truly transparent and
+    # works on whatever page colour the visitor's theme uses.
+    fg, fm = "mg_" + s, "mm_" + s
+    body = [f'<linearGradient id="{fg}" x1="0" y1="0" x2="1" y2="0">'
+            f'<stop offset="0" stop-color="#000"/><stop offset="0.12" stop-color="#fff"/>'
+            f'<stop offset="0.88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<mask id="{fm}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+            f'<rect width="{W}" height="{H}" fill="url(#{fg})"/></mask>',
+            f'<g mask="url(#{fm})">'
+            f'<rect x="0" y="14" width="{W}" height="1" fill="#ffffff" opacity="0.08"/>'
+            f'<rect x="0" y="{H - 15}" width="{W}" height="1" fill="#ffffff" opacity="0.08"/>'
+            f'<g style="animation:{anim} {len(unit_txt) * 0.32:.0f}s linear infinite">{copy(0)}{copy(L)}</g></g>']
     return page(s, W, H, css, "\n  ".join(body), None, grid=False)
 
 
@@ -378,11 +383,13 @@ def build_credits(d):
                             f'letter-spacing="2.6" fill="{[CREAM, ROSE, MINT, VIOLET][j % 4]}">{esc(role)}</text>'
                             f'<text class="sans" x="{wx + ww / 2}" y="{y + 21}" text-anchor="middle" font-size="15" '
                             f'font-weight="700" fill="{INK}">{esc(name)}</text>')
-    body.append(f'<g clip-path="url(#{clip})"><g class="roll">{"".join(col_rows)}</g></g>')
-    fade = "fd_" + s
-    body.append(f'<linearGradient id="{fade}" x1="0" y1="0" x2="0" y2="1">'
-                f'<stop offset="0" stop-color="{BG0}"/><stop offset="0.2" stop-color="{BG0}" stop-opacity="0"/>'
-                f'<stop offset="0.8" stop-color="{BG0}" stop-opacity="0"/><stop offset="1" stop-color="{BG0}"/>'
-                f'</linearGradient><rect x="{wx + 2}" y="{wy + 2}" width="{ww - 4}" height="{wh - 4}" rx="16" '
-                f'fill="url(#{fade})"/>')
+    # the roll fades in and out through a luminance mask - transparent, so it
+    # never paints a band of the wrong colour over the card
+    fg, fm = "fg_" + s, "fm_" + s
+    body.append(f'<linearGradient id="{fg}" x1="0" y1="0" x2="0" y2="1">'
+                f'<stop offset="0" stop-color="#000"/><stop offset="0.2" stop-color="#fff"/>'
+                f'<stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+                f'<mask id="{fm}" maskUnits="userSpaceOnUse" x="{wx}" y="{wy}" width="{ww}" height="{wh}">'
+                f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" fill="url(#{fg})"/></mask>')
+    body.append(f'<g clip-path="url(#{clip})" mask="url(#{fm})"><g class="roll">{"".join(col_rows)}</g></g>')
     return page(s, W, H, css, "\n  ".join(body), None, use_particles=14)
