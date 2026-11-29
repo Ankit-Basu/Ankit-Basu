@@ -24,7 +24,7 @@ import xml.dom.minidom
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PANELS = ["banner", "hud", "skilltree", "boss", "marquee", "marquee2", "credits", "chapter1", "chapter2", "chapter3", "chapter4", "chapter5",
-          "chapter6", "timeline", "loadout", "projects", "stats", "city", "companion", "ticker", "votes",
+          "chapter6", "timeline", "loadout", "projects", "stats", "city", "companion", "ticker", "radar", "orbit", "votes",
           "trophies", "questlog", "footer"]
 
 

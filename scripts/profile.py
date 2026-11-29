@@ -11,6 +11,10 @@ NAME = "ANKIT BASU"
 ROLE = "SOFTWARE ARCHITECT  ×  AI RESEARCHER"
 TAGLINE = "Full-Stack Systems · Computer Vision & Deep Learning · Cloud DevOps"
 STATUS = "OPEN TO SWE / AI ENGINEERING ROLES"
+# the meta line under the name, as on ankitbasu.vercel.app
+META = "B.Tech CSE @ LPU · 9.2 CGPA · Adobe India & SIH ’25 finalist · 500+ DSA"
+# what `ls ~/shipped` prints in the hero terminal
+SHIPPED = ["sheshield", "vyapaar", "hirehearsal", "bookmycampus", "timedink", "+7"]
 LOCATION = "Jalandhar, Punjab · India"
 
 GITHUB = "Ankit-Basu"
@@ -28,7 +32,7 @@ HERO_CHIPS = ["JAVA", "PYTHON", "REACT", "NODE.JS", "PYTORCH", "DOCKER", "AWS"]
 # (value, label, sublabel, ring %, accent, icon)
 CREDS = [
     ("9.2", "CGPA", "B.Tech CSE · ISC 95% · ICSE 97%", 92, CREAM, "cap"),
-    ("400+", "DSA SOLVED", "LeetCode · GFG · Codeforces", 80, MINT, "code"),
+    ("500+", "DSA SOLVED", "LeetCode · GFG · Codeforces", 80, MINT, "code"),
     ("1590", "LEETCODE", "Top 25% globally", 72, ROSE, "pulse"),
     ("5+", "HACKATHON WINS", "National & university podiums", 85, VIOLET, "trophy"),
 ]
@@ -142,7 +146,7 @@ CHAPTERS = [
 # (when, title, line 1, line 2, accent)
 TIMELINE = [
     ("SEP 2023", "Player spawned", "Created this GitHub account.", "Level 1, no gear, big ideas.", CREAM),
-    ("SEP 2024", "The grind begins", "LeetCode and CP drills:", "400+ problems and counting.", MINT),
+    ("SEP 2024", "The grind begins", "LeetCode and CP drills:", "500+ problems and counting.", MINT),
     ("MAR 2025", "SheShield", "A women's safety platform that", "now has 20 stars and an APK.", ROSE),
     ("JUL 2025", "Hackathon season", "AlgoTrail visualiser and the", "Adobe Hackathon PDF engine.", VIOLET),
     ("NOV 2025", "GridSense", "A 3D smart-grid digital twin", "with ML forecasting.", CREAM),
@@ -157,7 +161,7 @@ TIMELINE = [
 # icon, title, sub, value, unit, accent
 TROPHIES = [
     ("medal", "Hackathon Wins", "National & university podiums", "5+", "WINS", CREAM),
-    ("code", "DSA Mastery", "400+ problems · top 25%", "1590", "LC RATING", MINT),
+    ("code", "DSA Mastery", "500+ problems · top 25%", "1590", "LC RATING", MINT),
     ("bolt", "Contest Ranking", "CF Div3 #1178 · CC #1161", "1119", "CF RATING", VIOLET),
     ("cap", "Academic Honours", "ISC 95% · ICSE 97%", "9.2", "/ 10 CGPA", ROSE),
 ]
@@ -190,7 +194,7 @@ CREDITS = [
     ("ALSO STARRING", "BookMyCampus  ·  TimedInk  ·  PII Redaction"),
     ("SUPPORTING CAST", "GridSense  ·  MindBloom  ·  Pixel-Board  ·  AlgoTrail"),
     ("SIDEKICK", "BYTE, the pixel robot"),
-    ("STUNT WORK", "400+ DSA problems, no doubles used"),
+    ("STUNT WORK", "500+ DSA problems, no doubles used"),
     ("FILMED ON LOCATION", "Jalandhar, Punjab"),
     ("SOUNDTRACK", "lo-fi, compiler warnings, 2 a.m. keyboard clicks"),
     ("SPECIAL THANKS", "everyone who starred, forked or voted"),
@@ -198,7 +202,7 @@ CREDITS = [
 ]
 
 MARQUEE = ["OPEN TO SWE / AI ROLES", "SHIPPING SAFETY TECH", "AI AGENTS", "FULL-STACK SYSTEMS",
-           "400+ DSA", "5x HACKATHON WINS", "BUILT IN JALANDHAR"]
+           "500+ DSA", "5x HACKATHON WINS"]
 
 # ------------------------------------------------------------ skill tree
 # Branches of (skill, unlocked). Locked nodes are what's being learned now.

@@ -1,169 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 214" width="1200" height="214" role="img">
 
   <defs>
-    <linearGradient id="pane_f" x1="0" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.022"/>
+    <linearGradient id="pane_f" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
     </linearGradient>
-
-    <linearGradient id="rim_f" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
-      <stop offset="22%" stop-color="#fcd38d" stop-opacity="0.18"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="74%" stop-color="#f9a8d4" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.34"/>
-    </linearGradient>
-
-    <linearGradient id="refr_f" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#f9a8d4" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
-    </linearGradient>
-
     <linearGradient id="spec_f" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="sheen_f" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.17"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
-    <linearGradient id="bg_f" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <linearGradient id="refr_f" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffb020" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity="0"/>
     </linearGradient>
-
-    <radialGradient id="vig_f" cx="50%" cy="42%" r="72%">
-      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-    </radialGradient>
-
-    <filter id="blob_f" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="96"/>
-    </filter>
-    <filter id="soft_f" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="glow_f" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowS_f" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="1.8" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="drop_f" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-    <filter id="dropS_f" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-
-    <filter id="grain_f" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
-    </filter>
-
-    <pattern id="grid_f" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="0.9" fill="#ffffff" fill-opacity="0.05"/>
-    </pattern>
-    <pattern id="scan_f" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <linearGradient id="rim_f" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid_f" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
     </pattern>
   </defs>
 <style>
-    .mono { font-family:'JetBrains Mono','Fira Code','SFMono-Regular',ui-monospace,Consolas,monospace; }
-    .sans { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    text { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    @keyframes drift  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(38px,-26px) scale(1.14)} }
-    @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1.06)} 50%{transform:translate(-44px,30px) scale(.9)} }
-    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(26px,34px)} }
-    @keyframes breathe{ 0%,100%{opacity:.30} 50%{opacity:.72} }
-    @keyframes blink  { 0%,45%{opacity:1} 50%,95%{opacity:.15} 100%{opacity:1} }
+    .mono { font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace; }
+    .sans { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    .disp { font-family:'Syne','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight:800; }
+    text { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
-    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.75} 86%{opacity:.75} 100%{transform:translateY(-180px);opacity:0} }
+    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.6} 86%{opacity:.6} 100%{transform:translateY(-160px);opacity:0} }
     @keyframes spin   { from{transform:rotate(0)} to{transform:rotate(360deg)} }
     @keyframes spinR  { from{transform:rotate(360deg)} to{transform:rotate(0)} }
-    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev0{animation:ev0 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev1{animation:ev1 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev2{0%,12.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev2{animation:ev2 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev3{0%,18.5%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev3{animation:ev3 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev4{0%,24.7%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev4{animation:ev4 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev5{0%,30.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev5{animation:ev5 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev6{0%,37.1%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev6{animation:ev6 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev7{0%,43.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev7{animation:ev7 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev8{0%,49.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev8{animation:ev8 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev9{0%,55.6%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev9{animation:ev9 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev10{0%,61.8%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev10{animation:ev10 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev11{0%,67.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev11{animation:ev11 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev12{animation:ev12 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev13{animation:ev13 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev14{animation:ev14 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev15{animation:ev15 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev16{animation:ev16 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev17{animation:ev17 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev18{animation:ev18 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev19{animation:ev19 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev20{animation:ev20 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev21{animation:ev21 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev22{animation:ev22 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev23{animation:ev23 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev24{animation:ev24 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev25{animation:ev25 1.70s cubic-bezier(.22,1,.36,1);}
+    @keyframes drift  { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift2 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift3 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev0{animation:ev0 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev1{animation:ev1 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev2{0%,12.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev2{animation:ev2 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev3{0%,18.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev3{animation:ev3 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev4{0%,25.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev4{animation:ev4 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev5{0%,31.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev5{animation:ev5 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev6{0%,37.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev6{animation:ev6 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev7{0%,43.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev7{animation:ev7 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev8{0%,50.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev8{animation:ev8 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev9{0%,56.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev9{animation:ev9 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev10{0%,62.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev10{animation:ev10 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev11{0%,68.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev11{animation:ev11 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev12{animation:ev12 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev13{animation:ev13 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev14{animation:ev14 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev15{animation:ev15 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev16{animation:ev16 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev17{animation:ev17 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev18{animation:ev18 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev19{animation:ev19 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev20{animation:ev20 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev21{animation:ev21 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev22{animation:ev22 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev23{animation:ev23 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev24{animation:ev24 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev25{animation:ev25 1.60s cubic-bezier(.16,1,.3,1);}
 @keyframes breathe2{0%,100%{opacity:1}50%{opacity:.6}}</style>
-<rect width="1200" height="214" rx="20" fill="#0d1117"/>
-  <rect width="1200" height="214" rx="20" fill="url(#grid_f)"/>
-<circle cx="399" cy="94" r="1.7" fill="#f9a8d4" opacity="0.3" style="animation:rise 9.7s linear 6.4s infinite"/>
-  <circle cx="447" cy="82" r="1.6" fill="#fcd38d" opacity="0.3" style="animation:rise 9.3s linear 5.2s infinite"/>
-  <circle cx="110" cy="86" r="1.5" fill="#fcd38d" opacity="0.3" style="animation:rise 16.4s linear 1.5s infinite"/>
-  <circle cx="284" cy="155" r="2.1" fill="#f9a8d4" opacity="0.3" style="animation:rise 14.2s linear 4.8s infinite"/>
-  <circle cx="1143" cy="81" r="2.0" fill="#fcd38d" opacity="0.3" style="animation:rise 11.6s linear 1.7s infinite"/>
-  <circle cx="164" cy="114" r="2.0" fill="#fcd38d" opacity="0.3" style="animation:rise 10.6s linear 7.0s infinite"/>
-  <circle cx="758" cy="122" r="1.6" fill="#f9a8d4" opacity="0.3" style="animation:rise 9.6s linear 0.7s infinite"/>
-  <circle cx="265" cy="161" r="1.5" fill="#fcd38d" opacity="0.3" style="animation:rise 11.8s linear 7.0s infinite"/>
-  <circle cx="547" cy="113" r="1.9" fill="#fcd38d" opacity="0.3" style="animation:rise 15.3s linear 2.9s infinite"/>
-  <circle cx="685" cy="142" r="2.0" fill="#f9a8d4" opacity="0.3" style="animation:rise 15.6s linear 3.5s infinite"/>
+<rect width="1200" height="214" rx="16" fill="#0d1117"/>
+<circle cx="399" cy="94" r="1.3" fill="#ffb020" opacity="0.18" style="animation:rise 10.6s linear 6.4s infinite"/>
+  <circle cx="447" cy="82" r="1.2" fill="#ffb020" opacity="0.18" style="animation:rise 10.3s linear 5.2s infinite"/>
+  <circle cx="110" cy="86" r="1.1" fill="#ffb020" opacity="0.18" style="animation:rise 16.6s linear 1.5s infinite"/>
+  <circle cx="284" cy="155" r="1.6" fill="#ffb020" opacity="0.18" style="animation:rise 14.6s linear 4.8s infinite"/>
+  <circle cx="1143" cy="81" r="1.5" fill="#ffb020" opacity="0.18" style="animation:rise 12.3s linear 1.7s infinite"/>
+  <circle cx="164" cy="114" r="1.5" fill="#ffb020" opacity="0.18" style="animation:rise 11.4s linear 7.0s infinite"/>
+  <circle cx="758" cy="122" r="1.2" fill="#ffb020" opacity="0.18" style="animation:rise 10.5s linear 0.7s infinite"/>
+  <circle cx="265" cy="161" r="1.1" fill="#ffb020" opacity="0.18" style="animation:rise 12.5s linear 7.0s infinite"/>
 <g class="ev2">
-  <text class="mono" x="600" y="66" text-anchor="middle" font-size="13.2" letter-spacing="5.6" fill="#fcd38d" font-weight="600">BUILD  •  BREAK  •  FIX  •  SHIP  •  REPEAT</text>
+  <text class="mono" x="600" y="66" text-anchor="middle" font-size="13.2" letter-spacing="5.6" fill="#ffb020" font-weight="600">BUILD  •  BREAK  •  FIX  •  SHIP  •  REPEAT</text>
   <rect x="410" y="80" width="380" height="1" fill="url(#spec_f)"/>
-  <text x="600" y="112" text-anchor="middle" font-size="15.8" font-style="italic" fill="#9da7b3">&#8220;If it isn't in production yet, it's still a side quest.&#8221;</text>
-  <text class="mono" x="600" y="140" text-anchor="middle" font-size="12.6" letter-spacing="1.2" fill="#6e7681">JALANDHAR, PUNJAB · INDIA</text>
+  <text x="600" y="112" text-anchor="middle" font-size="15.8" font-style="italic" fill="#8b8b8b">&#8220;If it isn't in production yet, it's still a side quest.&#8221;</text>
   </g>
-  <g class="ev4" transform="translate(517 164)"><g style="animation:breathe2 3s ease-in-out infinite"><g><rect x="0" y="0" width="167" height="26" rx="13.0" fill="#fcd38d" fill-opacity="0.12" stroke="#fcd38d" stroke-opacity="0.45" stroke-width="1"/><circle cx="12.0" cy="13.0" r="2.4" fill="#fcd38d"/><text class="mono" x="21.0" y="17.5" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#fcd38d" textLength="135.8" lengthAdjust="spacing">TO BE CONTINUED</text></g></g></g>
+  <g class="ev4" transform="translate(524 164)"><g style="animation:breathe2 3s ease-in-out infinite"><g><rect x="0" y="0" width="152" height="26" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="11.0" y="17.5" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="130.2" lengthAdjust="spacing">TO BE CONTINUED</text></g></g></g>
 </svg>

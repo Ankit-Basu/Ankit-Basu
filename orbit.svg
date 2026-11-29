@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 440" width="600" height="440" role="img">
+
+  <defs>
+    <linearGradient id="pane_o2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="spec_o2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen_o2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="refr_o2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffb020" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim_o2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid_o2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
+    </pattern>
+  </defs>
+<style>
+    .mono { font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace; }
+    .sans { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    .disp { font-family:'Syne','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight:800; }
+    text { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
+    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.6} 86%{opacity:.6} 100%{transform:translateY(-160px);opacity:0} }
+    @keyframes spin   { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes spinR  { from{transform:rotate(360deg)} to{transform:rotate(0)} }
+    @keyframes drift  { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift2 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift3 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev0{animation:ev0 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev1{animation:ev1 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev2{0%,12.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev2{animation:ev2 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev3{0%,18.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev3{animation:ev3 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev4{0%,25.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev4{animation:ev4 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev5{0%,31.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev5{animation:ev5 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev6{0%,37.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev6{animation:ev6 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev7{0%,43.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev7{animation:ev7 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev8{0%,50.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev8{animation:ev8 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev9{0%,56.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev9{animation:ev9 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev10{0%,62.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev10{animation:ev10 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev11{0%,68.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev11{animation:ev11 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev12{animation:ev12 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev13{animation:ev13 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev14{animation:ev14 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev15{animation:ev15 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev16{animation:ev16 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev17{animation:ev17 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev18{animation:ev18 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev19{animation:ev19 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev20{animation:ev20 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev21{animation:ev21 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev22{animation:ev22 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev23{animation:ev23 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev24{animation:ev24 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev25{animation:ev25 1.60s cubic-bezier(.16,1,.3,1);}
+@keyframes orb0{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.orb0{animation:orb0 12s linear infinite;transform-origin:400px 250px}@keyframes cor0{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}.cor0{animation:cor0 12s linear infinite;transform-origin:446px 250px}
+    @keyframes orb1{from{transform:rotate(67deg)}to{transform:rotate(427deg)}}.orb1{animation:orb1 17s linear infinite;transform-origin:400px 250px}@keyframes cor1{from{transform:rotate(-67deg)}to{transform:rotate(-427deg)}}.cor1{animation:cor1 17s linear infinite;transform-origin:471px 250px}
+    @keyframes orb2{from{transform:rotate(134deg)}to{transform:rotate(494deg)}}.orb2{animation:orb2 22s linear infinite;transform-origin:400px 250px}@keyframes cor2{from{transform:rotate(-134deg)}to{transform:rotate(-494deg)}}.cor2{animation:cor2 22s linear infinite;transform-origin:496px 250px}
+    @keyframes orb3{from{transform:rotate(201deg)}to{transform:rotate(561deg)}}.orb3{animation:orb3 27s linear infinite;transform-origin:400px 250px}@keyframes cor3{from{transform:rotate(-201deg)}to{transform:rotate(-561deg)}}.cor3{animation:cor3 27s linear infinite;transform-origin:521px 250px}
+    @keyframes orb4{from{transform:rotate(268deg)}to{transform:rotate(628deg)}}.orb4{animation:orb4 32s linear infinite;transform-origin:400px 250px}@keyframes cor4{from{transform:rotate(-268deg)}to{transform:rotate(-628deg)}}.cor4{animation:cor4 32s linear infinite;transform-origin:546px 250px}
+    @keyframes orb5{from{transform:rotate(335deg)}to{transform:rotate(695deg)}}.orb5{animation:orb5 37s linear infinite;transform-origin:400px 250px}@keyframes cor5{from{transform:rotate(-335deg)}to{transform:rotate(-695deg)}}.cor5{animation:cor5 37s linear infinite;transform-origin:571px 250px}</style>
+<rect width="600" height="440" rx="16" fill="#0d1117"/>
+<g class="ev0">
+    <text class="mono" x="34" y="55" font-size="12.7" fill="#ffb020">&#9672;</text>
+    <text class="mono" x="54" y="55" font-size="12.7" letter-spacing="2.6" fill="#ffb020"
+          font-weight="600">LANGUAGE_ORBIT</text>
+    <text x="34" y="85" font-size="26.0" font-weight="700" fill="#ececec" letter-spacing="-0.5">What the code is made of</text>
+  </g>
+  <circle cx="400" cy="250" r="26" fill="#ffb020" fill-opacity="0.12" stroke="#ffb020" stroke-opacity="0.5"/><text class="mono" x="400" y="254" text-anchor="middle" font-size="12.6" font-weight="700" fill="#ffb020">CODE</text>
+  <circle cx="400" cy="250" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb0" transform="rotate(0 400 250)"><circle cx="446" cy="250" r="10.8" fill="#ffb020"/><g class="cor0" transform="rotate(0 446 250)"><text class="mono" x="462.8" y="254" font-size="12.6" fill="#ececec">TypeScript</text></g></g>
+  <circle cx="400" cy="250" r="71" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb1" transform="rotate(67 400 250)"><circle cx="471" cy="250" r="9.1" fill="#e3a129"/><g class="cor1" transform="rotate(-67 471 250)"><text class="mono" x="486.1" y="254" font-size="12.6" fill="#8b8b8b">Python</text></g></g>
+  <circle cx="400" cy="250" r="96" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb2" transform="rotate(134 400 250)"><circle cx="496" cy="250" r="8.9" fill="#c89333"/><g class="cor2" transform="rotate(-134 496 250)"><text class="mono" x="510.9" y="254" font-size="12.6" fill="#8b8b8b">JavaScript</text></g></g>
+  <circle cx="400" cy="250" r="121" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb3" transform="rotate(201 400 250)"><circle cx="521" cy="250" r="8.8" fill="#ac853d"/><g class="cor3" transform="rotate(-201 521 250)"><text class="mono" x="535.8" y="254" font-size="12.6" fill="#8b8b8b">CSS</text></g></g>
+  <circle cx="400" cy="250" r="146" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb4" transform="rotate(268 400 250)"><circle cx="546" cy="250" r="7.5" fill="#917646"/><g class="cor4" transform="rotate(-268 546 250)"><text class="mono" x="559.5" y="254" font-size="12.6" fill="#8b8b8b">PHP</text></g></g>
+  <circle cx="400" cy="250" r="171" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
+  <g class="orb5" transform="rotate(335 400 250)"><circle cx="571" cy="250" r="6.7" fill="#756850"/><g class="cor5" transform="rotate(-335 571 250)"><text class="mono" x="583.7" y="254" font-size="12.6" fill="#8b8b8b">C++</text></g></g>
+  <g class="ev2"><circle cx="40" cy="116" r="5" fill="#ffb020"/><text x="54" y="120" font-size="13.7" font-weight="600" fill="#ececec">TypeScript</text><text class="mono" x="54" y="136" font-size="12.6" fill="#8b8b8b">31.9%</text></g>
+  <g class="ev3"><circle cx="40" cy="156" r="5" fill="#e3a129"/><text x="54" y="160" font-size="13.7" font-weight="600" fill="#ececec">Python</text><text class="mono" x="54" y="176" font-size="12.6" fill="#8b8b8b">18.8%</text></g>
+  <g class="ev4"><circle cx="40" cy="196" r="5" fill="#c89333"/><text x="54" y="200" font-size="13.7" font-weight="600" fill="#ececec">JavaScript</text><text class="mono" x="54" y="216" font-size="12.6" fill="#8b8b8b">17.3%</text></g>
+  <g class="ev5"><circle cx="40" cy="236" r="5" fill="#ac853d"/><text x="54" y="240" font-size="13.7" font-weight="600" fill="#ececec">CSS</text><text class="mono" x="54" y="256" font-size="12.6" fill="#8b8b8b">16.4%</text></g>
+  <g class="ev6"><circle cx="40" cy="276" r="5" fill="#917646"/><text x="54" y="280" font-size="13.7" font-weight="600" fill="#ececec">PHP</text><text class="mono" x="54" y="296" font-size="12.6" fill="#8b8b8b">9.3%</text></g>
+  <g class="ev7"><circle cx="40" cy="316" r="5" fill="#756850"/><text x="54" y="320" font-size="13.7" font-weight="600" fill="#ececec">C++</text><text class="mono" x="54" y="336" font-size="12.6" fill="#8b8b8b">6.2%</text></g>
+</svg>

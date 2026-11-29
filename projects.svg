@@ -1,338 +1,244 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800" role="img">
 
   <defs>
-    <linearGradient id="pane_p" x1="0" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.022"/>
+    <linearGradient id="pane_p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
     </linearGradient>
-
-    <linearGradient id="rim_p" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
-      <stop offset="22%" stop-color="#fcd38d" stop-opacity="0.18"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="74%" stop-color="#f9a8d4" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.34"/>
-    </linearGradient>
-
-    <linearGradient id="refr_p" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#f9a8d4" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
-    </linearGradient>
-
     <linearGradient id="spec_p" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="sheen_p" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.17"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
-    <linearGradient id="bg_p" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <linearGradient id="refr_p" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffb020" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity="0"/>
     </linearGradient>
-
-    <radialGradient id="vig_p" cx="50%" cy="42%" r="72%">
-      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-    </radialGradient>
-
-    <filter id="blob_p" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="96"/>
-    </filter>
-    <filter id="soft_p" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="glow_p" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowS_p" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="1.8" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="drop_p" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-    <filter id="dropS_p" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-
-    <filter id="grain_p" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
-    </filter>
-
-    <pattern id="grid_p" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="0.9" fill="#ffffff" fill-opacity="0.05"/>
-    </pattern>
-    <pattern id="scan_p" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <linearGradient id="rim_p" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid_p" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
     </pattern>
   </defs>
 <style>
-    .mono { font-family:'JetBrains Mono','Fira Code','SFMono-Regular',ui-monospace,Consolas,monospace; }
-    .sans { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    text { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    @keyframes drift  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(38px,-26px) scale(1.14)} }
-    @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1.06)} 50%{transform:translate(-44px,30px) scale(.9)} }
-    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(26px,34px)} }
-    @keyframes breathe{ 0%,100%{opacity:.30} 50%{opacity:.72} }
-    @keyframes blink  { 0%,45%{opacity:1} 50%,95%{opacity:.15} 100%{opacity:1} }
+    .mono { font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace; }
+    .sans { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    .disp { font-family:'Syne','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight:800; }
+    text { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
-    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.75} 86%{opacity:.75} 100%{transform:translateY(-180px);opacity:0} }
+    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.6} 86%{opacity:.6} 100%{transform:translateY(-160px);opacity:0} }
     @keyframes spin   { from{transform:rotate(0)} to{transform:rotate(360deg)} }
     @keyframes spinR  { from{transform:rotate(360deg)} to{transform:rotate(0)} }
-    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev0{animation:ev0 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev1{animation:ev1 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev2{0%,12.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev2{animation:ev2 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev3{0%,18.5%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev3{animation:ev3 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev4{0%,24.7%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev4{animation:ev4 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev5{0%,30.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev5{animation:ev5 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev6{0%,37.1%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev6{animation:ev6 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev7{0%,43.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev7{animation:ev7 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev8{0%,49.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev8{animation:ev8 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev9{0%,55.6%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev9{animation:ev9 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev10{0%,61.8%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev10{animation:ev10 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev11{0%,67.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev11{animation:ev11 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev12{animation:ev12 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev13{animation:ev13 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev14{animation:ev14 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev15{animation:ev15 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev16{animation:ev16 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev17{animation:ev17 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev18{animation:ev18 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev19{animation:ev19 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev20{animation:ev20 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev21{animation:ev21 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev22{animation:ev22 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev23{animation:ev23 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev24{animation:ev24 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev25{animation:ev25 1.70s cubic-bezier(.22,1,.36,1);}
+    @keyframes drift  { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift2 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift3 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev0{animation:ev0 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev1{animation:ev1 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev2{0%,12.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev2{animation:ev2 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev3{0%,18.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev3{animation:ev3 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev4{0%,25.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev4{animation:ev4 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev5{0%,31.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev5{animation:ev5 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev6{0%,37.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev6{animation:ev6 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev7{0%,43.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev7{animation:ev7 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev8{0%,50.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev8{animation:ev8 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev9{0%,56.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev9{animation:ev9 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev10{0%,62.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev10{animation:ev10 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev11{0%,68.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev11{animation:ev11 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev12{animation:ev12 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev13{animation:ev13 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev14{animation:ev14 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev15{animation:ev15 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev16{animation:ev16 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev17{animation:ev17 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev18{animation:ev18 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev19{animation:ev19 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev20{animation:ev20 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev21{animation:ev21 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev22{animation:ev22 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev23{animation:ev23 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev24{animation:ev24 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev25{animation:ev25 1.60s cubic-bezier(.16,1,.3,1);}
 </style>
-<rect width="1200" height="800" rx="20" fill="#0d1117"/>
-  <rect width="1200" height="800" rx="20" fill="url(#grid_p)"/>
+<rect width="1200" height="800" rx="16" fill="#0d1117"/>
 <g class="ev0">
-    <g transform="translate(55,56)">
-      <path d="M0,-9 L7.8,-4.5 L7.8,4.5 L0,9 L-7.8,4.5 L-7.8,-4.5 Z" fill="none"
-            stroke="#f9a8d4" stroke-opacity="0.75" stroke-width="1.4"/>
-      <circle r="3" fill="#f9a8d4" style="animation:breathe 2.4s ease-in-out infinite"/>
-    </g>
-    <text class="mono" x="74" y="61" font-size="12.7" letter-spacing="3.4" fill="#f9a8d4"
-          fill-opacity="0.9" font-weight="600">PROJECT VAULT</text>
-    <text x="46" y="89" font-size="25.0" font-weight="700" fill="#f0f3f6" letter-spacing="-0.4">Featured engineering systems</text>
+    <text class="mono" x="46" y="61" font-size="12.7" fill="#ffb020">&#9672;</text>
+    <text class="mono" x="66" y="61" font-size="12.7" letter-spacing="2.6" fill="#ffb020"
+          font-weight="600">PROJECT_VAULT</text>
+    <text x="46" y="91" font-size="26.0" font-weight="700" fill="#ececec" letter-spacing="-0.5">Featured engineering systems</text>
   </g>
   <g class="ev1">
   <g>
-  <path d="M69,112 H564 A20,20 0 0 1 584,132 V344 A20,20 0 0 1 564,364 H69 A20,20 0 0 1 49,344 V132 A20,20 0 0 1 69,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg39" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#fcd38d" stop-opacity="0.306"/><stop offset="1" stop-color="#fcd38d" stop-opacity="0"/></radialGradient>
-  <path d="M66,112 H567 A20,20 0 0 1 587,132 V344 A20,20 0 0 1 567,364 H66 A20,20 0 0 1 46,344 V132 A20,20 0 0 1 66,112 Z" fill="#0d1117"/>
-  <path d="M66,112 H567 A20,20 0 0 1 587,132 V344 A20,20 0 0 1 567,364 H66 A20,20 0 0 1 46,344 V132 A20,20 0 0 1 66,112 Z" fill="url(#tg39)"/>
-  <path d="M66,112 H567 A20,20 0 0 1 587,132 V344 A20,20 0 0 1 567,364 H66 A20,20 0 0 1 46,344 V132 A20,20 0 0 1 66,112 Z" fill="url(#pane_p)"/>
-  <path d="M66,112 H567 A20,20 0 0 1 587,132 V344 A20,20 0 0 1 567,364 H66 A20,20 0 0 1 46,344 V132 A20,20 0 0 1 66,112 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M47,132 A20,20 0 0 1 66,113 H567 A20,20 0 0 1 586,132" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="66" y="361.5" width="501" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl40"><path d="M66,112 H567 A20,20 0 0 1 587,132 V344 A20,20 0 0 1 567,364 H66 A20,20 0 0 1 46,344 V132 A20,20 0 0 1 66,112 Z"/></clipPath><g clip-path="url(#cl40)"><rect x="-224" y="112" width="270" height="252" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 0.0s infinite"/></g>
+  <path d="M60,112 H573 A14,14 0 0 1 587,126 V350 A14,14 0 0 1 573,364 H60 A14,14 0 0 1 46,350 V126 A14,14 0 0 1 60,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M60,112 H573 A14,14 0 0 1 587,126 V350 A14,14 0 0 1 573,364 H60 A14,14 0 0 1 46,350 V126 A14,14 0 0 1 60,112 Z" fill="url(#pane_p)"/>
+  <path d="M47,126 A14,14 0 0 1 60,113 H573 A14,14 0 0 1 586,126" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
+  <rect x="60.0" y="112.2" width="64.0" height="1.4" rx="0.7" fill="#ffb020" opacity="0.71"/>
   </g>
-  <rect x="46" y="138" width="3" height="200" rx="1.5" fill="#fcd38d" opacity="0.85"/>
-  <g><rect x="66" y="130" width="112" height="21" rx="10.5" fill="#fcd38d" fill-opacity="0.12" stroke="#fcd38d" stroke-opacity="0.45" stroke-width="1"/><circle cx="78.0" cy="140.5" r="2.4" fill="#fcd38d"/><text class="mono" x="87.0" y="145.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#fcd38d" textLength="80.8" lengthAdjust="spacing">LEGENDARY</text></g>
-  <g><g transform="translate(521,132) scale(0.6250)" opacity="1.0"><g fill="none" stroke="#fcd38d" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="565" y="145" text-anchor="end" font-size="13.2" font-weight="700" fill="#fcd38d">20</text></g>
-  <g transform="translate(68,168) scale(1.4167)" opacity="0.95" style="animation:breathe 4s ease-in-out 0.0s infinite"><g fill="none" stroke="#fcd38d" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4 20 5.4v6.1c0 4.9-3.4 8.8-8 10.1-4.6-1.3-8-5.2-8-10.1V5.4Z"/>
+  <rect x="46" y="138" width="3" height="200" rx="1.5" fill="#ffb020" opacity="0.85"/>
+  <g><rect x="66" y="130" width="99" height="21" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="77.0" y="145.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="77.6" lengthAdjust="spacing">LEGENDARY</text></g>
+  <g><g transform="translate(521,132) scale(0.6250)" opacity="1.0"><g fill="none" stroke="#ffb020" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="565" y="145" text-anchor="end" font-size="13.2" font-weight="700" fill="#ffb020">20</text></g>
+  <g transform="translate(68,168) scale(1.4167)" opacity="0.95" style="animation:breathe 4s ease-in-out 0.0s infinite"><g fill="none" stroke="#ffb020" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4 20 5.4v6.1c0 4.9-3.4 8.8-8 10.1-4.6-1.3-8-5.2-8-10.1V5.4Z"/>
         <path d="m8.6 12 2.4 2.5 4.4-4.7"/></g></g>
-  <text class="sans" x="116" y="192" font-size="23.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">SheShield</text>
-  <text class="mono" x="116" y="210" font-size="12.6" letter-spacing="1.2" fill="#fcd38d" fill-opacity="0.92">NO ONE WALKS HOME ALONE</text>
-  <text x="70" y="246" font-size="13.2" fill="#9da7b3">Women's safety platform for LPU: one-tap SOS without sign-in,</text>
-  <text x="70" y="266" font-size="13.2" fill="#9da7b3">verified Walk-With-Us escorts, anonymous incident reports and a</text>
-  <text x="70" y="286" font-size="13.2" fill="#9da7b3">live campus safety map. Web app + Expo SDK 58 Android app.</text>
-  <g><rect x="70" y="320" width="46" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#fcd38d" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="93" y="335" text-anchor="middle" font-size="12.6" fill="#fcd38d" fill-opacity="0.95" letter-spacing="0.4" textLength="24.6" lengthAdjust="spacing">PHP</text></g>
-  <g><rect x="122" y="320" width="63" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#fcd38d" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="154" y="335" text-anchor="middle" font-size="12.6" fill="#fcd38d" fill-opacity="0.95" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">MySQL</text></g>
-  <g><rect x="191" y="320" width="120" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#fcd38d" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="251" y="335" text-anchor="middle" font-size="12.6" fill="#fcd38d" fill-opacity="0.95" letter-spacing="0.4" textLength="98.5" lengthAdjust="spacing">React Native</text></g>
-  <g><rect x="317" y="320" width="54" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#fcd38d" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="344" y="335" text-anchor="middle" font-size="12.6" fill="#fcd38d" fill-opacity="0.95" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Expo</text></g>
-  <g><rect x="377" y="320" width="79" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#fcd38d" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="416" y="335" text-anchor="middle" font-size="12.6" fill="#fcd38d" fill-opacity="0.95" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">Leaflet</text></g>
-  <text class="mono" x="565" y="335" text-anchor="end" font-size="12.6" fill="#7dd3fc" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
+  <text class="sans" x="116" y="192" font-size="23.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">SheShield</text>
+  <text class="mono" x="116" y="210" font-size="12.6" letter-spacing="1.2" fill="#ffb020" fill-opacity="0.92">NO ONE WALKS HOME ALONE</text>
+  <text x="70" y="246" font-size="13.2" fill="#8b8b8b">Women's safety platform for LPU: one-tap SOS without sign-in,</text>
+  <text x="70" y="266" font-size="13.2" fill="#8b8b8b">verified Walk-With-Us escorts, anonymous incident reports and a</text>
+  <text x="70" y="286" font-size="13.2" fill="#8b8b8b">live campus safety map. Web app + Expo SDK 58 Android app.</text>
+  <g><rect x="70" y="320" width="46" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="93" y="335" text-anchor="middle" font-size="12.6" fill="#ffb020" letter-spacing="0.4" textLength="24.6" lengthAdjust="spacing">PHP</text></g>
+  <g><rect x="122" y="320" width="63" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="154" y="335" text-anchor="middle" font-size="12.6" fill="#ffb020" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">MySQL</text></g>
+  <g><rect x="191" y="320" width="120" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="251" y="335" text-anchor="middle" font-size="12.6" fill="#ffb020" letter-spacing="0.4" textLength="98.5" lengthAdjust="spacing">React Native</text></g>
+  <g><rect x="317" y="320" width="54" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="344" y="335" text-anchor="middle" font-size="12.6" fill="#ffb020" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Expo</text></g>
+  <g><rect x="377" y="320" width="79" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="416" y="335" text-anchor="middle" font-size="12.6" fill="#ffb020" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">Leaflet</text></g>
+  <text class="mono" x="565" y="335" text-anchor="end" font-size="12.6" fill="#ffb020" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
   </g>
   <g class="ev2">
   <g>
-  <path d="M636,112 H1131 A20,20 0 0 1 1151,132 V344 A20,20 0 0 1 1131,364 H636 A20,20 0 0 1 616,344 V132 A20,20 0 0 1 636,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg41" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#c5f467" stop-opacity="0.306"/><stop offset="1" stop-color="#c5f467" stop-opacity="0"/></radialGradient>
-  <path d="M633,112 H1134 A20,20 0 0 1 1154,132 V344 A20,20 0 0 1 1134,364 H633 A20,20 0 0 1 613,344 V132 A20,20 0 0 1 633,112 Z" fill="#0d1117"/>
-  <path d="M633,112 H1134 A20,20 0 0 1 1154,132 V344 A20,20 0 0 1 1134,364 H633 A20,20 0 0 1 613,344 V132 A20,20 0 0 1 633,112 Z" fill="url(#tg41)"/>
-  <path d="M633,112 H1134 A20,20 0 0 1 1154,132 V344 A20,20 0 0 1 1134,364 H633 A20,20 0 0 1 613,344 V132 A20,20 0 0 1 633,112 Z" fill="url(#pane_p)"/>
-  <path d="M633,112 H1134 A20,20 0 0 1 1154,132 V344 A20,20 0 0 1 1134,364 H633 A20,20 0 0 1 613,344 V132 A20,20 0 0 1 633,112 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M614,132 A20,20 0 0 1 633,113 H1134 A20,20 0 0 1 1153,132" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="633" y="361.5" width="501" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl42"><path d="M633,112 H1134 A20,20 0 0 1 1154,132 V344 A20,20 0 0 1 1134,364 H633 A20,20 0 0 1 613,344 V132 A20,20 0 0 1 633,112 Z"/></clipPath><g clip-path="url(#cl42)"><rect x="342" y="112" width="270" height="252" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 0.9s infinite"/></g>
+  <path d="M627,112 H1140 A14,14 0 0 1 1154,126 V350 A14,14 0 0 1 1140,364 H627 A14,14 0 0 1 613,350 V126 A14,14 0 0 1 627,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M627,112 H1140 A14,14 0 0 1 1154,126 V350 A14,14 0 0 1 1140,364 H627 A14,14 0 0 1 613,350 V126 A14,14 0 0 1 627,112 Z" fill="url(#pane_p)"/>
+  <path d="M614,126 A14,14 0 0 1 627,113 H1140 A14,14 0 0 1 1153,126" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
+  <rect x="627.0" y="112.2" width="64.0" height="1.4" rx="0.7" fill="#ff7a45" opacity="0.71"/>
   </g>
-  <rect x="613" y="138" width="3" height="200" rx="1.5" fill="#c5f467" opacity="0.85"/>
-  <g><rect x="633" y="130" width="85" height="21" rx="10.5" fill="#c5f467" fill-opacity="0.12" stroke="#c5f467" stroke-opacity="0.45" stroke-width="1"/><circle cx="645.0" cy="140.5" r="2.4" fill="#c5f467"/><text class="mono" x="654.0" y="145.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#c5f467" textLength="53.4" lengthAdjust="spacing">MYTHIC</text></g>
-  <g transform="translate(635,168) scale(1.4167)" opacity="0.95" style="animation:breathe 4s ease-in-out 0.6s infinite"><g fill="none" stroke="#c5f467" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.4 4.6 13.6h6.2l-1.2 8 8.8-11.2h-6.2Z"/></g></g>
-  <text class="sans" x="683" y="192" font-size="23.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">Vyapaar</text>
-  <text class="mono" x="683" y="210" font-size="12.6" letter-spacing="1.2" fill="#c5f467" fill-opacity="0.92">AGENT COMMERCE ON RAZORPAY RAILS</text>
-  <text x="637" y="246" font-size="13.2" fill="#9da7b3">An outside AI agent discovers the catalog, proves a human's</text>
-  <text x="637" y="266" font-size="13.2" fill="#9da7b3">consent and clears nine guardrails before it pays, while the</text>
-  <text x="637" y="286" font-size="13.2" fill="#9da7b3">merchant's own growth agent can never fake a discount.</text>
-  <g><rect x="637" y="320" width="79" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#c5f467" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="676" y="335" text-anchor="middle" font-size="12.6" fill="#c5f467" fill-opacity="0.95" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">FastAPI</text></g>
-  <g><rect x="722" y="320" width="79" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#c5f467" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="762" y="335" text-anchor="middle" font-size="12.6" fill="#c5f467" fill-opacity="0.95" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">Next.js</text></g>
-  <g><rect x="807" y="320" width="87" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#c5f467" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="850" y="335" text-anchor="middle" font-size="12.6" fill="#c5f467" fill-opacity="0.95" letter-spacing="0.4" textLength="65.7" lengthAdjust="spacing">Razorpay</text></g>
-  <g><rect x="900" y="320" width="120" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#c5f467" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="960" y="335" text-anchor="middle" font-size="12.6" fill="#c5f467" fill-opacity="0.95" letter-spacing="0.4" textLength="98.5" lengthAdjust="spacing">JWT mandates</text></g>
-  <text class="mono" x="1132" y="335" text-anchor="end" font-size="12.6" fill="#7dd3fc" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
+  <rect x="613" y="138" width="3" height="200" rx="1.5" fill="#ff7a45" opacity="0.85"/>
+  <g><rect x="633" y="130" width="73" height="21" rx="4" fill="#ff7a45" fill-opacity="0.08" stroke="#ff7a45" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="644.0" y="145.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ff7a45" textLength="51.4" lengthAdjust="spacing">MYTHIC</text></g>
+  <g transform="translate(635,168) scale(1.4167)" opacity="0.95" style="animation:breathe 4s ease-in-out 0.6s infinite"><g fill="none" stroke="#ff7a45" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.4 4.6 13.6h6.2l-1.2 8 8.8-11.2h-6.2Z"/></g></g>
+  <text class="sans" x="683" y="192" font-size="23.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">Vyapaar</text>
+  <text class="mono" x="683" y="210" font-size="12.6" letter-spacing="1.2" fill="#ff7a45" fill-opacity="0.92">AGENT COMMERCE ON RAZORPAY RAILS</text>
+  <text x="637" y="246" font-size="13.2" fill="#8b8b8b">An outside AI agent discovers the catalog, proves a human's</text>
+  <text x="637" y="266" font-size="13.2" fill="#8b8b8b">consent and clears nine guardrails before it pays, while the</text>
+  <text x="637" y="286" font-size="13.2" fill="#8b8b8b">merchant's own growth agent can never fake a discount.</text>
+  <g><rect x="637" y="320" width="79" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="676" y="335" text-anchor="middle" font-size="12.6" fill="#ff7a45" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">FastAPI</text></g>
+  <g><rect x="722" y="320" width="79" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="762" y="335" text-anchor="middle" font-size="12.6" fill="#ff7a45" letter-spacing="0.4" textLength="57.5" lengthAdjust="spacing">Next.js</text></g>
+  <g><rect x="807" y="320" width="87" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="850" y="335" text-anchor="middle" font-size="12.6" fill="#ff7a45" letter-spacing="0.4" textLength="65.7" lengthAdjust="spacing">Razorpay</text></g>
+  <g><rect x="900" y="320" width="120" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="960" y="335" text-anchor="middle" font-size="12.6" fill="#ff7a45" letter-spacing="0.4" textLength="98.5" lengthAdjust="spacing">JWT mandates</text></g>
+  <text class="mono" x="1132" y="335" text-anchor="end" font-size="12.6" fill="#ffb020" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
   </g>
   <g class="ev3">
   <g>
-  <path d="M69.0,388 H285.0 A20,20 0 0 1 305.0,408 V600 A20,20 0 0 1 285.0,620 H69.0 A20,20 0 0 1 49.0,600 V408 A20,20 0 0 1 69.0,388 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg43" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#f9a8d4" stop-opacity="0.306"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient>
-  <path d="M66.0,388 H288.0 A20,20 0 0 1 308.0,408 V600 A20,20 0 0 1 288.0,620 H66.0 A20,20 0 0 1 46.0,600 V408 A20,20 0 0 1 66.0,388 Z" fill="#0d1117"/>
-  <path d="M66.0,388 H288.0 A20,20 0 0 1 308.0,408 V600 A20,20 0 0 1 288.0,620 H66.0 A20,20 0 0 1 46.0,600 V408 A20,20 0 0 1 66.0,388 Z" fill="url(#tg43)"/>
-  <path d="M66.0,388 H288.0 A20,20 0 0 1 308.0,408 V600 A20,20 0 0 1 288.0,620 H66.0 A20,20 0 0 1 46.0,600 V408 A20,20 0 0 1 66.0,388 Z" fill="url(#pane_p)"/>
-  <path d="M66.0,388 H288.0 A20,20 0 0 1 308.0,408 V600 A20,20 0 0 1 288.0,620 H66.0 A20,20 0 0 1 46.0,600 V408 A20,20 0 0 1 66.0,388 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M47.0,408 A20,20 0 0 1 66.0,389 H288.0 A20,20 0 0 1 307.0,408" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="66" y="617.5" width="222" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl44"><path d="M66.0,388 H288.0 A20,20 0 0 1 308.0,408 V600 A20,20 0 0 1 288.0,620 H66.0 A20,20 0 0 1 46.0,600 V408 A20,20 0 0 1 66.0,388 Z"/></clipPath><g clip-path="url(#cl44)"><rect x="-85" y="388" width="131" height="232" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 1.8s infinite"/></g>
+  <path d="M60.0,388 H294.0 A14,14 0 0 1 308.0,402 V606 A14,14 0 0 1 294.0,620 H60.0 A14,14 0 0 1 46.0,606 V402 A14,14 0 0 1 60.0,388 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M60.0,388 H294.0 A14,14 0 0 1 308.0,402 V606 A14,14 0 0 1 294.0,620 H60.0 A14,14 0 0 1 46.0,606 V402 A14,14 0 0 1 60.0,388 Z" fill="url(#pane_p)"/>
+  <path d="M47.0,402 A14,14 0 0 1 60.0,389 H294.0 A14,14 0 0 1 307.0,402" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
   </g>
-  <rect x="46.0" y="414" width="3" height="180" rx="1.5" fill="#f9a8d4" opacity="0.85"/>
-  <g><rect x="66.0" y="406" width="67" height="21" rx="10.5" fill="#f9a8d4" fill-opacity="0.12" stroke="#f9a8d4" stroke-opacity="0.45" stroke-width="1"/><circle cx="78.0" cy="416.5" r="2.4" fill="#f9a8d4"/><text class="mono" x="87.0" y="421.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#f9a8d4" textLength="35.0" lengthAdjust="spacing">EPIC</text></g>
-  <g transform="translate(68.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 1.2s infinite"><g fill="none" stroke="#f9a8d4" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20.4c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/>
+  <rect x="46.0" y="414" width="3" height="180" rx="1.5" fill="#ececec" opacity="0.85"/>
+  <g><rect x="66.0" y="406" width="55" height="21" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="77.0" y="421.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="33.8" lengthAdjust="spacing">EPIC</text></g>
+  <g transform="translate(68.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 1.2s infinite"><g fill="none" stroke="#ececec" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20.4c0-3.4 2.8-6.2 6.2-6.2s6.2 2.8 6.2 6.2"/>
         <path d="M16.4 4.8a3.6 3.6 0 0 1 0 6.6M17.6 14.6c2.2.7 3.6 2.7 3.6 5.1"/></g></g>
-  <text class="sans" x="110.0" y="462" font-size="18.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">Hirehearsal</text>
-  <text class="mono" x="110.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#f9a8d4" fill-opacity="0.92">REHEARSE THE HIRE</text>
-  <text x="70.0" y="510.0" font-size="12.6" fill="#9da7b3">Ora, a voice-first AI interviewer,</text>
-  <text x="70.0" y="527.5" font-size="12.6" fill="#9da7b3">runs tech, project and HR rounds</text>
-  <text x="70.0" y="545.0" font-size="12.6" fill="#9da7b3">and scores every answer honestly.</text>
-  <g><rect x="70.0" y="576" width="104" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="122" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="82.1" lengthAdjust="spacing">Next.js 16</text></g>
-  <g><rect x="180.0" y="576" width="54" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="207" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Java</text></g>
-  <g><rect x="240.0" y="576" width="71" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="276" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Docker</text></g>
+  <text class="sans" x="110.0" y="462" font-size="18.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">Hirehearsal</text>
+  <text class="mono" x="110.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#ececec" fill-opacity="0.92">REHEARSE THE HIRE</text>
+  <text x="70.0" y="510.0" font-size="12.6" fill="#8b8b8b">Ora, a voice-first AI interviewer,</text>
+  <text x="70.0" y="527.5" font-size="12.6" fill="#8b8b8b">runs tech, project and HR rounds</text>
+  <text x="70.0" y="545.0" font-size="12.6" fill="#8b8b8b">and scores every answer honestly.</text>
+  <g><rect x="70.0" y="576" width="104" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="122" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="82.1" lengthAdjust="spacing">Next.js 16</text></g>
+  <g><rect x="180.0" y="576" width="54" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="207" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Java</text></g>
+  <g><rect x="240.0" y="576" width="71" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="276" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Docker</text></g>
   </g>
   <g class="ev4">
   <g>
-  <path d="M351.0,388 H567.0 A20,20 0 0 1 587.0,408 V600 A20,20 0 0 1 567.0,620 H351.0 A20,20 0 0 1 331.0,600 V408 A20,20 0 0 1 351.0,388 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg45" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#f9a8d4" stop-opacity="0.306"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient>
-  <path d="M348.0,388 H570.0 A20,20 0 0 1 590.0,408 V600 A20,20 0 0 1 570.0,620 H348.0 A20,20 0 0 1 328.0,600 V408 A20,20 0 0 1 348.0,388 Z" fill="#0d1117"/>
-  <path d="M348.0,388 H570.0 A20,20 0 0 1 590.0,408 V600 A20,20 0 0 1 570.0,620 H348.0 A20,20 0 0 1 328.0,600 V408 A20,20 0 0 1 348.0,388 Z" fill="url(#tg45)"/>
-  <path d="M348.0,388 H570.0 A20,20 0 0 1 590.0,408 V600 A20,20 0 0 1 570.0,620 H348.0 A20,20 0 0 1 328.0,600 V408 A20,20 0 0 1 348.0,388 Z" fill="url(#pane_p)"/>
-  <path d="M348.0,388 H570.0 A20,20 0 0 1 590.0,408 V600 A20,20 0 0 1 570.0,620 H348.0 A20,20 0 0 1 328.0,600 V408 A20,20 0 0 1 348.0,388 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M329.0,408 A20,20 0 0 1 348.0,389 H570.0 A20,20 0 0 1 589.0,408" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="348" y="617.5" width="222" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl46"><path d="M348.0,388 H570.0 A20,20 0 0 1 590.0,408 V600 A20,20 0 0 1 570.0,620 H348.0 A20,20 0 0 1 328.0,600 V408 A20,20 0 0 1 348.0,388 Z"/></clipPath><g clip-path="url(#cl46)"><rect x="197" y="388" width="131" height="232" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 2.7s infinite"/></g>
+  <path d="M342.0,388 H576.0 A14,14 0 0 1 590.0,402 V606 A14,14 0 0 1 576.0,620 H342.0 A14,14 0 0 1 328.0,606 V402 A14,14 0 0 1 342.0,388 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M342.0,388 H576.0 A14,14 0 0 1 590.0,402 V606 A14,14 0 0 1 576.0,620 H342.0 A14,14 0 0 1 328.0,606 V402 A14,14 0 0 1 342.0,388 Z" fill="url(#pane_p)"/>
+  <path d="M329.0,402 A14,14 0 0 1 342.0,389 H576.0 A14,14 0 0 1 589.0,402" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
   </g>
-  <rect x="328.0" y="414" width="3" height="180" rx="1.5" fill="#f9a8d4" opacity="0.85"/>
-  <g><rect x="348.0" y="406" width="67" height="21" rx="10.5" fill="#f9a8d4" fill-opacity="0.12" stroke="#f9a8d4" stroke-opacity="0.45" stroke-width="1"/><circle cx="360.0" cy="416.5" r="2.4" fill="#f9a8d4"/><text class="mono" x="369.0" y="421.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#f9a8d4" textLength="35.0" lengthAdjust="spacing">EPIC</text></g>
-  <g><g transform="translate(524.0,408) scale(0.6250)" opacity="1.0"><g fill="none" stroke="#fcd38d" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="568.0" y="421" text-anchor="end" font-size="13.2" font-weight="700" fill="#fcd38d">1</text></g>
-  <g transform="translate(350.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 1.7999999999999998s infinite"><g fill="none" stroke="#f9a8d4" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 22 8l-10 4.8L2 8Z"/>
+  <rect x="328.0" y="414" width="3" height="180" rx="1.5" fill="#ececec" opacity="0.85"/>
+  <g><rect x="348.0" y="406" width="55" height="21" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="359.0" y="421.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="33.8" lengthAdjust="spacing">EPIC</text></g>
+  <g><g transform="translate(524.0,408) scale(0.6250)" opacity="1.0"><g fill="none" stroke="#ffb020" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="568.0" y="421" text-anchor="end" font-size="13.2" font-weight="700" fill="#ffb020">1</text></g>
+  <g transform="translate(350.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 1.7999999999999998s infinite"><g fill="none" stroke="#ececec" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 22 8l-10 4.8L2 8Z"/>
         <path d="M6.2 10.4v5.2c0 1.9 2.6 3.4 5.8 3.4s5.8-1.5 5.8-3.4v-5.2M22 8v5.6"/></g></g>
-  <text class="sans" x="392.0" y="462" font-size="18.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">BookMyCampus</text>
-  <text class="mono" x="392.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#f9a8d4" fill-opacity="0.92">CAMPUS BOOKINGS</text>
-  <text x="352.0" y="510.0" font-size="12.6" fill="#9da7b3">Rooms, labs and kit with approvals,</text>
-  <text x="352.0" y="527.5" font-size="12.6" fill="#9da7b3">QR check-in and no-show release,</text>
-  <text x="352.0" y="545.0" font-size="12.6" fill="#9da7b3">plus a make-up class finder.</text>
-  <g><rect x="352.0" y="576" width="71" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="388" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Django</text></g>
-  <g><rect x="429.0" y="576" width="87" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="472" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="65.7" lengthAdjust="spacing">Postgres</text></g>
-  <g><rect x="522.0" y="576" width="63" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#f9a8d4" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="554" y="591" text-anchor="middle" font-size="12.6" fill="#f9a8d4" fill-opacity="0.95" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">React</text></g>
-  <text class="mono" x="568.0" y="442" text-anchor="end" font-size="12.6" fill="#7dd3fc" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
+  <text class="sans" x="392.0" y="462" font-size="18.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">BookMyCampus</text>
+  <text class="mono" x="392.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#ececec" fill-opacity="0.92">CAMPUS BOOKINGS</text>
+  <text x="352.0" y="510.0" font-size="12.6" fill="#8b8b8b">Rooms, labs and kit with approvals,</text>
+  <text x="352.0" y="527.5" font-size="12.6" fill="#8b8b8b">QR check-in and no-show release,</text>
+  <text x="352.0" y="545.0" font-size="12.6" fill="#8b8b8b">plus a make-up class finder.</text>
+  <g><rect x="352.0" y="576" width="71" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="388" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Django</text></g>
+  <g><rect x="429.0" y="576" width="87" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="472" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="65.7" lengthAdjust="spacing">Postgres</text></g>
+  <g><rect x="522.0" y="576" width="63" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="554" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">React</text></g>
+  <text class="mono" x="568.0" y="442" text-anchor="end" font-size="12.6" fill="#ffb020" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
   </g>
   <g class="ev5">
   <g>
-  <path d="M633.0,388 H849.0 A20,20 0 0 1 869.0,408 V600 A20,20 0 0 1 849.0,620 H633.0 A20,20 0 0 1 613.0,600 V408 A20,20 0 0 1 633.0,388 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg47" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.306"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
-  <path d="M630.0,388 H852.0 A20,20 0 0 1 872.0,408 V600 A20,20 0 0 1 852.0,620 H630.0 A20,20 0 0 1 610.0,600 V408 A20,20 0 0 1 630.0,388 Z" fill="#0d1117"/>
-  <path d="M630.0,388 H852.0 A20,20 0 0 1 872.0,408 V600 A20,20 0 0 1 852.0,620 H630.0 A20,20 0 0 1 610.0,600 V408 A20,20 0 0 1 630.0,388 Z" fill="url(#tg47)"/>
-  <path d="M630.0,388 H852.0 A20,20 0 0 1 872.0,408 V600 A20,20 0 0 1 852.0,620 H630.0 A20,20 0 0 1 610.0,600 V408 A20,20 0 0 1 630.0,388 Z" fill="url(#pane_p)"/>
-  <path d="M630.0,388 H852.0 A20,20 0 0 1 872.0,408 V600 A20,20 0 0 1 852.0,620 H630.0 A20,20 0 0 1 610.0,600 V408 A20,20 0 0 1 630.0,388 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M611.0,408 A20,20 0 0 1 630.0,389 H852.0 A20,20 0 0 1 871.0,408" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="630" y="617.5" width="222" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl48"><path d="M630.0,388 H852.0 A20,20 0 0 1 872.0,408 V600 A20,20 0 0 1 852.0,620 H630.0 A20,20 0 0 1 610.0,600 V408 A20,20 0 0 1 630.0,388 Z"/></clipPath><g clip-path="url(#cl48)"><rect x="479" y="388" width="131" height="232" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 3.6s infinite"/></g>
+  <path d="M624.0,388 H858.0 A14,14 0 0 1 872.0,402 V606 A14,14 0 0 1 858.0,620 H624.0 A14,14 0 0 1 610.0,606 V402 A14,14 0 0 1 624.0,388 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M624.0,388 H858.0 A14,14 0 0 1 872.0,402 V606 A14,14 0 0 1 858.0,620 H624.0 A14,14 0 0 1 610.0,606 V402 A14,14 0 0 1 624.0,388 Z" fill="url(#pane_p)"/>
+  <path d="M611.0,402 A14,14 0 0 1 624.0,389 H858.0 A14,14 0 0 1 871.0,402" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
   </g>
-  <rect x="610.0" y="414" width="3" height="180" rx="1.5" fill="#7dd3fc" opacity="0.85"/>
-  <g><rect x="630.0" y="406" width="67" height="21" rx="10.5" fill="#7dd3fc" fill-opacity="0.12" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1"/><circle cx="642.0" cy="416.5" r="2.4" fill="#7dd3fc"/><text class="mono" x="651.0" y="421.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#7dd3fc" textLength="35.0" lengthAdjust="spacing">RARE</text></g>
-  <g transform="translate(632.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 2.4s infinite"><g fill="none" stroke="#7dd3fc" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.8 2.2"/></g></g>
-  <text class="sans" x="674.0" y="462" font-size="18.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">TimedInk</text>
-  <text class="mono" x="674.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#7dd3fc" fill-opacity="0.92">EMAIL SCHEDULER</text>
-  <text x="634.0" y="510.0" font-size="12.6" fill="#9da7b3">Sends land on time through restarts,</text>
-  <text x="634.0" y="527.5" font-size="12.6" fill="#9da7b3">a wiped Redis and rate limits.</text>
-  <text x="634.0" y="545.0" font-size="12.6" fill="#9da7b3">73 hermetic tests prove it.</text>
-  <g><rect x="634.0" y="576" width="54" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="661" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Node</text></g>
-  <g><rect x="694.0" y="576" width="71" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="730" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">BullMQ</text></g>
-  <g><rect x="771.0" y="576" width="63" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="802" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">Redis</text></g>
-  <text class="mono" x="850.0" y="422" text-anchor="end" font-size="12.6" fill="#7dd3fc" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
+  <rect x="610.0" y="414" width="3" height="180" rx="1.5" fill="#8b8b8b" opacity="0.85"/>
+  <g><rect x="630.0" y="406" width="55" height="21" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="641.0" y="421.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="33.8" lengthAdjust="spacing">RARE</text></g>
+  <g transform="translate(632.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 2.4s infinite"><g fill="none" stroke="#8b8b8b" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.8 2.2"/></g></g>
+  <text class="sans" x="674.0" y="462" font-size="18.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">TimedInk</text>
+  <text class="mono" x="674.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#8b8b8b" fill-opacity="0.92">EMAIL SCHEDULER</text>
+  <text x="634.0" y="510.0" font-size="12.6" fill="#8b8b8b">Sends land on time through restarts,</text>
+  <text x="634.0" y="527.5" font-size="12.6" fill="#8b8b8b">a wiped Redis and rate limits.</text>
+  <text x="634.0" y="545.0" font-size="12.6" fill="#8b8b8b">73 hermetic tests prove it.</text>
+  <g><rect x="634.0" y="576" width="54" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="661" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">Node</text></g>
+  <g><rect x="694.0" y="576" width="71" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="730" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">BullMQ</text></g>
+  <g><rect x="771.0" y="576" width="63" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="802" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">Redis</text></g>
+  <text class="mono" x="850.0" y="422" text-anchor="end" font-size="12.6" fill="#ffb020" fill-opacity="0.9">&#9679; LIVE &#8599;</text>
   </g>
   <g class="ev6">
   <g>
-  <path d="M915.0,388 H1131.0 A20,20 0 0 1 1151.0,408 V600 A20,20 0 0 1 1131.0,620 H915.0 A20,20 0 0 1 895.0,600 V408 A20,20 0 0 1 915.0,388 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg49" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.306"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
-  <path d="M912.0,388 H1134.0 A20,20 0 0 1 1154.0,408 V600 A20,20 0 0 1 1134.0,620 H912.0 A20,20 0 0 1 892.0,600 V408 A20,20 0 0 1 912.0,388 Z" fill="#0d1117"/>
-  <path d="M912.0,388 H1134.0 A20,20 0 0 1 1154.0,408 V600 A20,20 0 0 1 1134.0,620 H912.0 A20,20 0 0 1 892.0,600 V408 A20,20 0 0 1 912.0,388 Z" fill="url(#tg49)"/>
-  <path d="M912.0,388 H1134.0 A20,20 0 0 1 1154.0,408 V600 A20,20 0 0 1 1134.0,620 H912.0 A20,20 0 0 1 892.0,600 V408 A20,20 0 0 1 912.0,388 Z" fill="url(#pane_p)"/>
-  <path d="M912.0,388 H1134.0 A20,20 0 0 1 1154.0,408 V600 A20,20 0 0 1 1134.0,620 H912.0 A20,20 0 0 1 892.0,600 V408 A20,20 0 0 1 912.0,388 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M893.0,408 A20,20 0 0 1 912.0,389 H1134.0 A20,20 0 0 1 1153.0,408" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="912" y="617.5" width="222" height="1.2" rx="0.6" fill="url(#refr_p)"/>
-  <clipPath id="cl50"><path d="M912.0,388 H1134.0 A20,20 0 0 1 1154.0,408 V600 A20,20 0 0 1 1134.0,620 H912.0 A20,20 0 0 1 892.0,600 V408 A20,20 0 0 1 912.0,388 Z"/></clipPath><g clip-path="url(#cl50)"><rect x="761" y="388" width="131" height="232" fill="url(#sheen_p)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 4.5s infinite"/></g>
+  <path d="M906.0,388 H1140.0 A14,14 0 0 1 1154.0,402 V606 A14,14 0 0 1 1140.0,620 H906.0 A14,14 0 0 1 892.0,606 V402 A14,14 0 0 1 906.0,388 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M906.0,388 H1140.0 A14,14 0 0 1 1154.0,402 V606 A14,14 0 0 1 1140.0,620 H906.0 A14,14 0 0 1 892.0,606 V402 A14,14 0 0 1 906.0,388 Z" fill="url(#pane_p)"/>
+  <path d="M893.0,402 A14,14 0 0 1 906.0,389 H1140.0 A14,14 0 0 1 1153.0,402" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
   </g>
-  <rect x="892.0" y="414" width="3" height="180" rx="1.5" fill="#7dd3fc" opacity="0.85"/>
-  <g><rect x="912.0" y="406" width="67" height="21" rx="10.5" fill="#7dd3fc" fill-opacity="0.12" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="1"/><circle cx="924.0" cy="416.5" r="2.4" fill="#7dd3fc"/><text class="mono" x="933.0" y="421.0" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#7dd3fc" textLength="35.0" lengthAdjust="spacing">RARE</text></g>
-  <g transform="translate(914.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 3.0s infinite"><g fill="none" stroke="#7dd3fc" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="m8.4 8-4.6 4 4.6 4M15.6 8l4.6 4-4.6 4M13.6 5.2l-3.2 13.6"/></g></g>
-  <text class="sans" x="956.0" y="462" font-size="18.0" font-weight="800" fill="#f0f3f6" letter-spacing="-0.4">PII Redaction</text>
-  <text class="mono" x="956.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#7dd3fc" fill-opacity="0.92">PRIVACY ENGINE</text>
-  <text x="916.0" y="510.0" font-size="12.6" fill="#9da7b3">Hybrid regex + NER engine swaps</text>
-  <text x="916.0" y="527.5" font-size="12.6" fill="#9da7b3">10 PII types for realistic fakes</text>
-  <text x="916.0" y="545.0" font-size="12.6" fill="#9da7b3">in .docx, tables kept intact.</text>
-  <g><rect x="916.0" y="576" width="71" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="952" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Python</text></g>
-  <g><rect x="993.0" y="576" width="63" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="1024" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">spaCy</text></g>
-  <g><rect x="1062.0" y="576" width="54" height="21" rx="10.5" fill="#ffffff" fill-opacity="0.055" stroke="#7dd3fc" stroke-opacity="0.32" stroke-width="1"/><text class="mono" x="1089" y="591" text-anchor="middle" font-size="12.6" fill="#7dd3fc" fill-opacity="0.95" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">docx</text></g>
+  <rect x="892.0" y="414" width="3" height="180" rx="1.5" fill="#8b8b8b" opacity="0.85"/>
+  <g><rect x="912.0" y="406" width="55" height="21" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="923.0" y="421.0" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="33.8" lengthAdjust="spacing">RARE</text></g>
+  <g transform="translate(914.0,444) scale(1.1667)" opacity="0.95" style="animation:breathe 4s ease-in-out 3.0s infinite"><g fill="none" stroke="#8b8b8b" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="m8.4 8-4.6 4 4.6 4M15.6 8l4.6 4-4.6 4M13.6 5.2l-3.2 13.6"/></g></g>
+  <text class="sans" x="956.0" y="462" font-size="18.0" font-weight="800" fill="#ececec" letter-spacing="-0.4">PII Redaction</text>
+  <text class="mono" x="956.0" y="478" font-size="12.6" letter-spacing="0.6" fill="#8b8b8b" fill-opacity="0.92">PRIVACY ENGINE</text>
+  <text x="916.0" y="510.0" font-size="12.6" fill="#8b8b8b">Hybrid regex + NER engine swaps</text>
+  <text x="916.0" y="527.5" font-size="12.6" fill="#8b8b8b">10 PII types for realistic fakes</text>
+  <text x="916.0" y="545.0" font-size="12.6" fill="#8b8b8b">in .docx, tables kept intact.</text>
+  <g><rect x="916.0" y="576" width="71" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="952" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="49.3" lengthAdjust="spacing">Python</text></g>
+  <g><rect x="993.0" y="576" width="63" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="1024" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="41.1" lengthAdjust="spacing">spaCy</text></g>
+  <g><rect x="1062.0" y="576" width="54" height="21" rx="5" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/><text class="mono" x="1089" y="591" text-anchor="middle" font-size="12.6" fill="#ececec" letter-spacing="0.4" textLength="32.8" lengthAdjust="spacing">docx</text></g>
   </g>
   <g class="ev8"><g>
-  <path d="M67,646 H1133 A18,18 0 0 1 1151,664 V740 A18,18 0 0 1 1133,758 H67 A18,18 0 0 1 49,740 V664 A18,18 0 0 1 67,646 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg51" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#c5f467" stop-opacity="0.170"/><stop offset="1" stop-color="#c5f467" stop-opacity="0"/></radialGradient>
-  <path d="M64,646 H1136 A18,18 0 0 1 1154,664 V740 A18,18 0 0 1 1136,758 H64 A18,18 0 0 1 46,740 V664 A18,18 0 0 1 64,646 Z" fill="#0d1117"/>
-  <path d="M64,646 H1136 A18,18 0 0 1 1154,664 V740 A18,18 0 0 1 1136,758 H64 A18,18 0 0 1 46,740 V664 A18,18 0 0 1 64,646 Z" fill="url(#tg51)"/>
-  <path d="M64,646 H1136 A18,18 0 0 1 1154,664 V740 A18,18 0 0 1 1136,758 H64 A18,18 0 0 1 46,740 V664 A18,18 0 0 1 64,646 Z" fill="url(#pane_p)"/>
-  <path d="M64,646 H1136 A18,18 0 0 1 1154,664 V740 A18,18 0 0 1 1136,758 H64 A18,18 0 0 1 46,740 V664 A18,18 0 0 1 64,646 Z" fill="none" stroke="url(#rim_p)" stroke-width="1.2"/>
-  <path d="M47,664 A18,18 0 0 1 64,647 H1136 A18,18 0 0 1 1153,664" fill="none" stroke="url(#spec_p)" stroke-width="1.4"/>
-  <rect x="64" y="755.5" width="1072" height="1.2" rx="0.6" fill="url(#refr_p)"/>
+  <path d="M60,646 H1140 A14,14 0 0 1 1154,660 V744 A14,14 0 0 1 1140,758 H60 A14,14 0 0 1 46,744 V660 A14,14 0 0 1 60,646 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M60,646 H1140 A14,14 0 0 1 1154,660 V744 A14,14 0 0 1 1140,758 H60 A14,14 0 0 1 46,744 V660 A14,14 0 0 1 60,646 Z" fill="url(#pane_p)"/>
+  <path d="M47,660 A14,14 0 0 1 60,647 H1140 A14,14 0 0 1 1153,660" fill="none" stroke="url(#spec_p)" stroke-width="1"/>
+  <rect x="60.0" y="646.2" width="64.0" height="1.4" rx="0.7" fill="#ffb020" opacity="0.55"/>
   </g>
-  <g><rect x="68" y="664" width="131" height="24" rx="12.0" fill="#c5f467" fill-opacity="0.12" stroke="#c5f467" stroke-opacity="0.45" stroke-width="1"/><circle cx="80.0" cy="676.0" r="2.4" fill="#c5f467"/><text class="mono" x="89.0" y="680.5" font-size="12.6" font-weight="600" letter-spacing="1.6" fill="#c5f467" textLength="99.2" lengthAdjust="spacing">SIDE QUESTS</text></g>
-  <text class="mono" x="215" y="681" font-size="12.6" fill="#9da7b3">more chapters of the same story</text>
-  <rect x="68.0" y="698" width="258.5" height="23" rx="11.5" fill="#fcd38d" fill-opacity="0.07" stroke="#fcd38d" stroke-opacity="0.35"/><text x="80.0" y="713.5" font-size="12.6"><tspan fill="#fcd38d" font-weight="700">GridSense</tspan><tspan fill="#9da7b3">  3D smart-grid digital twin</tspan></text>
-  <rect x="336.5" y="698" width="258.5" height="23" rx="11.5" fill="#f9a8d4" fill-opacity="0.07" stroke="#f9a8d4" stroke-opacity="0.35"/><text x="348.5" y="713.5" font-size="12.6"><tspan fill="#f9a8d4" font-weight="700">MindBloom</tspan><tspan fill="#9da7b3">  Gemini AI wellness for kids</tspan></text>
-  <rect x="605.0" y="698" width="258.5" height="23" rx="11.5" fill="#7dd3fc" fill-opacity="0.07" stroke="#7dd3fc" stroke-opacity="0.35"/><text x="617.0" y="713.5" font-size="12.6"><tspan fill="#7dd3fc" font-weight="700">Pixel-Board</tspan><tspan fill="#9da7b3">  8-bit multiplayer whiteboard</tspan></text>
-  <rect x="873.5" y="698" width="258.5" height="23" rx="11.5" fill="#c5f467" fill-opacity="0.07" stroke="#c5f467" stroke-opacity="0.35"/><text x="885.5" y="713.5" font-size="12.6"><tspan fill="#c5f467" font-weight="700">CampusWhisper</tspan><tspan fill="#9da7b3">  Anonymous confessions</tspan></text>
-  <rect x="68.0" y="728" width="258.5" height="23" rx="11.5" fill="#fcd38d" fill-opacity="0.07" stroke="#fcd38d" stroke-opacity="0.35"/><text x="80.0" y="743.5" font-size="12.6"><tspan fill="#fcd38d" font-weight="700">AlgoTrail</tspan><tspan fill="#9da7b3">  Algorithm visual playground</tspan></text>
-  <rect x="336.5" y="728" width="258.5" height="23" rx="11.5" fill="#f9a8d4" fill-opacity="0.07" stroke="#f9a8d4" stroke-opacity="0.35"/><text x="348.5" y="743.5" font-size="12.6"><tspan fill="#f9a8d4" font-weight="700">SUDARSHAN-X</tspan><tspan fill="#9da7b3">  Autonomous drone defence</tspan></text>
-  <rect x="605.0" y="728" width="258.5" height="23" rx="11.5" fill="#7dd3fc" fill-opacity="0.07" stroke="#7dd3fc" stroke-opacity="0.35"/><text x="617.0" y="743.5" font-size="12.6"><tspan fill="#7dd3fc" font-weight="700">KrishiVaani</tspan><tspan fill="#9da7b3">  Multilingual farming assistant</tspan></text>
+  <g><rect x="68" y="664" width="117" height="24" rx="4" fill="#ffb020" fill-opacity="0.08" stroke="#ffb020" stroke-opacity="0.55" stroke-width="1"/><text class="mono" x="79.0" y="680.5" font-size="12.6" font-weight="700" letter-spacing="1.2" fill="#ffb020" textLength="95.2" lengthAdjust="spacing">SIDE QUESTS</text></g>
+  <text class="mono" x="201" y="681" font-size="12.6" fill="#8b8b8b">more chapters of the same story</text>
+  <rect x="68.0" y="698" width="258.5" height="23" rx="11.5" fill="#ffb020" fill-opacity="0.07" stroke="#ffb020" stroke-opacity="0.35"/><text x="80.0" y="713.5" font-size="12.6"><tspan fill="#ffb020" font-weight="700">GridSense</tspan><tspan fill="#8b8b8b">  3D smart-grid digital twin</tspan></text>
+  <rect x="336.5" y="698" width="258.5" height="23" rx="11.5" fill="#ececec" fill-opacity="0.07" stroke="#ececec" stroke-opacity="0.35"/><text x="348.5" y="713.5" font-size="12.6"><tspan fill="#ececec" font-weight="700">MindBloom</tspan><tspan fill="#8b8b8b">  Gemini AI wellness for kids</tspan></text>
+  <rect x="605.0" y="698" width="258.5" height="23" rx="11.5" fill="#ffb020" fill-opacity="0.07" stroke="#ffb020" stroke-opacity="0.35"/><text x="617.0" y="713.5" font-size="12.6"><tspan fill="#ffb020" font-weight="700">Pixel-Board</tspan><tspan fill="#8b8b8b">  8-bit multiplayer whiteboard</tspan></text>
+  <rect x="873.5" y="698" width="258.5" height="23" rx="11.5" fill="#ffb020" fill-opacity="0.07" stroke="#ffb020" stroke-opacity="0.35"/><text x="885.5" y="713.5" font-size="12.6"><tspan fill="#ffb020" font-weight="700">CampusWhisper</tspan><tspan fill="#8b8b8b">  Anonymous confessions</tspan></text>
+  <rect x="68.0" y="728" width="258.5" height="23" rx="11.5" fill="#ffb020" fill-opacity="0.07" stroke="#ffb020" stroke-opacity="0.35"/><text x="80.0" y="743.5" font-size="12.6"><tspan fill="#ffb020" font-weight="700">AlgoTrail</tspan><tspan fill="#8b8b8b">  Algorithm visual playground</tspan></text>
+  <rect x="336.5" y="728" width="258.5" height="23" rx="11.5" fill="#ececec" fill-opacity="0.07" stroke="#ececec" stroke-opacity="0.35"/><text x="348.5" y="743.5" font-size="12.6"><tspan fill="#ececec" font-weight="700">SUDARSHAN-X</tspan><tspan fill="#8b8b8b">  Autonomous drone defence</tspan></text>
+  <rect x="605.0" y="728" width="258.5" height="23" rx="11.5" fill="#ffb020" fill-opacity="0.07" stroke="#ffb020" stroke-opacity="0.35"/><text x="617.0" y="743.5" font-size="12.6"><tspan fill="#ffb020" font-weight="700">KrishiVaani</tspan><tspan fill="#8b8b8b">  Multilingual farming assistant</tspan></text>
   </g>
 </svg>

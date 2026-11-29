@@ -9,7 +9,7 @@ All motion is transform / opacity / stroke-dashoffset, with no filters - see
 design.page() for why that matters in an animated <img>.
 """
 import profile as P
-from design import (BG0, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE, INKK,
+from design import (SIG, LIME, BG0, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE, INKK,
                     esc, card, page, section_header, ev, brut, sticker, uid)
 from icons import icon
 
@@ -94,15 +94,15 @@ def build_hud(d):
                 f'font-weight="800">COINS</text>'
                 f'<text class="sans" x="{cx + 30}" y="66" font-size="20" font-weight="900" fill="{INK}">'
                 f'{fmt(d.get("stars"))}</text>')
-    # location
+    # playtime
     lx = W - PAD
     body.append(f'<text class="mono" x="{lx}" y="40" text-anchor="end" font-size="9" letter-spacing="2" '
-                f'fill="{VIOLET}" font-weight="800">LOCATION</text>'
-                f'<text class="sans" x="{lx}" y="62" text-anchor="end" font-size="15" font-weight="800" '
-                f'fill="{INK}">Jalandhar, IN</text>'
-                f'<text class="mono" x="{lx}" y="78" text-anchor="end" font-size="9" fill="{FAINT}">'
-                f'<tspan fill="{ROSE}" style="animation:rec 1.2s steps(1) infinite">&#9679;</tspan>'
-                f' PLAYTIME {d.get("years_active", "-")} YRS</text>')
+                f'fill="{SIG}" font-weight="800">PLAYTIME</text>'
+                f'<text class="sans" x="{lx}" y="64" text-anchor="end" font-size="20" font-weight="800" '
+                f'fill="{INK}">{d.get("years_active", "-")} yrs</text>'
+                f'<text class="mono" x="{lx}" y="80" text-anchor="end" font-size="9" fill="{FAINT}">'
+                f'<tspan fill="{LIME}" style="animation:rec 1.2s steps(1) infinite">&#9679;</tspan>'
+                f' ONLINE</text>')
     return page(s, W, H, css, "\n  ".join(body), None, grid=False)
 
 

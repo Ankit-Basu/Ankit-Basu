@@ -20,8 +20,8 @@ import math
 import random
 
 import profile as P
-from design import (BG0, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE,
-                    esc, card, page, uid, ev, sticker)
+from design import (LIME, BG0, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE, SIG, OK, RAMP,
+                    esc, card, page, uid, ev, sticker, window, transmission)
 
 W = 1200
 PAD = 46
@@ -56,7 +56,7 @@ def ill_years(x, y, w, h, col, d):
         tot[day[:4]] += n
     years = sorted(tot)[-4:]
     peak = max([tot[k] for k in years] or [1]) or 1
-    ramp = [PURPLE, ROSE, CREAM, MINT]
+    ramp = RAMP
     base = y + h - 30
     colw = w / max(1, len(years))
     out = [f'<path d="M{x + 6} {base + 12}H{x + w - 6}" stroke="#ffffff" stroke-opacity="0.08"/>']
@@ -130,7 +130,7 @@ def ill_stars(x, y, w, h, col, d):
         out.append(f'<path d="M{ax:.0f} {ay:.0f}L{bx:.0f} {by:.0f}" stroke="{col}" stroke-opacity="0.35" '
                    f'stroke-width="1" stroke-dasharray="2 4" class="flow"/>')
     for k, (nx, ny, r, name, n) in enumerate(nodes):
-        c = [CREAM, VIOLET, ROSE, ROSE, MINT, MINT][k]
+        c = SIG if n >= 5 else (INK if k % 2 else DIM)
         if n >= 5:
             out.append(f'<circle cx="{nx:.0f}" cy="{ny:.0f}" r="{r + 4:.1f}" fill="none" stroke="{c}" '
                        f'stroke-opacity="0.6" class="halo" style="transform-origin:{nx:.0f}px {ny:.0f}px"/>')
@@ -182,9 +182,9 @@ def ill_spark(x, y, w, h, col, d):
 def ill_podium(x, y, w, h, col, d):
     T = P.TROPHIES
     spots = [  # (slot x fraction, block height, rank, trophy, medal colour)
-        (0.2, 52, 2, T[1], "#cbd5e1"),
-        (0.5, 76, 1, T[0], CREAM),
-        (0.8, 36, 3, T[3], "#f0b38a"),
+        (0.2, 52, 2, T[1], INK),
+        (0.5, 76, 1, T[0], SIG),
+        (0.8, 36, 3, T[3], DIM),
     ]
     base = y + h - 16
     out = []
@@ -231,7 +231,7 @@ def ill_dial(x, y, w, h, col, d):
     tx = x + 176
     rows = [("NOW", next((m[1] for m in P.BOSS["moves"] if m[2] == "now"), "-"), col),
             ("NEXT", next((m[1] for m in P.BOSS["moves"] if m[2] == "next"), "-"), DIM),
-            ("BOSS", P.BOSS["name"].title(), ROSE),
+            ("BOSS", P.BOSS["name"].title(), INK),
             ("YOU", "vote below", MINT)]
     for k, (lab, val, c) in enumerate(rows):
         yy = y + 40 + k * 32
@@ -245,19 +245,36 @@ ILLUSTRATIONS = [ill_years, ill_radar, ill_stars, ill_spark, ill_podium, ill_dia
 
 
 # ================================================================ the card
+# One display word per chapter, the window each illustration sits in, and
+# the strip's right-hand status.
+DISPLAY = [("ORIGIN", "years.log", "2023 → NOW"),
+           ("ARSENAL", "proficiency.radar", "LOADOUT VERIFIED"),
+           ("BUILDS", "projects.map", "12+ SYSTEMS"),
+           ("BATTLE LOG", "activity.12mo", "SYNCED DAILY"),
+           ("TROPHIES", "podium.dat", "PODIUM DATA"),
+           ("QUEST", "quest.dial", "PATH OPEN")]
+
+
 def build_chapter(i, d):
+    """A chapter break. The README's own take on the portfolio's section
+    head: a strip with a progress meter, a huge outlined chapter
+    number over one amber display word, the typed narrator line - and the
+    chapter's data illustration in a window. The window swaps sides from
+    chapter to chapter so the six breaks read as a rhythm, not a template."""
     num, kicker, title, line, col = P.CHAPTERS[i]
+    word, wtitle, right = DISPLAY[i]
     s = "c%d" % (i + 1)
     n = len(P.CHAPTERS)
-    fs = 13.5
+    H = 340
+    fs = 13
     tw = len(line) * fs * 0.6
     T = 11.0
-    css = ("@keyframes stamp{0%%{transform:translateY(12px);opacity:.5}100%%{transform:none;opacity:1}}"
-           ".stamp{animation:stamp 1.2s cubic-bezier(.22,1,.36,1)}"
+    flip = i % 2 == 1
+    css = ("@keyframes stamp{0%%{transform:translateY(14px);opacity:.4}100%%{transform:none;opacity:1}}"
+           ".stamp{animation:stamp 1.2s cubic-bezier(.16,1,.3,1)}"
            "@keyframes trace{0%%,8%%{stroke-dashoffset:1}60%%,100%%{stroke-dashoffset:0}}"
            ".trace{animation:trace 2.8s cubic-bezier(.45,.05,.35,1)}"
            "@keyframes say{0%%{width:0}32%%,100%%{width:%.1fpx}}.say{animation:say %.1fs steps(%d,end) infinite}"
-           "@keyframes caret{0%%,49%%{opacity:1}50%%,100%%{opacity:0}}.caret{animation:caret 1s steps(1) infinite}"
            "@keyframes tw{0%%,100%%{opacity:1}50%%{opacity:.45}}.tw{animation:tw 2.6s ease-in-out infinite}"
            "@keyframes halo{0%%{transform:scale(.8);opacity:.9}100%%{transform:scale(1.9);opacity:0}}"
            ".halo{animation:halo 2.4s ease-out infinite}"
@@ -267,53 +284,44 @@ def build_chapter(i, d):
            ".bob{animation:bob 2.8s ease-in-out infinite}"
            "@keyframes flowd{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}"
            ".flow{animation:flowd 1.6s linear infinite}"
-           "@keyframes seg{0%%,100%%{opacity:1}50%%{opacity:.55}}"
+           "@keyframes numtr{0%%,10%%{stroke-dashoffset:1}70%%,100%%{stroke-dashoffset:0}}"
+           ".numtr{animation:numtr 3.2s cubic-bezier(.45,.05,.35,1)}"
            % (tw + 4, T, len(line)))
 
-    body = []
-    body.append(card(s, 24, 14, W - 48, H - 28, r=24, tint=col, tint_op=0.12))
-    # HUD corner brackets
-    L = 16
-    for (bx, by, dx, dy) in [(38, 28, 1, 1), (W - 38, 28, -1, 1), (38, H - 28, 1, -1), (W - 38, H - 28, -1, -1)]:
-        body.append(f'<path d="M{bx} {by + dy * L}V{by}H{bx + dx * L}" fill="none" stroke="{col}" '
-                    f'stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>')
+    body = [transmission(s, 18, W, "%02d · %s" % (i + 1, kicker), right=right, step=(i, n))]
 
-    # numeral: big, solid, gradient - legible at any size
-    gid = "ng_" + s
-    body.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
-                f'<stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="{col}"/></linearGradient>')
-    nx = 70
+    # columns swap every chapter
+    ww = 514
+    wx = 46 if flip else W - 46 - ww
+    x0 = (46 + ww + 50) if flip else 52
+
+    # kicker: an amber diamond and the chapter's label - the big outlined
+    # number below already says which chapter this is
+    body.append(f'<g class="ev1"><text class="mono" x="{x0}" y="109" font-size="11" letter-spacing="2" fill="{DIM}">'
+                f'<tspan fill="{SIG}">&#9672;</tspan> {esc(kicker.replace(" ", "_"))}</text></g>')
+
+    # an outlined sector number that traces itself, then one amber word
     body.append(f'<g class="stamp">'
-                f'<text class="mono" x="{nx + 2}" y="70" font-size="10" font-weight="600" letter-spacing="3.4" '
-                f'fill="{col}">CHAPTER</text>'
-                f'<text class="sans" x="{nx - 4}" y="160" font-size="96" font-weight="800" letter-spacing="-5" '
-                f'fill="url(#{gid})">{i + 1:02d}</text>'
-                f'<rect x="{nx}" y="180" width="44" height="2" rx="1" fill="{col}"/></g>')
+                f'<text class="disp numtr" x="{x0 - 4}" y="196" font-size="84" fill="none" stroke="{INK}" '
+                f'stroke-opacity="0.55" stroke-width="1.4" pathLength="1" stroke-dasharray="1 1" '
+                f'stroke-dashoffset="0" textLength="128" lengthAdjust="spacingAndGlyphs">{i + 1:02d}</text>'
+                f'<rect x="{x0 + 140}" y="150" width="56" height="3" fill="{SIG}"/>'
+                f'<text class="disp" x="{x0 - 3}" y="258" font-size="54" fill="{SIG}" '
+                f'textLength="{min(len(word) * 41, 520)}" lengthAdjust="spacingAndGlyphs">{esc(word)}</text></g>')
 
-    # text column
-    tx = 230
-    st, _ = sticker(tx, 46, kicker, col, fs=9.6, h=24)
-    body.append(f'<g class="ev1">{st}</g>')
-    body.append(f'<text class="sans ev2" x="{tx}" y="118" font-size="32" font-weight="800" fill="{INK}" '
-                f'letter-spacing="-0.6">{esc(title)}</text>')
+    # the narrative title and the narrator line, typed
+    body.append(f'<text class="ev2" x="{x0}" y="290" font-size="15" font-weight="600" fill="{INK}">{esc(title)}</text>')
     cid = uid("say")
-    body.append(f'<clipPath id="{cid}"><rect class="say" x="{tx - 2}" y="132" width="{tw + 4:.1f}" height="24"/></clipPath>'
-                f'<text class="mono" x="{tx}" y="150" font-size="{fs}" fill="{DIM}" textLength="{tw:.1f}" '
+    body.append(f'<clipPath id="{cid}"><rect class="say" x="{x0 - 2}" y="300" width="{tw + 4:.1f}" height="24"/></clipPath>'
+                f'<text class="mono" x="{x0}" y="318" font-size="{fs}" fill="{DIM}" textLength="{tw:.1f}" '
                 f'lengthAdjust="spacingAndGlyphs" clip-path="url(#{cid})">{esc(line)}</text>')
-    # progress rail
-    segw, gap = 46, 6
-    for k in range(n):
-        fill, op = (col, 1) if k == i else ((col, 0.4) if k < i else ("#ffffff", 0.1))
-        anim = ' style="animation:seg 1.6s ease-in-out infinite"' if k == i else ""
-        body.append(f'<rect x="{tx + k * (segw + gap)}" y="184" width="{segw}" height="4" rx="2" fill="{fill}" '
-                    f'fill-opacity="{op}"{anim}/>')
-    body.append(f'<text class="mono ev3" x="{tx + n * (segw + gap) + 8}" y="190" font-size="9" letter-spacing="1.8" '
-                f'fill="{FAINT}">{i + 1:02d} / {n:02d} &#183; {"LOADING NEXT" if i < n - 1 else "FINAL CHAPTER"}</text>')
 
-    # illustration
-    dx = 806
-    body.append(f'<rect x="{dx - 20}" y="44" width="1" height="{H - 88}" fill="#ffffff" opacity="0.08"/>')
-    ix, iy, iw, ih = dx, 36, W - 58 - dx, H - 72
-    svg, extra = ILLUSTRATIONS[i](ix, iy, iw, ih, col, d)
-    body.append(f'<g class="ev2">{svg}</g>')
+    # illustration window
+    wy, wh = 84, 238
+    wsvg, top = window(s, wx, wy, ww, wh, wtitle, right="&#9679; LIVE")
+    body.append(f'<g class="ev2">{wsvg}')
+    ix, iy, iw, ih = wx + 22, top + 8, ww - 44, wh - (top - wy) - 16
+    svg, extra = ILLUSTRATIONS[i](ix, iy, iw, ih, SIG, d)
+    body.append(svg)
+    body.append("</g>")
     return page(s, W, H, css + extra, "\n  ".join(body), None, grid=False)

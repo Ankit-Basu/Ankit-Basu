@@ -13,7 +13,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import profile as P  # noqa: E402
-from design import (BG0, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET,  # noqa: E402
+from design import (SIG, RAMP, LIME,  # noqa: E402
+                    BG0, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET,
                     RARITY, esc, rr, card, chip_row, xpbar, ring, page,
                     section_header, uid, ev, lighten)
 from icons import icon  # noqa: E402
@@ -22,6 +23,7 @@ import arcade  # noqa: E402
 import game  # noqa: E402
 import chapters  # noqa: E402
 import buttons  # noqa: E402
+import viz  # noqa: E402
 from design import sticker, brut, INKK  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,21 +52,6 @@ def load():
 
 def fmt(n):
     return "-" if n is None else format(int(n), ",")
-
-
-def load_avatar():
-    """The profile photo, pre-cropped and base64'd into data/avatar.txt.
-
-    It has to be embedded rather than referenced: GitHub renders these panels
-    through <img>, and an SVG loaded that way is not allowed to fetch external
-    resources, so <image href="profile.jpg"> would silently render nothing.
-    Regenerate with scripts/make_avatar.py after changing profile.jpg.
-    """
-    p = os.path.join(ROOT, "data", "avatar.txt")
-    if not os.path.exists(p):
-        print("  note: data/avatar.txt missing - banner will omit the portrait")
-        return None
-    return open(p, encoding="utf-8").read().strip()
 
 
 def write(name, svg):
@@ -129,10 +116,10 @@ def build_stats(d):
   </g>""")
 
     tiles = [("pulse", fmt(d.get("total_contributions")), "TOTAL CONTRIBUTIONS",
-              "since " + d["created_at"][:7], CREAM),
-             ("flame", fmt(d.get("longest")), "LONGEST STREAK", "consecutive days", ROSE),
-             ("repo", fmt(d["repos"]), "PUBLIC REPOSITORIES", "%s forks" % d["forks"], MINT),
-             ("star", fmt(d["stars"]), "STARS EARNED", "%s followers" % d["followers"], VIOLET)]
+              "since " + d["created_at"][:7], SIG),
+             ("flame", fmt(d.get("longest")), "LONGEST STREAK", "consecutive days", SIG),
+             ("repo", fmt(d["repos"]), "PUBLIC REPOSITORIES", "%s forks" % d["forks"], SIG),
+             ("star", fmt(d["stars"]), "STARS EARNED", "%s followers" % d["followers"], SIG)]
     tw, gap = 262, 20
     for i, (ic, val, lab, sub, col) in enumerate(tiles):
         x = PAD + i * (tw + gap)
@@ -148,82 +135,31 @@ def build_stats(d):
                     f'font-size="9.6" fill="{DIM}" fill-opacity="0.85">{esc(sub)}</text>')
         body.append("</g>")
 
-    # -- languages
-    langs = sorted(d["languages"].items(), key=lambda kv: -kv[1]["size"])[:6]
-    total = sum(v["size"] for _, v in langs) or 1
+    # -- a full year of contributions, edge to edge. Languages moved to their
+    #    own panel (the orbit), so this card is all calendar.
     body.append('<g class="ev5">')
-    body.append(card(s, PAD, 258, 600, 180, r=20, tint=CREAM, tint_op=0.09))
-    body.append(f'<text class="mono" x="{PAD + 26}" y="288" font-size="10.5" letter-spacing="3" '
-                f'fill="{CREAM}" fill-opacity="0.9" font-weight="600">LANGUAGE DISTRIBUTION</text>')
-    body.append(f'<rect x="{PAD + 26}" y="296" width="548" height="1" fill="#ffffff" opacity="0.08"/>')
-    for i, (name, meta) in enumerate(langs):
-        y = 318 + i * 20
-        pct = 100.0 * meta["size"] / total
-        col = LANG_COLORS.get(name, meta.get("color") or "#8fb8c9")
-        # CSS is #563d7c, C is #555555 - fine as a dot, unreadable as text
-        txt = lighten(col, 0.5)
-        body.append(f'<circle cx="{PAD + 32}" cy="{y - 4}" r="4" fill="{col}"/>')
-        body.append(f'<text x="{PAD + 44}" y="{y}" font-size="11.4" fill="{DIM}">{esc(name)}</text>')
-        body.append(xpbar(s, PAD + 168, y - 8, 320, pct, lighten(col, 0.18), h=6,
-                          delay=0.7 + i * 0.09, track=0.08))
-        body.append(f'<text class="mono" x="{PAD + 574}" y="{y}" text-anchor="end" font-size="10.4" '
-                    f'font-weight="700" fill="{txt}">{pct:.1f}%</text>')
-    body.append("</g>")
-
-    # -- right panel: real heatmap when the calendar is available
-    body.append('<g class="ev6">')
-    body.append(card(s, 666, 258, 488, 180, r=20, tint=MINT, tint_op=0.10))
+    body.append(card(s, PAD, 258, W - 2 * PAD, 180, r=14, tint=SIG))
     cal = d.get("calendar") or []
-    if cal:
-        weeks = 30
-        recent = cal[-weeks * 7:]
-        peak = max([n for _, n in recent] or [1]) or 1
-        # Bucket by quartiles of the active days. A linear ramp against the
-        # peak lumps almost everything into level 1 whenever one busy day
-        # dwarfs the rest, which flattens the whole grid to a single tone.
-        active = sorted(n for _, n in recent if n > 0)
-        cuts = [active[int(len(active) * q)] for q in (0.25, 0.5, 0.75)] if active else [1, 2, 3]
-        body.append('<text class="mono" x="692" y="288" font-size="10.5" letter-spacing="3" '
-                    'fill="%s" fill-opacity="0.9" font-weight="600">'
-                    'CONTRIBUTION HEATMAP &#183; LAST 30 WEEKS</text>' % MINT)
-        body.append('<rect x="692" y="296" width="436" height="1" fill="#ffffff" opacity="0.08"/>')
-        step, cell = 14.3, 11.6
-        for idx, (day, n) in enumerate(recent):
-            cx = 694 + (idx // 7) * step
-            cy = 308 + (idx % 7) * step
-            lvl = 0 if n == 0 else 1 + sum(1 for c in cuts if n > c)
-            fill = ["#ffffff", MINT, MINT, MINT, MINT][lvl]
-            op = [0.06, 0.18, 0.38, 0.62, 0.92][lvl]
-            dl = 0.6 + (idx // 7) * 0.018
-            body.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3" '
-                        f'fill="{fill}" opacity="{op}" class="{ev(6 + idx // 7)}"/>')
-        body.append(f'<text class="mono" x="692" y="425" font-size="9" fill="{DIM}">LESS</text>')
-        for j in range(5):
-            fill = ["#ffffff", MINT, MINT, MINT, MINT][j]
-            op = [0.06, 0.18, 0.38, 0.62, 0.92][j]
-            body.append(f'<rect x="{728 + j * 15}" y="416" width="11" height="11" rx="3" '
-                        f'fill="{fill}" opacity="{op}"/>')
-        body.append(f'<text class="mono" x="{728 + 5 * 15 + 4}" y="425" font-size="9" fill="{DIM}">MORE</text>')
-        body.append(f'<text class="mono" x="1128" y="425" text-anchor="end" font-size="9.4" '
-                    f'fill="{DIM}">PEAK {peak}/DAY</text>')
-    else:
-        body.append('<text class="mono" x="692" y="288" font-size="10.5" letter-spacing="3" '
-                    'fill="%s" fill-opacity="0.9" font-weight="600">PROFILE SIGNAL</text>' % MINT)
-        body.append('<rect x="692" y="296" width="436" height="1" fill="#ffffff" opacity="0.08"/>')
-        rows = [("users", "Followers", fmt(d["followers"]), CREAM),
-                ("fork", "Forks of my work", fmt(d["forks"]), ROSE),
-                ("clock", "Years on GitHub", str(d.get("years_active", "-")), MINT),
-                ("flame", "Current streak",
-                 "%s day%s" % (fmt(d.get("current")), "" if d.get("current") == 1 else "s"),
-                 VIOLET)]
-        for i, (ic, lab, val, col) in enumerate(rows):
-            y = 324 + i * 30
-            body.append(icon(ic, 694, y - 14, 18, col, 1.7, 0.85))
-            body.append(f'<text x="722" y="{y}" font-size="12" fill="{DIM}">{esc(lab)}</text>')
-            body.append(f'<text class="sans" x="1128" y="{y + 1}" text-anchor="end" font-size="17" '
-                        f'font-weight="800" fill="{col}">{esc(val)}</text>')
-            if i < 3:
-                body.append(f'<rect x="694" y="{y + 11}" width="434" height="1" fill="#ffffff" opacity="0.06"/>')
+    weeks = 52
+    recent = cal[-weeks * 7:]
+    peak = max([n for _, n in recent] or [1]) or 1
+    # quartiles of the active days, so one huge day can't flatten the grid
+    active = sorted(n for _, n in recent if n > 0)
+    cuts = [active[int(len(active) * q)] for q in (0.25, 0.5, 0.75)] if active else [1, 2, 3]
+    body.append(f'<text class="mono" x="{PAD + 24}" y="286" font-size="10.5" letter-spacing="2.4" '
+                f'fill="{SIG}" font-weight="600">CONTRIBUTION HEATMAP &#183; LAST 52 WEEKS</text>')
+    body.append(f'<text class="mono" x="{W - PAD - 24}" y="286" text-anchor="end" font-size="10" '
+                f'fill="{DIM}">PEAK {peak}/DAY</text>')
+    step = (W - 2 * PAD - 48) / weeks
+    cell = step - 3.2
+    fills = ["#ffffff"] + RAMP
+    ops = [0.05, 1, 1, 1, 1]
+    for idx, (day, n) in enumerate(recent):
+        cx = PAD + 24 + (idx // 7) * step
+        cy = 300 + (idx % 7) * step
+        lvl = 0 if n == 0 else 1 + sum(1 for c in cuts if n > c)
+        body.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell:.1f}" height="{cell:.1f}" rx="2.5" '
+                    f'fill="{fills[lvl]}" fill-opacity="{ops[lvl]}" class="{ev(6 + idx // 14)}"/>')
     body.append("</g>")
 
     body.append(f'<text class="mono" x="{W // 2}" y="462" text-anchor="middle" font-size="9.6" '
@@ -379,8 +315,6 @@ def build_footer():
     body.append(f'<rect x="{W // 2 - 190}" y="80" width="380" height="1" fill="url(#spec_{s})"/>')
     body.append(f'<text x="{W // 2}" y="112" text-anchor="middle" font-size="15" '
                 f'font-style="italic" fill="{DIM}">&#8220;{esc(P.QUOTE)}&#8221;</text>')
-    body.append(f'<text class="mono" x="{W // 2}" y="140" text-anchor="middle" font-size="9.6" '
-                f'letter-spacing="2.6" fill="{FAINT}">{esc(P.LOCATION.upper())}</text>')
     body.append("</g>")
     st, stw = sticker(0, 0, "TO BE CONTINUED", CREAM, fs=10, h=26)
     body.append('<g class="ev4" transform="translate(%d 164)"><g style="animation:breathe2 3s ease-in-out infinite">%s</g></g>'
@@ -408,6 +342,8 @@ def main():
     write("city.svg", story.build_city(d))
     write("companion.svg", arcade.build_companion(d))
     write("ticker.svg", arcade.build_ticker(d))
+    write("radar.svg", viz.build_radar(d))
+    write("orbit.svg", viz.build_orbit(d))
     write("trophies.svg", build_trophies(d))
     boss_pct = next((q[2] for q in P.QUESTS if q[0] == P.BOSS["quest"]), 0)
     write("boss.svg", game.build_boss(boss_pct))

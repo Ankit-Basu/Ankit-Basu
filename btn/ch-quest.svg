@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 48" width="170" height="48" role="img">
-<style>text{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif}</style>
-<path d="M11.5 1.5H158.5A10 10 0 0 1 168.5 11.5V33.5A10 10 0 0 1 158.5 43.5H11.5A10 10 0 0 1 1.5 33.5V11.5A10 10 0 0 1 11.5 1.5Z" fill="#161b22" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
-<text x="22.5" y="27.1" text-anchor="middle" font-size="13" font-weight="700" fill="#f9a8d4" letter-spacing="0.5">VI</text>
-<rect x="39.5" y="12.5" width="1" height="20" fill="#ffffff" opacity="0.14"/>
-<text x="51.5" y="27.4" font-size="14" font-weight="600" fill="#f0f3f6" textLength="105.0" lengthAdjust="spacing">Current quest</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 112 43" width="112" height="43" role="img">
+<style>text{font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace}</style>
+<path d="M8.5 1.5H103.5A7 7 0 0 1 110.5 8.5V34.5A7 7 0 0 1 103.5 41.5H8.5A7 7 0 0 1 1.5 34.5V8.5A7 7 0 0 1 8.5 1.5Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1"/>
+<text x="23.5" y="26.1" text-anchor="middle" font-size="13" font-weight="700" fill="#ffb020">06</text>
+<rect x="43.5" y="12.5" width="1" height="18" fill="#ffffff" opacity="0.14"/>
+<text x="55.5" y="26.0" font-size="12.5" font-weight="700" fill="#ececec" letter-spacing="1.4" textLength="43.1" lengthAdjust="spacing">QUEST</text>
 </svg>

@@ -1,257 +1,180 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 336" width="1200" height="336" role="img">
 
   <defs>
-    <linearGradient id="pane_t" x1="0" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.022"/>
+    <linearGradient id="pane_t" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
     </linearGradient>
-
-    <linearGradient id="rim_t" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
-      <stop offset="22%" stop-color="#fcd38d" stop-opacity="0.18"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="74%" stop-color="#f9a8d4" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.34"/>
-    </linearGradient>
-
-    <linearGradient id="refr_t" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#f9a8d4" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
-    </linearGradient>
-
     <linearGradient id="spec_t" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="sheen_t" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.17"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
-    <linearGradient id="bg_t" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#0d1117"/>
+    <linearGradient id="refr_t" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffb020" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffb020" stop-opacity="0"/>
     </linearGradient>
-
-    <radialGradient id="vig_t" cx="50%" cy="42%" r="72%">
-      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-    </radialGradient>
-
-    <filter id="blob_t" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="96"/>
-    </filter>
-    <filter id="soft_t" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="glow_t" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowS_t" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="1.8" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="drop_t" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-    <filter id="dropS_t" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-
-    <filter id="grain_t" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
-    </filter>
-
-    <pattern id="grid_t" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="0.9" fill="#ffffff" fill-opacity="0.05"/>
-    </pattern>
-    <pattern id="scan_t" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
+    <linearGradient id="rim_t" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid_t" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
     </pattern>
   </defs>
 <style>
-    .mono { font-family:'JetBrains Mono','Fira Code','SFMono-Regular',ui-monospace,Consolas,monospace; }
-    .sans { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    text { font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
-    @keyframes drift  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(38px,-26px) scale(1.14)} }
-    @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1.06)} 50%{transform:translate(-44px,30px) scale(.9)} }
-    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(26px,34px)} }
-    @keyframes breathe{ 0%,100%{opacity:.30} 50%{opacity:.72} }
-    @keyframes blink  { 0%,45%{opacity:1} 50%,95%{opacity:.15} 100%{opacity:1} }
+    .mono { font-family:'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace; }
+    .sans { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    .disp { font-family:'Syne','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight:800; }
+    text { font-family:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif; }
+    @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
-    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.75} 86%{opacity:.75} 100%{transform:translateY(-180px);opacity:0} }
+    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.6} 86%{opacity:.6} 100%{transform:translateY(-160px);opacity:0} }
     @keyframes spin   { from{transform:rotate(0)} to{transform:rotate(360deg)} }
     @keyframes spinR  { from{transform:rotate(360deg)} to{transform:rotate(0)} }
-    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev0{animation:ev0 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev1{animation:ev1 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev2{0%,12.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev2{animation:ev2 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev3{0%,18.5%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev3{animation:ev3 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev4{0%,24.7%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev4{animation:ev4 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev5{0%,30.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev5{animation:ev5 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev6{0%,37.1%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev6{animation:ev6 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev7{0%,43.2%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev7{animation:ev7 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev8{0%,49.4%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev8{animation:ev8 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev9{0%,55.6%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev9{animation:ev9 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev10{0%,61.8%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev10{animation:ev10 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev11{0%,67.9%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev11{animation:ev11 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev12{animation:ev12 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev13{animation:ev13 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev14{animation:ev14 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev15{animation:ev15 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev16{animation:ev16 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev17{animation:ev17 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev18{animation:ev18 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev19{animation:ev19 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev20{animation:ev20 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev21{animation:ev21 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev22{animation:ev22 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev23{animation:ev23 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev24{animation:ev24 1.70s cubic-bezier(.22,1,.36,1);}
-    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(14px)}100%{opacity:1;transform:translateY(0)}}
-    .ev25{animation:ev25 1.70s cubic-bezier(.22,1,.36,1);}
+    @keyframes drift  { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift2 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift3 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes ev0{0%,0.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev0{animation:ev0 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev1{0%,6.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev1{animation:ev1 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev2{0%,12.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev2{animation:ev2 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev3{0%,18.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev3{animation:ev3 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev4{0%,25.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev4{animation:ev4 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev5{0%,31.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev5{animation:ev5 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev6{0%,37.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev6{animation:ev6 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev7{0%,43.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev7{animation:ev7 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev8{0%,50.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev8{animation:ev8 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev9{0%,56.2%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev9{animation:ev9 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev10{0%,62.5%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev10{animation:ev10 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev11{0%,68.8%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev11{animation:ev11 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev12{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev12{animation:ev12 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev13{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev13{animation:ev13 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev14{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev14{animation:ev14 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev15{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev15{animation:ev15 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev16{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev16{animation:ev16 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev17{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev17{animation:ev17 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev18{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev18{animation:ev18 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev19{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev19{animation:ev19 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev20{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev20{animation:ev20 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev21{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev21{animation:ev21 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev22{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev22{animation:ev22 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev23{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev23{animation:ev23 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev24{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev24{animation:ev24 1.60s cubic-bezier(.16,1,.3,1);}
+    @keyframes ev25{0%,72.0%{opacity:.5;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+    .ev25{animation:ev25 1.60s cubic-bezier(.16,1,.3,1);}
 
     @keyframes halo{0%,100%{opacity:.20}50%{opacity:.55}}
     @keyframes tst0{0%,0.00%{transform:translateX(40px);opacity:0}3.00%,30.33%{transform:translateX(0);opacity:1}33.33%,100%{transform:translateX(40px);opacity:0}}.tst0{animation:tst0 15s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes tst1{0%,33.33%{transform:translateX(40px);opacity:0}36.33%,63.67%{transform:translateX(0);opacity:1}66.67%,100%{transform:translateX(40px);opacity:0}}.tst1{animation:tst1 15s cubic-bezier(.22,1,.36,1) infinite}
 @keyframes tst2{0%,66.67%{transform:translateX(40px);opacity:0}69.67%,97.00%{transform:translateX(0);opacity:1}100.00%,100%{transform:translateX(40px);opacity:0}}.tst2{animation:tst2 15s cubic-bezier(.22,1,.36,1) infinite}
 </style>
-<rect width="1200" height="336" rx="20" fill="#0d1117"/>
-  <rect width="1200" height="336" rx="20" fill="url(#grid_t)"/>
+<rect width="1200" height="336" rx="16" fill="#0d1117"/>
 <g class="ev0">
-    <g transform="translate(55,56)">
-      <path d="M0,-9 L7.8,-4.5 L7.8,4.5 L0,9 L-7.8,4.5 L-7.8,-4.5 Z" fill="none"
-            stroke="#c5f467" stroke-opacity="0.75" stroke-width="1.4"/>
-      <circle r="3" fill="#c5f467" style="animation:breathe 2.4s ease-in-out infinite"/>
-    </g>
-    <text class="mono" x="74" y="61" font-size="12.7" letter-spacing="3.4" fill="#c5f467"
-          fill-opacity="0.9" font-weight="600">UNLOCKED</text>
-    <text x="46" y="89" font-size="25.0" font-weight="700" fill="#f0f3f6" letter-spacing="-0.4">Achievements &amp; milestones</text>
+    <text class="mono" x="46" y="61" font-size="12.7" fill="#ffb020">&#9672;</text>
+    <text class="mono" x="66" y="61" font-size="12.7" letter-spacing="2.6" fill="#ffb020"
+          font-weight="600">UNLOCKED</text>
+    <text x="46" y="91" font-size="26.0" font-weight="700" fill="#ececec" letter-spacing="-0.5">Achievements &amp; milestones</text>
   </g>
   <g class="ev1">
   <g>
-  <path d="M69,112 H285 A20,20 0 0 1 305,132 V288 A20,20 0 0 1 285,308 H69 A20,20 0 0 1 49,288 V132 A20,20 0 0 1 69,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg82" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#fcd38d" stop-opacity="0.306"/><stop offset="1" stop-color="#fcd38d" stop-opacity="0"/></radialGradient>
-  <path d="M66,112 H288 A20,20 0 0 1 308,132 V288 A20,20 0 0 1 288,308 H66 A20,20 0 0 1 46,288 V132 A20,20 0 0 1 66,112 Z" fill="#0d1117"/>
-  <path d="M66,112 H288 A20,20 0 0 1 308,132 V288 A20,20 0 0 1 288,308 H66 A20,20 0 0 1 46,288 V132 A20,20 0 0 1 66,112 Z" fill="url(#tg82)"/>
-  <path d="M66,112 H288 A20,20 0 0 1 308,132 V288 A20,20 0 0 1 288,308 H66 A20,20 0 0 1 46,288 V132 A20,20 0 0 1 66,112 Z" fill="url(#pane_t)"/>
-  <path d="M66,112 H288 A20,20 0 0 1 308,132 V288 A20,20 0 0 1 288,308 H66 A20,20 0 0 1 46,288 V132 A20,20 0 0 1 66,112 Z" fill="none" stroke="url(#rim_t)" stroke-width="1.2"/>
-  <path d="M47,132 A20,20 0 0 1 66,113 H288 A20,20 0 0 1 307,132" fill="none" stroke="url(#spec_t)" stroke-width="1.4"/>
-  <rect x="66" y="305.5" width="222" height="1.2" rx="0.6" fill="url(#refr_t)"/>
-  <clipPath id="cl83"><path d="M66,112 H288 A20,20 0 0 1 308,132 V288 A20,20 0 0 1 288,308 H66 A20,20 0 0 1 46,288 V132 A20,20 0 0 1 66,112 Z"/></clipPath><g clip-path="url(#cl83)"><rect x="-85" y="112" width="131" height="196" fill="url(#sheen_t)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 0.0s infinite"/></g>
+  <path d="M60,112 H294 A14,14 0 0 1 308,126 V294 A14,14 0 0 1 294,308 H60 A14,14 0 0 1 46,294 V126 A14,14 0 0 1 60,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M60,112 H294 A14,14 0 0 1 308,126 V294 A14,14 0 0 1 294,308 H60 A14,14 0 0 1 46,294 V126 A14,14 0 0 1 60,112 Z" fill="url(#pane_t)"/>
+  <path d="M47,126 A14,14 0 0 1 60,113 H294 A14,14 0 0 1 307,126" fill="none" stroke="url(#spec_t)" stroke-width="1"/>
+  <rect x="60.0" y="112.2" width="64.0" height="1.4" rx="0.7" fill="#ffb020" opacity="0.71"/>
   </g>
-  <circle cx="177" cy="158" r="30" fill="#fcd38d" fill-opacity="0.09" stroke="#fcd38d" stroke-opacity="0.38" stroke-width="1.3"/>
-  <circle cx="177" cy="158" r="35" fill="none" stroke="#fcd38d" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.0s infinite"/>
-  <g transform="translate(163,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#fcd38d" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6.2"/><path d="m12 12.4 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3Z"/>
+  <circle cx="177" cy="158" r="30" fill="#ffb020" fill-opacity="0.09" stroke="#ffb020" stroke-opacity="0.38" stroke-width="1.3"/>
+  <circle cx="177" cy="158" r="35" fill="none" stroke="#ffb020" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.0s infinite"/>
+  <g transform="translate(163,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#ffb020" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6.2"/><path d="m12 12.4 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3Z"/>
         <path d="M8.6 9.4 6 2.6h12l-2.6 6.8"/></g></g>
-  <text class="sans" x="177" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#f0f3f6">Hackathon Wins</text>
-  <text x="177" y="225" text-anchor="middle" font-size="12.6" fill="#9da7b3">National &amp; university podiums</text>
+  <text class="sans" x="177" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#ececec">Hackathon Wins</text>
+  <text x="177" y="225" text-anchor="middle" font-size="12.6" fill="#8b8b8b">National &amp; university podiums</text>
   <rect x="88" y="238" width="178" height="1" fill="#ffffff" opacity="0.09"/>
-  <text class="sans" x="177" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#fcd38d" letter-spacing="-1">5+</text>
-  <text class="mono" x="177" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#9da7b3">WINS</text>
+  <text class="sans" x="177" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#ffb020" letter-spacing="-1">5+</text>
+  <text class="mono" x="177" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#8b8b8b">WINS</text>
   </g>
   <g class="ev2">
   <g>
-  <path d="M351,112 H567 A20,20 0 0 1 587,132 V288 A20,20 0 0 1 567,308 H351 A20,20 0 0 1 331,288 V132 A20,20 0 0 1 351,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg84" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#7dd3fc" stop-opacity="0.306"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
-  <path d="M348,112 H570 A20,20 0 0 1 590,132 V288 A20,20 0 0 1 570,308 H348 A20,20 0 0 1 328,288 V132 A20,20 0 0 1 348,112 Z" fill="#0d1117"/>
-  <path d="M348,112 H570 A20,20 0 0 1 590,132 V288 A20,20 0 0 1 570,308 H348 A20,20 0 0 1 328,288 V132 A20,20 0 0 1 348,112 Z" fill="url(#tg84)"/>
-  <path d="M348,112 H570 A20,20 0 0 1 590,132 V288 A20,20 0 0 1 570,308 H348 A20,20 0 0 1 328,288 V132 A20,20 0 0 1 348,112 Z" fill="url(#pane_t)"/>
-  <path d="M348,112 H570 A20,20 0 0 1 590,132 V288 A20,20 0 0 1 570,308 H348 A20,20 0 0 1 328,288 V132 A20,20 0 0 1 348,112 Z" fill="none" stroke="url(#rim_t)" stroke-width="1.2"/>
-  <path d="M329,132 A20,20 0 0 1 348,113 H570 A20,20 0 0 1 589,132" fill="none" stroke="url(#spec_t)" stroke-width="1.4"/>
-  <rect x="348" y="305.5" width="222" height="1.2" rx="0.6" fill="url(#refr_t)"/>
-  <clipPath id="cl85"><path d="M348,112 H570 A20,20 0 0 1 590,132 V288 A20,20 0 0 1 570,308 H348 A20,20 0 0 1 328,288 V132 A20,20 0 0 1 348,112 Z"/></clipPath><g clip-path="url(#cl85)"><rect x="197" y="112" width="131" height="196" fill="url(#sheen_t)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 0.85s infinite"/></g>
+  <path d="M342,112 H576 A14,14 0 0 1 590,126 V294 A14,14 0 0 1 576,308 H342 A14,14 0 0 1 328,294 V126 A14,14 0 0 1 342,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M342,112 H576 A14,14 0 0 1 590,126 V294 A14,14 0 0 1 576,308 H342 A14,14 0 0 1 328,294 V126 A14,14 0 0 1 342,112 Z" fill="url(#pane_t)"/>
+  <path d="M329,126 A14,14 0 0 1 342,113 H576 A14,14 0 0 1 589,126" fill="none" stroke="url(#spec_t)" stroke-width="1"/>
+  <rect x="342.0" y="112.2" width="64.0" height="1.4" rx="0.7" fill="#ffb020" opacity="0.71"/>
   </g>
-  <circle cx="459" cy="158" r="30" fill="#7dd3fc" fill-opacity="0.09" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="1.3"/>
-  <circle cx="459" cy="158" r="35" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.35s infinite"/>
-  <g transform="translate(445,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#7dd3fc" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="m8.4 8-4.6 4 4.6 4M15.6 8l4.6 4-4.6 4M13.6 5.2l-3.2 13.6"/></g></g>
-  <text class="sans" x="459" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#f0f3f6">DSA Mastery</text>
-  <text x="459" y="225" text-anchor="middle" font-size="12.6" fill="#9da7b3">400+ problems · top 25%</text>
+  <circle cx="459" cy="158" r="30" fill="#ffb020" fill-opacity="0.09" stroke="#ffb020" stroke-opacity="0.38" stroke-width="1.3"/>
+  <circle cx="459" cy="158" r="35" fill="none" stroke="#ffb020" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.35s infinite"/>
+  <g transform="translate(445,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#ffb020" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="m8.4 8-4.6 4 4.6 4M15.6 8l4.6 4-4.6 4M13.6 5.2l-3.2 13.6"/></g></g>
+  <text class="sans" x="459" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#ececec">DSA Mastery</text>
+  <text x="459" y="225" text-anchor="middle" font-size="12.6" fill="#8b8b8b">500+ problems · top 25%</text>
   <rect x="370" y="238" width="178" height="1" fill="#ffffff" opacity="0.09"/>
-  <text class="sans" x="459" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#7dd3fc" letter-spacing="-1">1590</text>
-  <text class="mono" x="459" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#9da7b3">LC RATING</text>
+  <text class="sans" x="459" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#ffb020" letter-spacing="-1">1590</text>
+  <text class="mono" x="459" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#8b8b8b">LC RATING</text>
   </g>
   <g class="ev3">
   <g>
-  <path d="M633,112 H849 A20,20 0 0 1 869,132 V288 A20,20 0 0 1 849,308 H633 A20,20 0 0 1 613,288 V132 A20,20 0 0 1 633,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg86" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#c5f467" stop-opacity="0.306"/><stop offset="1" stop-color="#c5f467" stop-opacity="0"/></radialGradient>
-  <path d="M630,112 H852 A20,20 0 0 1 872,132 V288 A20,20 0 0 1 852,308 H630 A20,20 0 0 1 610,288 V132 A20,20 0 0 1 630,112 Z" fill="#0d1117"/>
-  <path d="M630,112 H852 A20,20 0 0 1 872,132 V288 A20,20 0 0 1 852,308 H630 A20,20 0 0 1 610,288 V132 A20,20 0 0 1 630,112 Z" fill="url(#tg86)"/>
-  <path d="M630,112 H852 A20,20 0 0 1 872,132 V288 A20,20 0 0 1 852,308 H630 A20,20 0 0 1 610,288 V132 A20,20 0 0 1 630,112 Z" fill="url(#pane_t)"/>
-  <path d="M630,112 H852 A20,20 0 0 1 872,132 V288 A20,20 0 0 1 852,308 H630 A20,20 0 0 1 610,288 V132 A20,20 0 0 1 630,112 Z" fill="none" stroke="url(#rim_t)" stroke-width="1.2"/>
-  <path d="M611,132 A20,20 0 0 1 630,113 H852 A20,20 0 0 1 871,132" fill="none" stroke="url(#spec_t)" stroke-width="1.4"/>
-  <rect x="630" y="305.5" width="222" height="1.2" rx="0.6" fill="url(#refr_t)"/>
-  <clipPath id="cl87"><path d="M630,112 H852 A20,20 0 0 1 872,132 V288 A20,20 0 0 1 852,308 H630 A20,20 0 0 1 610,288 V132 A20,20 0 0 1 630,112 Z"/></clipPath><g clip-path="url(#cl87)"><rect x="479" y="112" width="131" height="196" fill="url(#sheen_t)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 1.7s infinite"/></g>
+  <path d="M624,112 H858 A14,14 0 0 1 872,126 V294 A14,14 0 0 1 858,308 H624 A14,14 0 0 1 610,294 V126 A14,14 0 0 1 624,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M624,112 H858 A14,14 0 0 1 872,126 V294 A14,14 0 0 1 858,308 H624 A14,14 0 0 1 610,294 V126 A14,14 0 0 1 624,112 Z" fill="url(#pane_t)"/>
+  <path d="M611,126 A14,14 0 0 1 624,113 H858 A14,14 0 0 1 871,126" fill="none" stroke="url(#spec_t)" stroke-width="1"/>
+  <rect x="624.0" y="112.2" width="64.0" height="1.4" rx="0.7" fill="#ffb020" opacity="0.71"/>
   </g>
-  <circle cx="741" cy="158" r="30" fill="#c5f467" fill-opacity="0.09" stroke="#c5f467" stroke-opacity="0.38" stroke-width="1.3"/>
-  <circle cx="741" cy="158" r="35" fill="none" stroke="#c5f467" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.7s infinite"/>
-  <g transform="translate(727,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#c5f467" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.4 4.6 13.6h6.2l-1.2 8 8.8-11.2h-6.2Z"/></g></g>
-  <text class="sans" x="741" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#f0f3f6">Contest Ranking</text>
-  <text x="741" y="225" text-anchor="middle" font-size="12.6" fill="#9da7b3">CF Div3 #1178 · CC #1161</text>
+  <circle cx="741" cy="158" r="30" fill="#ffb020" fill-opacity="0.09" stroke="#ffb020" stroke-opacity="0.38" stroke-width="1.3"/>
+  <circle cx="741" cy="158" r="35" fill="none" stroke="#ffb020" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 0.7s infinite"/>
+  <g transform="translate(727,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#ffb020" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.4 4.6 13.6h6.2l-1.2 8 8.8-11.2h-6.2Z"/></g></g>
+  <text class="sans" x="741" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#ececec">Contest Ranking</text>
+  <text x="741" y="225" text-anchor="middle" font-size="12.6" fill="#8b8b8b">CF Div3 #1178 · CC #1161</text>
   <rect x="652" y="238" width="178" height="1" fill="#ffffff" opacity="0.09"/>
-  <text class="sans" x="741" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#c5f467" letter-spacing="-1">1119</text>
-  <text class="mono" x="741" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#9da7b3">CF RATING</text>
+  <text class="sans" x="741" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#ffb020" letter-spacing="-1">1119</text>
+  <text class="mono" x="741" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#8b8b8b">CF RATING</text>
   </g>
   <g class="ev4">
   <g>
-  <path d="M915,112 H1131 A20,20 0 0 1 1151,132 V288 A20,20 0 0 1 1131,308 H915 A20,20 0 0 1 895,288 V132 A20,20 0 0 1 915,112 Z" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>
-  <radialGradient id="tg88" cx="0.3" cy="0.05" r="0.85"><stop offset="0" stop-color="#f9a8d4" stop-opacity="0.306"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient>
-  <path d="M912,112 H1134 A20,20 0 0 1 1154,132 V288 A20,20 0 0 1 1134,308 H912 A20,20 0 0 1 892,288 V132 A20,20 0 0 1 912,112 Z" fill="#0d1117"/>
-  <path d="M912,112 H1134 A20,20 0 0 1 1154,132 V288 A20,20 0 0 1 1134,308 H912 A20,20 0 0 1 892,288 V132 A20,20 0 0 1 912,112 Z" fill="url(#tg88)"/>
-  <path d="M912,112 H1134 A20,20 0 0 1 1154,132 V288 A20,20 0 0 1 1134,308 H912 A20,20 0 0 1 892,288 V132 A20,20 0 0 1 912,112 Z" fill="url(#pane_t)"/>
-  <path d="M912,112 H1134 A20,20 0 0 1 1154,132 V288 A20,20 0 0 1 1134,308 H912 A20,20 0 0 1 892,288 V132 A20,20 0 0 1 912,112 Z" fill="none" stroke="url(#rim_t)" stroke-width="1.2"/>
-  <path d="M893,132 A20,20 0 0 1 912,113 H1134 A20,20 0 0 1 1153,132" fill="none" stroke="url(#spec_t)" stroke-width="1.4"/>
-  <rect x="912" y="305.5" width="222" height="1.2" rx="0.6" fill="url(#refr_t)"/>
-  <clipPath id="cl89"><path d="M912,112 H1134 A20,20 0 0 1 1154,132 V288 A20,20 0 0 1 1134,308 H912 A20,20 0 0 1 892,288 V132 A20,20 0 0 1 912,112 Z"/></clipPath><g clip-path="url(#cl89)"><rect x="761" y="112" width="131" height="196" fill="url(#sheen_t)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) 2.55s infinite"/></g>
+  <path d="M906,112 H1140 A14,14 0 0 1 1154,126 V294 A14,14 0 0 1 1140,308 H906 A14,14 0 0 1 892,294 V126 A14,14 0 0 1 906,112 Z" fill="#12171e" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <path d="M906,112 H1140 A14,14 0 0 1 1154,126 V294 A14,14 0 0 1 1140,308 H906 A14,14 0 0 1 892,294 V126 A14,14 0 0 1 906,112 Z" fill="url(#pane_t)"/>
+  <path d="M893,126 A14,14 0 0 1 906,113 H1140 A14,14 0 0 1 1153,126" fill="none" stroke="url(#spec_t)" stroke-width="1"/>
   </g>
-  <circle cx="1023" cy="158" r="30" fill="#f9a8d4" fill-opacity="0.09" stroke="#f9a8d4" stroke-opacity="0.38" stroke-width="1.3"/>
-  <circle cx="1023" cy="158" r="35" fill="none" stroke="#f9a8d4" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 1.0499999999999998s infinite"/>
-  <g transform="translate(1009,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#f9a8d4" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 22 8l-10 4.8L2 8Z"/>
+  <circle cx="1023" cy="158" r="30" fill="#ececec" fill-opacity="0.09" stroke="#ececec" stroke-opacity="0.38" stroke-width="1.3"/>
+  <circle cx="1023" cy="158" r="35" fill="none" stroke="#ececec" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="3 7" style="animation:halo 3.6s ease-in-out 1.0499999999999998s infinite"/>
+  <g transform="translate(1009,144) scale(1.1667)" opacity="1.0"><g fill="none" stroke="#ececec" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 22 8l-10 4.8L2 8Z"/>
         <path d="M6.2 10.4v5.2c0 1.9 2.6 3.4 5.8 3.4s5.8-1.5 5.8-3.4v-5.2M22 8v5.6"/></g></g>
-  <text class="sans" x="1023" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#f0f3f6">Academic Honours</text>
-  <text x="1023" y="225" text-anchor="middle" font-size="12.6" fill="#9da7b3">ISC 95% · ICSE 97%</text>
+  <text class="sans" x="1023" y="206" text-anchor="middle" font-size="16.3" font-weight="700" fill="#ececec">Academic Honours</text>
+  <text x="1023" y="225" text-anchor="middle" font-size="12.6" fill="#8b8b8b">ISC 95% · ICSE 97%</text>
   <rect x="934" y="238" width="178" height="1" fill="#ffffff" opacity="0.09"/>
-  <text class="sans" x="1023" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#f9a8d4" letter-spacing="-1">9.2</text>
-  <text class="mono" x="1023" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#9da7b3">/ 10 CGPA</text>
+  <text class="sans" x="1023" y="278" text-anchor="middle" font-size="30.0" font-weight="800" fill="#ececec" letter-spacing="-1">9.2</text>
+  <text class="mono" x="1023" y="294" text-anchor="middle" font-size="12.6" letter-spacing="1.1" fill="#8b8b8b">/ 10 CGPA</text>
   </g>
-  <g class="tst0" opacity="1"><g><rect x="806" y="33.0" width="348" height="58" rx="12" fill="#000000" fill-opacity="0.35"/><rect x="806" y="30" width="348" height="58" rx="12" fill="#161b22"/><rect x="815.6" y="30.6" width="328.8" height="1" fill="#ffffff" opacity="0.45"/></g><circle cx="835" cy="59" r="19" fill="#7dd3fc"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#0a0f14" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4c.8 3.4-1.6 4.6-3 6.6-2 2.8-1.4 6.2 1 8 1.6 1.2 3.4 1.2 5 0 2.4-1.8 3-5.2 1-8-.6-.8-1.2-1.4-1.6-2.2"/>
-        <path d="M12 21c-1.8 0-3.2-1.4-3.2-3.2 0-2 1.6-2.8 3.2-5 1.6 2.2 3.2 3 3.2 5 0 1.8-1.4 3.2-3.2 3.2Z"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#7dd3fc" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#f0f3f6">149-day streak</text></g>
-  <g class="tst1" opacity="0"><g><rect x="806" y="33.0" width="348" height="58" rx="12" fill="#000000" fill-opacity="0.35"/><rect x="806" y="30" width="348" height="58" rx="12" fill="#161b22"/><rect x="815.6" y="30.6" width="328.8" height="1" fill="#ffffff" opacity="0.45"/></g><circle cx="835" cy="59" r="19" fill="#fcd38d"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#0a0f14" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#fcd38d" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#f0f3f6">SheShield hit 20 stars</text></g>
-  <g class="tst2" opacity="0"><g><rect x="806" y="33.0" width="348" height="58" rx="12" fill="#000000" fill-opacity="0.35"/><rect x="806" y="30" width="348" height="58" rx="12" fill="#161b22"/><rect x="815.6" y="30.6" width="328.8" height="1" fill="#ffffff" opacity="0.45"/></g><circle cx="835" cy="59" r="19" fill="#f9a8d4"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#0a0f14" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12h4.2l2.4-6.4 4 12.8 2.6-6.4h5.6"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#f9a8d4" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#f0f3f6">2,222 contributions</text></g>
+  <g class="tst0" opacity="1"><g><rect x="806" y="30" width="348" height="58" rx="6" fill="#171d25"/></g><circle cx="835" cy="59" r="19" fill="#ffb020"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#050505" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4c.8 3.4-1.6 4.6-3 6.6-2 2.8-1.4 6.2 1 8 1.6 1.2 3.4 1.2 5 0 2.4-1.8 3-5.2 1-8-.6-.8-1.2-1.4-1.6-2.2"/>
+        <path d="M12 21c-1.8 0-3.2-1.4-3.2-3.2 0-2 1.6-2.8 3.2-5 1.6 2.2 3.2 3 3.2 5 0 1.8-1.4 3.2-3.2 3.2Z"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#ffb020" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#ececec">149-day streak</text></g>
+  <g class="tst1" opacity="0"><g><rect x="806" y="30" width="348" height="58" rx="6" fill="#171d25"/></g><circle cx="835" cy="59" r="19" fill="#ffb020"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#050505" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9Z"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#ffb020" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#ececec">SheShield hit 20 stars</text></g>
+  <g class="tst2" opacity="0"><g><rect x="806" y="30" width="348" height="58" rx="6" fill="#171d25"/></g><circle cx="835" cy="59" r="19" fill="#ececec"/><g transform="translate(825,49) scale(0.8333)" opacity="1"><g fill="none" stroke="#050505" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 12h4.2l2.4-6.4 4 12.8 2.6-6.4h5.6"/></g></g><text class="mono" x="866" y="54" font-size="12.6" letter-spacing="1.0" fill="#ececec" font-weight="700">ACHIEVEMENT UNLOCKED</text><text class="sans" x="866" y="75" font-size="15.8" font-weight="700" fill="#ececec">2,222 contributions</text></g>
 </svg>

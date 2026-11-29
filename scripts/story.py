@@ -1,24 +1,20 @@
 """
-The story-mode panels: the hero with the self-drawing portrait, the chapter
-cards, the origin timeline, the 3D contribution city and the project vault.
+The story-mode panels of ankit.os / readme: the hero (breadcrumb bar, the
+name, a typed role and a live `neofetch` window), the origin timeline, the
+3D contribution city and the project vault.
 
-The look is a deliberate hybrid. Content sits on frosted glass (design.card);
-the narrative layer that frames it - chapter numerals, rarity stickers, the
-PRESS START tag - is neo-brutalist (design.brut / design.sticker): flat
-saturated blocks, thick ink borders, hard offset shadows.
-
-Every animation here follows the same rule as the rest of the profile: the
-element's own attributes are its resting, fully-rendered state, so a renderer
-that never runs the animation still shows a complete panel.
+Every animation follows the profile's rule: an element's own attributes are
+its resting, fully-rendered state, so a renderer that never runs the
+animation still shows a complete panel.
 """
 import json
 import math
 import os
 
 import profile as P
-from design import (BG0, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE, INKK, RARITY,
-                    esc, rr, card, chip_row, page, section_header, uid, ev,
-                    brut, sticker)
+from design import (LIME, SIG2, BG0, BG1, BG2, INK, DIM, FAINT, CREAM, ROSE, MINT, VIOLET, PURPLE, INKK, RARITY,
+                    SIG, OK, RAMP, shade, esc, rr, card, chip_row, page, section_header, uid, ev,
+                    brut, sticker, window)
 from icons import icon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -39,110 +35,10 @@ def _read(rel):
 
 
 # ================================================================ hero
-PORTRAIT_CYCLE = 16  # seconds for one draw -> reveal -> hold -> reset loop
-
-
-def _portrait(s, fx, fy, size):
-    """The sketch draws itself stroke by stroke, the photo resolves through it,
-    holds, and the whole thing resets. Resting state: photo + faint lines."""
-    sk = _read("data/sketch.json")
-    av = _read("data/avatar.txt")
-    sk = json.loads(sk) if sk else {"paths": [], "waves": 1, "box": 1000}
-    waves = sk.get("waves", 12)
-    scale = size / float(sk.get("box", 1000))
-    T = PORTRAIT_CYCLE
-
-    css = []
-    for wv in range(waves + 1):
-        if wv == 0:
-            a, b = 1.0, 14.0
-        else:
-            a = 8.0 + (wv - 1) * 3.4
-            b = a + 9.0
-        css.append(
-            "@keyframes dw%d{0%%,%.1f%%{stroke-dashoffset:1;opacity:1}"
-            "%.1f%%,58%%{stroke-dashoffset:0;opacity:1}70%%,88%%{stroke-dashoffset:0;opacity:.22}"
-            "95%%,100%%{stroke-dashoffset:0;opacity:0}}"
-            ".w%d{animation:dw%d %ds cubic-bezier(.45,.05,.35,1) infinite}" % (wv, a, b, wv, wv, T))
-    css.append("@keyframes phot{0%,50%{opacity:0}64%,90%{opacity:1}97%,100%{opacity:0}}"
-               ".phot{animation:phot " + str(T) + "s ease-in-out infinite}")
-    css.append("@keyframes scn{0%%{transform:translateY(0);opacity:.95}55%%{transform:translateY(%dpx);opacity:.95}"
-               "56%%,100%%{transform:translateY(%dpx);opacity:0}}"
-               ".scn{animation:scn %ds linear infinite}" % (size, size, T))
-    # HUD captions that narrate the loop
-    css.append("@keyframes hud1{0%,51%{opacity:1}52%,100%{opacity:0}}"
-               "@keyframes hud2{0%,51%{opacity:0}52%,92%{opacity:1}93%,100%{opacity:0}}"
-               "@keyframes hud3{0%,92%{opacity:0}93%,100%{opacity:1}}"
-               + "".join(".hud%d{animation:hud%d %ds steps(1) infinite}" % (k, k, T) for k in (1, 2, 3)))
-
-    cx, cy = fx + size / 2, fy + size / 2
-    clip, msk = "pf_" + s, "pm_" + s
-    out = [f"""<defs>
-    <clipPath id="{clip}"><path d="{rr(fx, fy, size, size, 46)}"/></clipPath>
-    <linearGradient id="ink_{s}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="1000">
-      <stop offset="0%" stop-color="{MINT}"/><stop offset="50%" stop-color="{CREAM}"/>
-      <stop offset="100%" stop-color="{ROSE}"/>
-    </linearGradient>
-    <linearGradient id="scg_{s}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{MINT}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{MINT}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{MINT}" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="pvg_{s}" cx="50%" cy="40%" r="70%">
-      <stop offset="55%" stop-color="{BG0}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{BG0}" stop-opacity="0.55"/>
-    </radialGradient>
-    <mask id="{msk}" maskUnits="userSpaceOnUse" x="{fx}" y="{fy}" width="{size}" height="{size}">
-      <circle cx="{cx - size * 0.08:.0f}" cy="{cy - size * 0.1:.0f}" r="{size * 0.9:.0f}" fill="#ffffff">
-        <animate attributeName="r" values="0;0;{size * 0.9:.0f};{size * 0.9:.0f}"
-                 keyTimes="0;0.5;0.66;1" dur="{T}s" repeatCount="indefinite"
-                 calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1;0 0 1 1"/>
-      </circle>
-    </mask>
-  </defs>"""]
-
-    # glass plinth behind the frame
-    out.append(card(s, fx - 16, fy - 16, size + 32, size + 32, r=58, tint=VIOLET, tint_op=0.18))
-    out.append(f'<g clip-path="url(#{clip})">')
-    out.append(f'<rect x="{fx}" y="{fy}" width="{size}" height="{size}" fill="{BG0}" fill-opacity="0.72"/>')
-    out.append(f'<rect x="{fx}" y="{fy}" width="{size}" height="{size}" fill="url(#grid_{s})"/>')
-    if av:
-        out.append(f'<g class="phot" mask="url(#{msk})">'
-                   f'<image x="{fx}" y="{fy}" width="{size}" height="{size}" '
-                   f'preserveAspectRatio="xMidYMid slice" href="{av}" xlink:href="{av}"/>'
-                   f'<rect x="{fx}" y="{fy}" width="{size}" height="{size}" fill="url(#pvg_{s})"/></g>')
-    out.append(f'<g transform="translate({fx},{fy}) scale({scale:.4f})" fill="none" '
-               f'stroke="url(#ink_{s})" stroke-linecap="round" stroke-linejoin="round" '
-               f'filter="url(#glowS_{s})">')
-    for p in sk["paths"]:
-        sw = 7.5 if p.get("k") == "sil" else 5.2
-        out.append(f'<path class="w{p["w"]}" d="{p["d"]}" stroke-width="{sw}" pathLength="1" '
-                   f'stroke-dasharray="1 1" stroke-dashoffset="0" opacity="0.22"/>')
-    out.append("</g>")
-    out.append(f'<rect class="scn" x="{fx}" y="{fy - 1}" width="{size}" height="2.4" '
-               f'fill="url(#scg_{s})" opacity="0" filter="url(#glowS_{s})"/>')
-    out.append("</g>")
-    # corner brackets: a camera viewfinder framing the subject
-    L = 22
-    for (bx, by, dx, dy) in [(fx + 14, fy + 14, 1, 1), (fx + size - 14, fy + 14, -1, 1),
-                             (fx + 14, fy + size - 14, 1, -1), (fx + size - 14, fy + size - 14, -1, -1)]:
-        out.append(f'<path d="M{bx} {by + dy * L}V{by}H{bx + dx * L}" fill="none" stroke="{CREAM}" '
-                   f'stroke-opacity="0.75" stroke-width="2"/>')
-    out.append(f'<path d="{rr(fx, fy, size, size, 46)}" fill="none" stroke="url(#rim_{s})" stroke-width="1.6"/>')
-
-    n = len(sk["paths"])
-    hy = fy + size + 46
-    out.append(f"""<g class="mono" font-size="10.4" letter-spacing="1.8" text-anchor="middle">
-    <text class="hud1" x="{cx}" y="{hy}" fill="{MINT}" opacity="0">&#9679; TRACING {n} STROKES&#8230;</text>
-    <text class="hud2" x="{cx}" y="{hy}" fill="{CREAM}">&#9679; RENDER COMPLETE &#183; PLAYER ONLINE</text>
-    <text class="hud3" x="{cx}" y="{hy}" fill="{ROSE}" opacity="0">&#9679; RESPAWNING&#8230;</text>
-  </g>""")
-    return "\n  ".join(out), "\n    ".join(css)
-
-
-def _typing(s, x, y, roles, fs=21):
+def _typing(s, x, y, roles, fs=21, col=None):
     """Roles type out, hold, delete, and hand over to the next. Resting state
     is the first role, fully typed."""
+    col = col or INK
     n = len(roles)
     cw = fs * 0.602
     slot = 100.0 / n
@@ -164,204 +60,156 @@ def _typing(s, x, y, roles, fs=21):
         cid = uid("tc")
         out.append(f'<clipPath id="{cid}"><rect class="{k}" x="{x}" y="{y - fs}" '
                    f'width="{full + 2 if i == 0 else 0:.1f}" height="{fs * 1.5}"/></clipPath>')
-        # textLength pins the rendered width, so the caret lands on the last
+        # textLength pins the rendered width so the caret lands on the last
         # letter whichever monospace font the viewer's system substitutes
-        out.append(f'<text class="mono {k}o" x="{x}" y="{y}" font-size="{fs}" font-weight="700" '
+        out.append(f'<text class="mono {k}o" x="{x}" y="{y}" font-size="{fs}" font-weight="600" '
                    f'textLength="{full:.1f}" lengthAdjust="spacingAndGlyphs" '
-                   f'fill="{CREAM}" clip-path="url(#{cid})" opacity="{1 if i == 0 else 0}">{esc(role)}</text>')
+                   f'fill="{col}" clip-path="url(#{cid})" opacity="{1 if i == 0 else 0}">{esc(role)}</text>')
     caret.append((100.0, 0.0))
     frames = "".join("%.2f%%{transform:translateX(%.1fpx)}" % (p, v) for p, v in caret)
     css.append("@keyframes tcar{%s}.tcar{animation:tcar %.1fs linear infinite}" % (frames, T))
     out.append(f'<rect class="tcar" x="{x + 3}" y="{y - fs * 0.82:.1f}" width="{fs * 0.5:.1f}" '
-               f'height="{fs * 0.98:.1f}" fill="{MINT}" style="transform:translateX({len(roles[0]) * cw:.1f}px)">'
+               f'height="{fs * 0.98:.1f}" fill="{SIG}" style="transform:translateX({len(roles[0]) * cw:.1f}px)">'
                f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" '
                f'repeatCount="indefinite"/></rect>')
     return "\n  ".join(out), "\n    ".join(css)
 
 
-def _horizon(s, H, sun=None, hy=None, depth=None):
-    """Synthwave horizon: an optional striped sun sinking behind the horizon
-    line and a perspective grid floor whose rows scroll toward the viewer.
-    Resting state: the rows sit at their evenly-receding positions."""
-    hy = hy or H - 150
-    depth = depth or H - hy
-    vx = W / 2
-    clip = "hzc_" + s
-    out = [f"""<defs>
-    <clipPath id="{clip}"><path d="{rr(0, 0, W, H, 20)}"/></clipPath>
-    <linearGradient id="sun_{s}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{CREAM}"/><stop offset="55%" stop-color="{ROSE}"/>
-      <stop offset="100%" stop-color="{PURPLE}"/>
-    </linearGradient>
-    <linearGradient id="flr_{s}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{ROSE}" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="{PURPLE}" stop-opacity="0.05"/>
-    </linearGradient>
-    <linearGradient id="hzl_{s}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{ROSE}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{ROSE}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{ROSE}" stop-opacity="0"/>
-    </linearGradient>
-  </defs>""", f'<g clip-path="url(#{clip})">']
-    css = ["@keyframes flr{from{transform:translateY(0);opacity:0}25%%{opacity:.85}"
-           "to{transform:translateY(%dpx);opacity:.85}}" % depth,
-           "@keyframes sunb{0%,100%{opacity:.82}50%{opacity:1}}",
-           "@keyframes band{from{transform:translateY(0)}to{transform:translateY(-18px)}}"]
-    if sun:
-        sx, sy, sr = sun
-        msk = "sunm_" + s
-        # stripes thicken toward the horizon - the classic sliced sun
-        bands = "".join(
-            f'<rect x="{sx - sr}" y="{sy + sr * f:.1f}" width="{2 * sr}" height="{2 + k * 1.6:.1f}" fill="#000"/>'
-            for k, f in enumerate([0.02, 0.18, 0.32, 0.45, 0.56, 0.66, 0.75, 0.83, 0.9, 0.96]))
-        out.append(f"""<mask id="{msk}" maskUnits="userSpaceOnUse" x="{sx - sr}" y="{sy - sr}" width="{2 * sr}" height="{2 * sr}">
-      <rect x="{sx - sr}" y="{sy - sr}" width="{2 * sr}" height="{hy - (sy - sr)}" fill="#fff"/>
-      <g style="animation:band 2.6s linear infinite">{bands}</g>
-    </mask>
-    <radialGradient id="halo_{s}"><stop offset="0.6" stop-color="{ROSE}" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="{ROSE}" stop-opacity="0"/></radialGradient>
-    <circle cx="{sx}" cy="{sy}" r="{sr * 1.45:.0f}" fill="url(#halo_{s})"/>
-    <circle cx="{sx}" cy="{sy}" r="{sr}" fill="url(#sun_{s})" mask="url(#{msk})"
-            style="animation:sunb 5s ease-in-out infinite"/>""")
-    out.append(f'<rect x="0" y="{hy}" width="{W}" height="{H - hy}" fill="{BG0}" fill-opacity="0.55"/>')
-    out.append(f'<rect x="0" y="{hy}" width="{W}" height="{H - hy}" fill="url(#flr_{s})"/>')
-    rays = []
-    for k in range(-14, 15):
-        rays.append(f'<path d="M{vx + k * 26:.0f} {hy}L{vx + k * 150:.0f} {H}"/>')
-    out.append(f'<g stroke="{ROSE}" stroke-opacity="0.38" stroke-width="1">{"".join(rays)}</g>')
-    n, T = 7, 4.2
-    for i in range(n):
-        # quadratic spacing is what sells the perspective
-        rest = depth * ((i + 0.5) / n) ** 2
-        out.append(f'<rect x="0" y="{hy}" width="{W}" height="1.2" fill="{ROSE}" opacity="0.7" '
-                   f'transform="translate(0 {rest:.1f})" '
-                   f'style="animation:flr {T}s cubic-bezier(.55,0,1,.45) {-T * i / n:.2f}s infinite"/>')
-    # sky glow over the horizon: a gradient band, not a blur
-    out.append(f'<linearGradient id="sky_{s}" x1="0" y1="0" x2="0" y2="1">'
-               f'<stop offset="0" stop-color="{ROSE}" stop-opacity="0"/>'
-               f'<stop offset="1" stop-color="{ROSE}" stop-opacity="0.2"/></linearGradient>'
-               f'<rect x="0" y="{hy - 70}" width="{W}" height="70" fill="url(#sky_{s})"/>')
-    out.append(f'<rect x="0" y="{hy - 3}" width="{W}" height="6" fill="url(#hzl_{s})" opacity="0.35"/>'
-               f'<rect x="0" y="{hy - 1}" width="{W}" height="2" fill="url(#hzl_{s})"/>')
-    out.append("</g>")
-    return "\n  ".join(out), "\n    ".join(css)
+def _neofetch(s, d, x, y, w, h):
+    """The hero's right-hand window: `neofetch`, the terminal's own portrait.
+    An amber block-letter logo beside live key/value system info drawn from
+    the GitHub data, a colour strip, and a prompt waiting for the next
+    command. Lines reveal in order; the resting state shows them all."""
+    tc = int(d.get("total_contributions") or 0)
+    langs = sorted((d.get("languages") or {}).items(), key=lambda kv: -kv[1]["size"])
+    tot = sum(v["size"] for _, v in langs) or 1
+    top_lang = "%s %d%%" % (langs[0][0], round(100 * langs[0][1]["size"] / tot)) if langs else "-"
+    css = []
+    wsvg, top = window(s, x, y, w, h, "ankit@readme: ~", right="&#9679; LIVE")
+    out = [wsvg]
+    py = top + 30
+    out.append(f'<text class="mono" x="{x + 20}" y="{py}" font-size="12.6">'
+               f'<tspan fill="{SIG}">&#10140;</tspan><tspan fill="{OK}"> ~</tspan>'
+               f'<tspan fill="{INK}"> neofetch</tspan></text>')
+
+    # block-letter logo: "AB" on a 5-row pixel grid
+    glyph = ["0110 1110",
+             "1001 1001",
+             "1111 1110",
+             "1001 1001",
+             "1001 1110"]
+    px = 15
+    lx, ly = x + 24, py + 26
+    cells = []
+    for r, row in enumerate(glyph):
+        for c, ch in enumerate(row):
+            if ch == "1":
+                cells.append(f'<rect x="{lx + c * px}" y="{ly + r * px}" width="{px - 2}" height="{px - 2}" rx="1.5"/>')
+    css.append("@keyframes logo{0%,100%{opacity:1}50%{opacity:.78}}.logo{animation:logo 3.2s ease-in-out infinite}")
+    out.append(f'<g class="logo" fill="{SIG}">{"".join(cells)}</g>')
+    out.append(f'<text class="mono" x="{lx}" y="{ly + 5 * px + 26}" font-size="10" letter-spacing="2" '
+               f'fill="{FAINT}">ankit.os</text>')
+
+    ix = lx + 9 * px + 26
+    rows = [("OS", "ankit.os · readme edition"),
+            ("Host", "LPU · B.Tech CSE · 9.2 CGPA"),
+            ("Kernel", "Java + DSA · 500+ solved"),
+            ("Uptime", "%s years on GitHub" % d.get("years_active", "-")),
+            ("Packages", "%s repos · %s★ · %s PRs" % (fmt(d.get("repos")), fmt(d.get("stars")), fmt(d.get("prs")))),
+            ("Shell", "zsh · neovim · too much chai"),
+            ("Top lang", top_lang),
+            ("XP", "%s contributions" % fmt(tc)),
+            ("Streak", "%s d now · best %s d" % (fmt(d.get("current")), fmt(d.get("longest")))),
+            ("Status", "open to SWE / AI roles")]
+    out.append(f'<text class="mono" x="{ix}" y="{py + 30}" font-size="13" font-weight="700">'
+               f'<tspan fill="{SIG}">ankit</tspan><tspan fill="{DIM}">@</tspan><tspan fill="{SIG}">basu</tspan></text>'
+               f'<rect x="{ix}" y="{py + 38}" width="104" height="1" fill="{FAINT}"/>')
+    for k, (key, val) in enumerate(rows):
+        yy = py + 60 + k * 22
+        a = 2 + k * 5
+        css.append("@keyframes nf%d{0%%,%d%%{opacity:0}%d%%,100%%{opacity:1}}.nf%d{animation:nf%d 14s linear infinite}"
+                   % (k, a, a + 2, k, k))
+        vcol = LIME if key == "Status" else INK
+        out.append(f'<text class="mono nf{k}" x="{ix}" y="{yy}" font-size="12.6">'
+                   f'<tspan fill="{SIG}" font-weight="700">{esc(key)}</tspan><tspan fill="{FAINT}">: </tspan>'
+                   f'<tspan fill="{vcol}">{esc(val)}</tspan></text>')
+    # the neofetch colour strip, in this machine's palette
+    sy = py + 60 + len(rows) * 22 + 2
+    strip = ["#1c1c1c", "#3a3a3a", FAINT, DIM, INK, RAMP[1], RAMP[2], SIG, SIG2, LIME]
+    for k, c in enumerate(strip):
+        out.append(f'<rect x="{ix + k * 22}" y="{sy}" width="20" height="12" fill="{c}"/>')
+    # prompt
+    qy = y + h - 22
+    out.append(f'<text class="mono" x="{x + 20}" y="{qy}" font-size="12.6">'
+               f'<tspan fill="{SIG}">&#10140;</tspan><tspan fill="{OK}"> ~</tspan>'
+               f'<tspan fill="{INK}"> ./hire --ankit</tspan></text>'
+               f'<rect class="cur" x="{x + 150}" y="{qy - 12}" width="8" height="15" fill="{SIG}"/>')
+    return "".join(out), "\n    ".join(css)
 
 
 def build_hero(d):
+    """The landing screen: a path breadcrumb bar; on the left the name in
+    white and amber outline, a typed role, the meta line and skill chips; on
+    the right a live `neofetch` window."""
     s = "h"
-    H = 560
-    x0 = PAD + 18
+    H = 580
+    x0 = 56
     tc = int(d.get("total_contributions") or 0)
     lvl = max(1, tc // 100)
     tier = next(t for c, t in TIERS if tc >= c)
+    n_ch = len(P.CHAPTERS)
 
-    css = ["@keyframes nsweep{0%{transform:translateX(-280px)}58%,100%{transform:translateX(620px)}}",
-           "@keyframes orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}",
-           "@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}",
-           "@keyframes wob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(-1deg) translateY(-2px)}}"]
-    body = [f"""<defs>
-    <linearGradient id="nm_{s}" x1="0" y1="0" x2="1" y2="0.5">
-      <stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="{CREAM}"/>
-      <stop offset="68%" stop-color="{ROSE}"/><stop offset="100%" stop-color="{MINT}"/>
-    </linearGradient>
-    <clipPath id="nc_{s}">
-      <text class="sans" x="{x0 - 2}" y="196" font-size="80" font-weight="800"
-            letter-spacing="-2.8">{esc(P.NAME)}</text>
-    </clipPath>
-  </defs>"""]
-    hz, scss = _horizon(s, H, sun=(968, 250, 178))
-    css.append(scss)
-    body.append(hz)
+    css = ["@keyframes cur{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:cur 1.05s steps(1) infinite}"]
+    body = []
 
-    # -- PRESS START sticker (brutalist) + availability pill (glass)
-    st, sw = sticker(x0, 53, "PRESS START", CREAM, fs=10.4, h=28)
-    body.append(f'<g class="ev1">{st}</g>')
-    px = x0 + sw + 22
-    body.append(f"""<g class="ev1">
-    {card(s, px, 53, 366, 28, r=14, tint=MINT, tint_op=0.2, shadow=False)}
-    <circle cx="{px + 20}" cy="67" r="4.5" fill="{MINT}" filter="url(#glow_{s})"
-            style="animation:pop 1.9s ease-in-out infinite;transform-origin:{px + 20}px 67px"/>
-    <circle cx="{px + 20}" cy="67" r="9" fill="none" stroke="{MINT}" stroke-width="1.2" opacity="0.5">
-      <animate attributeName="r" values="5;14;5" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".65;0;.65" dur="2.4s" repeatCount="indefinite"/>
-    </circle>
-    <text class="mono" x="{px + 36}" y="71" font-size="10.8" letter-spacing="2.1"
-          fill="{MINT}" font-weight="600">{esc(P.STATUS)}</text>
-  </g>""")
+    # -- breadcrumb bar: this screen is the README of the same machine
+    body.append(f'<rect x="1" y="1" width="{W - 2}" height="44" rx="15" fill="{BG1}"/>'
+                f'<rect x="0" y="45" width="{W}" height="1" fill="#ffffff" opacity="0.07"/>')
+    body.append(f'<rect x="22" y="12" width="24" height="22" rx="5" fill="none" stroke="{SIG}" stroke-width="1.4"/>'
+                f'<text class="mono" x="34" y="27.5" text-anchor="middle" font-size="10" font-weight="700" '
+                f'fill="{SIG}">AB</text>'
+                f'<text class="mono" x="58" y="28" font-size="12">'
+                f'<tspan fill="{FAINT}">~/</tspan><tspan fill="{DIM}">ankit-basu</tspan>'
+                f'<tspan fill="{FAINT}">/</tspan><tspan fill="{INK}" font-weight="600">README.md</tspan></text>'
+                )
+    body.append(f'<circle cx="{W - 236}" cy="23" r="3.5" fill="{LIME}" style="animation:breathe 1.6s ease-in-out infinite"/>'
+                f'<text class="mono" x="{W - 226}" y="28" font-size="11" letter-spacing="1.2" fill="{LIME}" '
+                f'font-weight="600">ONLINE</text>'
+                f'<text class="mono" x="{W - 24}" y="28" text-anchor="end" font-size="11" fill="{SIG}">'
+                f'LV {lvl} &#183; {tier}</text>')
 
-    body.append(f'<text class="mono ev2" x="{x0}" y="122" font-size="11" letter-spacing="3.6" '
-                f'fill="{DIM}">PROLOGUE &#183; A STORY IN SIX CHAPTERS</text>')
+    # -- kicker
+    body.append(f'<g class="ev1"><text class="mono" x="{x0}" y="101" font-size="11" letter-spacing="2" fill="{DIM}">'
+                f'<tspan fill="{SIG}">&#9672;</tspan> PROLOGUE \u00b7 A STORY IN {n_ch} CHAPTERS</text></g>')
 
-    # -- name with sheen
-    body.append(f"""<g class="ev2">
-    <text class="sans" x="{x0 - 2}" y="196" font-size="80" font-weight="800"
-          letter-spacing="-2.8" fill="url(#nm_{s})">{esc(P.NAME)}</text>
-    <g clip-path="url(#nc_{s})">
-      <rect x="{x0 - 60}" y="120" width="160" height="90" fill="url(#sheen_{s})"
-            style="animation:nsweep 5.5s cubic-bezier(.4,0,.2,1) 1.2s infinite"/>
-    </g>
-  </g>""")
+    # -- the name: solid white ANKIT, amber outline BASU, a solid amber block
+    body.append(f'<g class="ev1"><text class="disp" x="{x0 - 4}" y="214" font-size="100" fill="{INK}" '
+                f'letter-spacing="2" textLength="452" lengthAdjust="spacingAndGlyphs">ANKIT</text></g>')
+    body.append(f'<g class="ev2"><text class="disp" x="{x0 - 4}" y="316" font-size="100" fill="none" '
+                f'stroke="{SIG}" stroke-width="2" letter-spacing="2" textLength="372" '
+                f'lengthAdjust="spacingAndGlyphs">BASU</text>'
+                f'<rect class="cur" x="{x0 + 386}" y="243" width="28" height="73" fill="{SIG}"/></g>')
 
-    # -- typing roles
-    ty, tcss = _typing(s, x0 + 30, 244, P.ROLES)
+    # -- typed role, meta line, chips
+    ty, tcss = _typing(s, x0 + 36, 370, P.ROLES, fs=20, col=INK)
     css.append(tcss)
-    body.append(f'<g class="ev3"><text class="mono" x="{x0}" y="244" font-size="21" '
-                f'font-weight="700" fill="{MINT}">&gt;_</text>{ty}</g>')
-
-    body.append(f'<rect class="ev3" x="{x0}" y="266" width="560" height="1" fill="url(#spec_{s})" opacity="0.7"/>')
-    for i, line in enumerate(P.STORY):
-        body.append(f'<text class="ev4" x="{x0}" y="{298 + i * 23}" font-size="15.5" fill="{DIM}">{esc(line)}</text>')
-
-    chips, _ = chip_row(s, x0, 372, P.HERO_CHIPS, cols=[CREAM, ROSE, MINT, VIOLET], gap=8, fs=11, h=26)
+    body.append(f'<g class="ev3"><text class="mono" x="{x0}" y="370" font-size="20" font-weight="700" '
+                f'fill="{SIG}">&gt;_</text>{ty}</g>')
+    body.append(f'<text class="mono ev4" x="{x0}" y="408" font-size="12.6" fill="{DIM}">{esc(P.META)}</text>')
+    chips, _ = chip_row(s, x0, 430, P.HERO_CHIPS, gap=8, fs=11, h=26)
     body.append(f'<g class="ev5">{chips}</g>')
+    st, sw = sticker(x0, 484, P.STATUS, LIME, fs=9.6, h=26)
+    body.append(f'<g class="ev6">{st}</g>')
 
-    # -- no stat tiles here: the HUD directly under the hero carries the
-    #    numbers. The floor gets a quiet cue into the story instead.
-    css.append("@keyframes cue{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(5px);opacity:1}}"
-               ".cue{animation:cue 2.2s ease-in-out infinite}")
-    body.append(f'<g class="ev6"><text class="mono" x="{x0}" y="476" font-size="10" letter-spacing="3.2" '
-                f'fill="{DIM}">SCROLL TO BEGIN</text>'
-                f'<path class="cue" d="M{x0 + 176} 466l6 6 6-6" fill="none" stroke="{MINT}" stroke-width="1.6" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>'
-                f'<path class="cue" style="animation-delay:-.3s" d="M{x0 + 176} 474l6 6 6-6" fill="none" '
-                f'stroke="{MINT}" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round" '
-                f'stroke-linejoin="round"/></g>')
+    # -- neofetch window
+    nx = 640
+    nf, ncss = _neofetch(s, d, nx, 76, W - 46 - nx, 452)
+    css.append(ncss)
+    body.append(f'<g class="ev2">{nf}</g>')
 
-    # -- portrait with orbits and the level badge
-    size = 300
-    fx, fy = 818, 92
-    cx, cy = fx + size / 2, fy + size / 2
-    body.append(f"""<g class="ev2">
-    <circle cx="{cx}" cy="{cy}" r="206" fill="none" stroke="{CREAM}" stroke-opacity="0.16"
-            stroke-width="1" stroke-dasharray="2 10"
-            style="animation:orbit 40s linear infinite;transform-origin:{cx}px {cy}px"/>
-    <circle cx="{cx}" cy="{cy}" r="190" fill="none" stroke="{ROSE}" stroke-opacity="0.2"
-            stroke-width="1.4" stroke-dasharray="44 18"
-            style="animation:orbit 26s linear infinite reverse;transform-origin:{cx}px {cy}px"/>
-    <g style="animation:orbit 18s linear infinite;transform-origin:{cx}px {cy}px">
-      <circle cx="{cx + 190}" cy="{cy}" r="4" fill="{MINT}" filter="url(#glow_{s})"/>
-    </g>
-  </g>""")
-    pt, pcss = _portrait(s, fx, fy, size)
-    css.append(pcss)
-    body.append(f'<g class="ev3">{pt}</g>')
-
-    bx, by = fx + size - 6, fy + size - 6
-    body.append(f"""<g class="ev5">
-    {brut(bx - 34, by - 34, 68, 68, CREAM, ROSE, r=12, off=5)}
-    <text class="mono" x="{bx}" y="{by - 9}" text-anchor="middle" font-size="9" font-weight="800"
-          letter-spacing="1.6" fill="{INKK}">LVL</text>
-    <text class="sans" x="{bx}" y="{by + 17}" text-anchor="middle" font-size="26" font-weight="800"
-          fill="{INKK}">{lvl}</text>
-  </g>""")
-    tl, tlw = sticker(fx - 6, fy - 30, tier, MINT, VIOLET, fs=10.5, h=26, rot=-4)
-    body.append(f'<g class="ev5">{tl}</g>')
-
-    blobs = [(250, 160, 240, CREAM, 0.28, "drift"),
-             (640, 420, 220, ROSE, 0.24, "drift2"),
-             (960, 200, 260, VIOLET, 0.28, "drift3"),
-             (1120, 470, 180, MINT, 0.2, "drift")]
-    return page(s, W, H, "\n    ".join(css), "\n  ".join(body), blobs)
+    body.append(f'<text class="mono" x="{x0}" y="{H - 22}" font-size="10" letter-spacing="3" '
+                f'fill="{FAINT}">SCROLL TO BEGIN &#8595;</text>')
+    return page(s, W, H, "\n    ".join(css), "\n  ".join(body), None)
 
 
 # ================================================================ origin timeline

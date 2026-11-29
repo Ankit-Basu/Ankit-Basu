@@ -1,45 +1,58 @@
 """
-Design system for the profile README SVGs.
+Design system for the profile README SVGs: "ankit.os / readme".
 
-Everything here is authored to survive GitHub's rendering pipeline:
-  - the SVG is loaded as <img>, so no JS, no <foreignObject>, no web fonts, no <a>
-  - CSS @keyframes and SMIL both animate fine
-  - SVG filters (blur / turbulence / drop-shadow) render fine
+A sibling of the portfolio at ankitbasu.vercel.app rather than a copy: the
+same dark terminal desktop - near-black surfaces, hairline borders, grey mono
+metadata, wide display type, windows with traffic lights - but the README
+leads with amber phosphor where the portfolio leads with lime. Lime appears
+here only as the "live / online" marker, the one colour the two share.
 
-Glassmorphism is faked the only way it can be inside an <img>: blurred colour
-blobs underneath, a translucent gradient pane on top, a bright specular top
-edge, a fading hairline border, and a whisper of noise grain.
+Everything is authored to survive GitHub's rendering pipeline:
+  - the SVG is loaded as <img>, so no JS, no <foreignObject>, no web fonts
+    (the portfolio's Syne / Geist fall back to the closest system faces)
+  - CSS @keyframes and SMIL animate fine
+  - no blur / drop-shadow filters: in an animated <img> SVG the browser
+    repaints the whole image every frame, filters included (see page())
 """
 import re
 
 # ---------------------------------------------------------------- palette
-# "Midnight Arcade": a synthwave night. The accent names are historical
-# (the profile started in cream / rose / mint / violet) and are kept so the
-# layout code reads the same; the comment says what each one is now.
-BG0 = "#0d1117"    # GitHub's own dark page colour, so panels melt into the page
-BG1 = "#0d1117"
-BG2 = "#161b22"    # GitHub's raised surface
-INK = "#f0f3f6"    # primary text
-DIM = "#9da7b3"    # secondary text
-FAINT = "#6e7681"  # tertiary text
+# The accent names are historical (the profile began in cream / rose / mint /
+# violet) and are kept so the layout code reads the same. In ankit.os they
+# collapse onto the portfolio's one-signal palette.
+BG0 = "#0d1117"    # panel ground = GitHub's own dark page, so the README reads as
+                   # one continuous surface with no seams between panels
+BG1 = "#12171e"    # cards and windows: one step up, same cool hue
+BG2 = "#171d25"    # raised surface
+LINE = "#ffffff"   # hairlines are white at low opacity (--line / --line-2)
+INK = "#ececec"    # primary text         - --text
+DIM = "#8b8b8b"    # secondary text       - --muted
+FAINT = "#5a5a5a"  # tertiary text        - --dim
 
-CREAM = "#fcd38d"   # soft amber - legendary / primary accent
-ROSE = "#f9a8d4"    # rose quartz - epic / secondary accent
-MINT = "#7dd3fc"    # sky - rare / tertiary accent
-VIOLET = "#c5f467"  # soft lime - mythic / quaternary accent
-GOLD = "#ffd479"
-PURPLE = "#a78bfa"  # the horizon glow
+SIG = "#ffb020"    # the README's signal: amber phosphor. The portfolio leads with
+                   # lime; the README is its sibling screen, so it leads with amber
+SIG2 = "#ff7a45"   # ember - the second data series
+LIME = "#cdff3f"   # shared with the portfolio, kept only for live / online markers
+OK = "#4ade80"     # healthy / done
+
+CREAM = SIG        # primary accent: amber
+ROSE = INK         # secondary accent: plain white
+MINT = SIG         # tertiary accent: amber too - one signal, used everywhere
+VIOLET = SIG       # quaternary accent: amber; ember is kept for rarity only
+GOLD = SIG
+PURPLE = SIG
 
 RARITY = {
-    "MYTHIC": VIOLET,
-    "LEGENDARY": CREAM,
-    "EPIC": ROSE,
-    "RARE": MINT,
-    "UNCOMMON": "#c4b5fd",
+    "MYTHIC": SIG2,
+    "LEGENDARY": SIG,
+    "EPIC": INK,
+    "RARE": DIM,
+    "UNCOMMON": FAINT,
 }
 
-MONO = "'JetBrains Mono','Fira Code','SFMono-Regular',ui-monospace,Consolas,monospace"
-SANS = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif"
+DISPLAY = "'Syne','Arial Black','Helvetica Neue',Arial,sans-serif"
+MONO = "'Geist Mono','JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace"
+SANS = "'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sans-serif"
 
 W = 1200  # canonical canvas width
 
@@ -59,7 +72,7 @@ def uid(prefix="i"):
 
 
 def rr(x, y, w, h, r):
-    """Rounded-rect path, used where <rect> cannot carry a gradient stroke."""
+    """Rounded-rect path."""
     return ("M%s,%s H%s A%s,%s 0 0 1 %s,%s V%s A%s,%s 0 0 1 %s,%s H%s "
             "A%s,%s 0 0 1 %s,%s V%s A%s,%s 0 0 1 %s,%s Z" % (
                 x + r, y, x + w - r, r, r, x + w, y + r, y + h - r, r, r,
@@ -67,140 +80,101 @@ def rr(x, y, w, h, r):
 
 
 def top_edge(x, y, w, r):
-    """Only the top arc of a rounded rect - the specular highlight."""
+    """Only the top arc of a rounded rect."""
     return ("M%s,%s A%s,%s 0 0 1 %s,%s H%s A%s,%s 0 0 1 %s,%s" % (
         x + 1, y + r, r, r, x + r, y + 1, x + w - r, r, r, x + w - 1, y + r))
 
 
+def shade(hexcol, k):
+    """Darken a colour by factor k (0..1) - used for isometric side faces."""
+    h = hexcol.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#%02x%02x%02x" % tuple(int(c * k) for c in (r, g, b))
+
+
+def mix(a, b, t):
+    """Blend colour a toward colour b by t (0..1)."""
+    ha, hb = a.lstrip("#"), b.lstrip("#")
+    ca = [int(ha[i:i + 2], 16) for i in (0, 2, 4)]
+    cb = [int(hb[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02x%02x%02x" % tuple(int(x + (y - x) * t) for x, y in zip(ca, cb))
+
+
+# The data-viz ramp: quiet grey up to full amber, so every chart reads as
+# one warm family instead of a rainbow.
+RAMP = [mix("#1c1c1c", SIG, t) for t in (0.18, 0.42, 0.7, 1.0)]
+
+
 # ---------------------------------------------------------------- defs
 def base_defs(scope):
-    """Filters and gradients every panel shares. `scope` keeps ids unique."""
+    """Gradients and patterns every panel shares. `scope` keeps ids unique."""
     s = scope
     return """
   <defs>
-    <linearGradient id="pane_S" x1="0" y1="0" x2="0.7" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.115"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.052"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.022"/>
+    <linearGradient id="pane_S" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.035"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.01"/>
     </linearGradient>
-
-    <linearGradient id="rim_S" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46"/>
-      <stop offset="22%" stop-color="#fcd38d" stop-opacity="0.18"/>
-      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="74%" stop-color="#f9a8d4" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.34"/>
-    </linearGradient>
-
-    <linearGradient id="refr_S" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.45"/>
-      <stop offset="70%" stop-color="#f9a8d4" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
-    </linearGradient>
-
     <linearGradient id="spec_S" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.55"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="sheen_S" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.17"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.17"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
-    <linearGradient id="bg_S" x1="0" y1="0" x2="0.6" y2="1">
-      <stop offset="0%" stop-color="BG1_"/>
-      <stop offset="55%" stop-color="BG0_"/>
-      <stop offset="100%" stop-color="BG0_"/>
+    <linearGradient id="refr_S" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="LIME_" stop-opacity="0"/>
+      <stop offset="50%" stop-color="LIME_" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="LIME_" stop-opacity="0"/>
     </linearGradient>
-
-    <radialGradient id="vig_S" cx="50%" cy="42%" r="72%">
-      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-    </radialGradient>
-
-    <filter id="blob_S" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="96"/>
-    </filter>
-    <filter id="soft_S" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="26"/>
-    </filter>
-    <filter id="glow_S" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="4" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="glowS_S" x="-70%" y="-70%" width="240%" height="240%">
-      <feGaussianBlur stdDeviation="1.8" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="drop_S" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
-    </filter>
-    <filter id="dropS_S" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
-
-    <filter id="grain_S" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.032"/></feComponentTransfer>
-    </filter>
-
-    <pattern id="grid_S" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="11" cy="11" r="0.9" fill="#ffffff" fill-opacity="0.05"/>
+    <linearGradient id="rim_S" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="grid_S" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#ffffff" fill-opacity="0.045"/>
     </pattern>
-    <pattern id="scan_S" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1" fill="#000000" fill-opacity="0.16"/>
-    </pattern>
-  </defs>""".replace("_S", "_" + s).replace("BG1_", BG1).replace("BG0_", BG0)
+  </defs>""".replace("_S", "_" + s).replace("LIME_", SIG)
 
 
 BASE_CSS = """
     .mono { font-family:MONO_; }
     .sans { font-family:SANS_; }
+    .disp { font-family:DISP_; font-weight:800; }
     text { font-family:SANS_; }
-    @keyframes drift  { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(38px,-26px) scale(1.14)} }
-    @keyframes drift2 { 0%,100%{transform:translate(0,0) scale(1.06)} 50%{transform:translate(-44px,30px) scale(.9)} }
-    @keyframes drift3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(26px,34px)} }
-    @keyframes breathe{ 0%,100%{opacity:.30} 50%{opacity:.72} }
-    @keyframes blink  { 0%,45%{opacity:1} 50%,95%{opacity:.15} 100%{opacity:1} }
+    @keyframes breathe{ 0%,100%{opacity:.35} 50%{opacity:1} }
+    @keyframes blink  { 0%,49%{opacity:1} 50%,100%{opacity:0} }
     @keyframes sweep  { 0%{transform:translateX(-115%)} 62%,100%{transform:translateX(115%)} }
-    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.75} 86%{opacity:.75} 100%{transform:translateY(-180px);opacity:0} }
+    @keyframes rise   { 0%{transform:translateY(0);opacity:0} 12%{opacity:.6} 86%{opacity:.6} 100%{transform:translateY(-160px);opacity:0} }
     @keyframes spin   { from{transform:rotate(0)} to{transform:rotate(360deg)} }
     @keyframes spinR  { from{transform:rotate(360deg)} to{transform:rotate(0)} }
-""".replace("MONO_", MONO).replace("SANS_", SANS)
+    @keyframes drift  { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift2 { 0%,100%{transform:none} 50%{transform:none} }
+    @keyframes drift3 { 0%,100%{transform:none} 50%{transform:none} }
+""".replace("MONO_", MONO).replace("SANS_", SANS).replace("DISP_", DISPLAY)
 
 
 # --- staggered entrances -------------------------------------------------
 # The stagger is baked into the keyframe percentages rather than expressed as
-# animation-delay + fill-mode:both. That matters: with fill-mode the element
-# sits at opacity 0 until its animation starts, so anything that stops the
-# animation running (a renderer that samples frame 0, a cached first paint)
-# leaves the card blank. Here the element's own attributes are already the
-# final state, so no animation at all still renders a complete, correct card.
+# animation-delay + fill-mode:both, so an element's own attributes are always
+# its final state: a renderer that never runs the animation still shows a
+# complete panel. Entrances start half-lit for the same reason.
 EV_N = 26
-EV_DUR = 1.7
-EV_STEP = 0.105
+EV_DUR = 1.6
+EV_STEP = 0.1
 
 
 def _stagger_css():
-    # Deliberately fades in from 0.5, not from 0. A profile README is the first
-    # thing a visitor sees, and anything that samples the very first frame -
-    # an image preview, a slow decode, a client that doesn't run the animation
-    # to completion - would otherwise catch a page of blank cards. Starting
-    # half-lit means the worst case is "dimmer than intended", never "empty",
-    # while the cascade still reads as a reveal.
     out = []
     for i in range(EV_N):
         hold = min(72.0, (i * EV_STEP) / EV_DUR * 100.0)
-        out.append("@keyframes ev%d{0%%,%.1f%%{opacity:.5;transform:translateY(14px)}"
+        out.append("@keyframes ev%d{0%%,%.1f%%{opacity:.5;transform:translateY(12px)}"
                    "100%%{opacity:1;transform:translateY(0)}}" % (i, hold))
-        out.append(".ev%d{animation:ev%d %.2fs cubic-bezier(.22,1,.36,1);}" % (i, i, EV_DUR))
+        out.append(".ev%d{animation:ev%d %.2fs cubic-bezier(.16,1,.3,1);}" % (i, i, EV_DUR))
     return "\n    ".join(out)
 
 
@@ -213,7 +187,7 @@ def ev(i):
 
 
 def lighten(hexcol, amt=0.42):
-    """Pull a colour toward white - used so a dark language colour stays legible."""
+    """Pull a colour toward white."""
     h = hexcol.lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
@@ -227,85 +201,71 @@ def lighten(hexcol, amt=0.42):
 
 # ---------------------------------------------------------------- pieces
 def frame(scope, w, h, blobs=None, grid=True, vignette=True):
-    """Flat backdrop in GitHub's own dark page colour, plus a faint dot grid.
-
-    Deliberately no drifting colour blobs, vignette or gradient wash: on a
-    profile those read as generic filler, and a flat base lets the panels
-    melt into the page so the README reads as one canvas. Colour comes only
-    from intentional places - accents, card tints, the hero sun. `blobs` and
-    `vignette` are accepted and ignored so the panel code stays unchanged.
-    """
-    s = scope
-    # rounded so the panels read as deliberate cards on GitHub's light theme;
-    # on the dark theme the corners vanish into the matching page colour
-    out = ['<rect width="%s" height="%s" rx="20" fill="%s"/>' % (w, h, BG0)]
-    if grid:
-        out.append('<rect width="%s" height="%s" rx="20" fill="url(#grid_%s)"/>' % (w, h, s))
-    return "\n  ".join(out)
+    """The panel ground, in GitHub's own page colour with no border and no
+    texture, so on the dark theme a panel has no visible edge at all and the
+    README reads as one surface. The rounded corners only show on the light
+    theme, where they make each panel a deliberate card. grid / blobs /
+    vignette are accepted and ignored."""
+    return '<rect width="%s" height="%s" rx="16" fill="%s"/>' % (w, h, BG0)
 
 
 def grain(scope, w, h):
-    return ('<rect width="%s" height="%s" rx="26" filter="url(#grain_%s)" opacity="0.9" '
-            'style="mix-blend-mode:overlay"/>' % (w, h, scope))
+    return ""
 
 
-def card(scope, x, y, w, h, r=18, tint=None, tint_op=0.16, shadow=True,
+def card(scope, x, y, w, h, r=12, tint=None, tint_op=0.16, shadow=True,
          sheen=False, sheen_delay=0, cls="", style=""):
-    """One frosted-glass pane."""
+    """A flat panel card, like the portfolio's metric tiles: #0b0b0b, a white
+    hairline, a soft highlight on the top edge. `tint`, when given, only adds
+    a hairline of that colour along the top - colour stays a signal, never a
+    wash. shadow / sheen are accepted for older call sites."""
     s = scope
-    attrs = ""
-    if cls:
-        attrs += ' class="%s"' % cls
-    if style:
-        attrs += ' style="%s"' % style
+    r = min(r, 14)
+    attrs = (' class="%s"' % cls if cls else "") + (' style="%s"' % style if style else "")
     g = ["<g%s>" % attrs]
-    # Performance: these panels are <img> SVGs, and while any animation in
-    # the image runs the browser repaints the whole image every frame -
-    # including every filter. So the glass is built from filter-free parts:
-    # the shadow is an offset translucent copy of the pane, and the inner
-    # tint light is a radial gradient rather than a blurred ellipse.
-    if shadow:
-        g.append('<path d="%s" fill="#000000" fill-opacity="0.32" transform="translate(0 7)"/>'
-                 % rr(x + 3, y, w - 6, h, r))
-    if tint:
-        gid = uid("tg")
-        g.append('<radialGradient id="%s" cx="0.3" cy="0.05" r="0.85">'
-                 '<stop offset="0" stop-color="%s" stop-opacity="%.3f"/>'
-                 '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>'
-                 % (gid, tint, min(1.0, tint_op * 1.7), tint))
-    g.append('<path d="%s" fill="%s"/>' % (rr(x, y, w, h, r), BG0))
-    if tint:
-        g.append('<path d="%s" fill="url(#%s)"/>' % (rr(x, y, w, h, r), gid))
+    g.append('<path d="%s" fill="%s" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>'
+             % (rr(x, y, w, h, r), BG1))
     g.append('<path d="%s" fill="url(#pane_%s)"/>' % (rr(x, y, w, h, r), s))
-    g.append('<path d="%s" fill="none" stroke="url(#rim_%s)" stroke-width="1.2"/>'
-             % (rr(x, y, w, h, r), s))
-    g.append('<path d="%s" fill="none" stroke="url(#spec_%s)" stroke-width="1.4"/>'
+    g.append('<path d="%s" fill="none" stroke="url(#spec_%s)" stroke-width="1"/>'
              % (top_edge(x, y, w, r), s))
-    if h > 60:
-        g.append('<rect x="%.0f" y="%.1f" width="%.0f" height="1.2" rx="0.6" fill="url(#refr_%s)"/>'
-                 % (x + r, y + h - 2.5, w - 2 * r, s))
-    if sheen:
-        cid = uid("cl")
-        g.append('<clipPath id="%s"><path d="%s"/></clipPath>'
-                 '<g clip-path="url(#%s)"><rect x="%.0f" y="%s" width="%.0f" height="%s" '
-                 'fill="url(#sheen_%s)" style="animation:sweep 6.5s cubic-bezier(.4,0,.2,1) %ss infinite"/></g>'
-                 % (cid, rr(x, y, w, h, r), cid, x - w * 0.5, y, w * 0.5, h, s, sheen_delay))
+    if tint and tint not in (INK, DIM, FAINT):
+        g.append('<rect x="%.1f" y="%.1f" width="%.1f" height="1.4" rx="0.7" fill="%s" opacity="%.2f"/>'
+                 % (x + r, y + 0.2, min(64, w - 2 * r), tint, min(1.0, 0.35 + tint_op * 2)))
     g.append("</g>")
     return "\n  ".join(g)
 
 
+def window(scope, x, y, w, h, title, right=None, body_fill=None):
+    """A desktop window from ankit.os: traffic lights, a mono title, a
+    hairline under the bar. Returns (svg, content_top_y)."""
+    bar = 30
+    out = ['<g>',
+           '<path d="%s" fill="%s" stroke="#ffffff" stroke-opacity="0.1"/>' % (rr(x, y, w, h, 10), body_fill or BG1),
+           '<rect x="%s" y="%s" width="%s" height="1" fill="#ffffff" opacity="0.08"/>' % (x, y + bar, w)]
+    for k, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
+        out.append('<circle cx="%s" cy="%s" r="4.6" fill="%s" opacity="0.9"/>' % (x + 18 + k * 15, y + bar / 2, c))
+    out.append('<text class="mono" x="%s" y="%s" text-anchor="middle" font-size="10.5" fill="%s">%s</text>'
+               % (x + w / 2, y + bar / 2 + 4, DIM, esc(title)))
+    if right:
+        out.append('<text class="mono" x="%s" y="%s" text-anchor="end" font-size="10" fill="%s">%s</text>'
+                   % (x + w - 14, y + bar / 2 + 4, LIME, right))
+    out.append('</g>')
+    return "".join(out), y + bar
+
+
 def chip(scope, x, y, label, col=None, pad=11, fs=11.5, h=23, mono=True):
-    """Small glass token. Returns (svg, width)."""
+    """Small hairline token. Returns (svg, width)."""
     col = col or DIM
     fs = bump(fs)
     tw = len(label) * (fs * 0.62 + 0.4)
     w = int(tw + pad * 2)
     cls = "mono" if mono else "sans"
-    sv = ('<g><rect x="%s" y="%s" width="%s" height="%s" rx="%.1f" fill="#ffffff" '
-          'fill-opacity="0.055" stroke="%s" stroke-opacity="0.32" stroke-width="1"/>'
+    sv = ('<g><rect x="%s" y="%s" width="%s" height="%s" rx="5" fill="#ffffff" '
+          'fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>'
           '<text class="%s" x="%.0f" y="%.0f" text-anchor="middle" font-size="%s" fill="%s" '
-          'fill-opacity="0.95" letter-spacing="0.4" textLength="%.1f" lengthAdjust="spacing">%s</text></g>'
-          % (x, y, w, h, h / 2.0, col, cls, x + w / 2.0, y + h / 2.0 + fs * 0.36, fs, col, tw, esc(label)))
+          'letter-spacing="0.4" textLength="%.1f" lengthAdjust="spacing">%s</text></g>'
+          % (x, y, w, h, cls, x + w / 2.0, y + h / 2.0 + fs * 0.36, fs,
+             col if col in (SIG, SIG2, OK) else INK, tw, esc(label)))
     return sv, w
 
 
@@ -319,15 +279,9 @@ def chip_row(scope, x, y, labels, cols=None, gap=7, **kw):
     return "\n  ".join(out), cx - x - gap
 
 
-def xpbar(scope, x, y, w, pct, col, h=7, delay=0.0, dur=1.6, track=0.10):
-    """XP / proficiency bar.
-
-    Two deliberate choices, both so the bar never looks broken on the first
-    painted frame: it grows from a visible stub rather than from zero, and the
-    stagger is expressed as a longer duration rather than an animation-delay
-    (a delay without fill-mode would show the full bar, then snap back to the
-    start once the animation kicked in).
-    """
+def xpbar(scope, x, y, w, pct, col, h=7, delay=0.0, dur=1.6, track=0.08):
+    """Progress bar that grows in from a visible stub (never from zero, and
+    staggered by duration rather than delay - see the stagger note)."""
     fill = w * pct / 100.0
     start = min(max(fill * 0.18, h), fill)
     total = dur + delay
@@ -335,18 +289,15 @@ def xpbar(scope, x, y, w, pct, col, h=7, delay=0.0, dur=1.6, track=0.10):
     return ("""<g>
     <rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="#ffffff" fill-opacity="%s"/>
     <style>@keyframes %s{from{width:%.1fpx}to{width:%.1fpx}}
-    .%s{animation:%s %.2fs cubic-bezier(.22,1,.36,1);}</style>
-    <rect class="%s" x="%s" y="%s" width="%.1f" height="%s" rx="%s" fill="%s" filter="url(#glowS_%s)"/>
-    <rect class="%s" x="%s" y="%s" width="%.1f" height="%s" rx="%s" fill="#ffffff" fill-opacity="0.45"/>
+    .%s{animation:%s %.2fs cubic-bezier(.16,1,.3,1);}</style>
+    <rect class="%s" x="%s" y="%s" width="%.1f" height="%s" rx="%s" fill="%s"/>
   </g>""" % (x, y, w, h, h / 2.0, track,
              k, start, fill, k, k, total,
-             k, x, y, fill, h, h / 2.0, col, scope,
-             k, x, y, fill, h, h / 2.0))
+             k, x, y, fill, h, h / 2.0, col))
 
 
-def ring(scope, cx, cy, r, pct, col, sw=6, delay=0.0, dur=1.8, track=0.10):
-    """Circular progress ring. Same reasoning as xpbar: it sweeps in from a
-    short visible arc, and staggers by duration rather than by delay."""
+def ring(scope, cx, cy, r, pct, col, sw=6, delay=0.0, dur=1.8, track=0.08):
+    """Circular progress ring, sweeping in from a short visible arc."""
     c = 2 * 3.14159265 * r
     end = c * (1 - pct / 100.0)
     start = c * (1 - pct * 0.18 / 100.0)
@@ -355,45 +306,39 @@ def ring(scope, cx, cy, r, pct, col, sw=6, delay=0.0, dur=1.8, track=0.10):
     return ("""<g>
     <circle cx="%s" cy="%s" r="%s" fill="none" stroke="#ffffff" stroke-opacity="%s" stroke-width="%s"/>
     <style>@keyframes %s{from{stroke-dashoffset:%.1f}to{stroke-dashoffset:%.1f}}
-    .%s{animation:%s %.2fs cubic-bezier(.22,1,.36,1);}</style>
+    .%s{animation:%s %.2fs cubic-bezier(.16,1,.3,1);}</style>
     <circle class="%s" cx="%s" cy="%s" r="%s" fill="none" stroke="%s" stroke-width="%s"
             stroke-linecap="round" stroke-dasharray="%.1f" stroke-dashoffset="%.1f"
-            transform="rotate(-90 %s %s)" filter="url(#glowS_%s)"/>
+            transform="rotate(-90 %s %s)"/>
   </g>""" % (cx, cy, r, track, sw,
              k, start, end, k, k, total,
-             k, cx, cy, r, col, sw, c, end, cx, cy, scope))
+             k, cx, cy, r, col, sw, c, end, cx, cy))
 
 
-def section_header(scope, x, y, kicker, title, col=CREAM):
-    """Hex bullet + uppercase kicker + display title."""
+def section_header(scope, x, y, kicker, title, col=SIG):
+    """The portfolio's section kicker - a lime diamond and a mono label -
+    over a bold title. Always lime: in ankit.os the kicker is the signal."""
     return ("""<g class="ev0">
-    <g transform="translate(%s,%s)">
-      <path d="M0,-9 L7.8,-4.5 L7.8,4.5 L0,9 L-7.8,4.5 L-7.8,-4.5 Z" fill="none"
-            stroke="%s" stroke-opacity="0.75" stroke-width="1.4"/>
-      <circle r="3" fill="%s" style="animation:breathe 2.4s ease-in-out infinite"/>
-    </g>
-    <text class="mono" x="%s" y="%s" font-size="11.5" letter-spacing="3.4" fill="%s"
-          fill-opacity="0.9" font-weight="600">%s</text>
-    <text x="%s" y="%s" font-size="25" font-weight="700" fill="%s" letter-spacing="-0.4">%s</text>
-  </g>""" % (x + 9, y - 6, col, col, x + 28, y - 1, col, esc(kicker), x, y + 27, INK, esc(title)))
+    <text class="mono" x="%s" y="%s" font-size="11.5" fill="%s">&#9672;</text>
+    <text class="mono" x="%s" y="%s" font-size="11.5" letter-spacing="2.6" fill="%s"
+          font-weight="600">%s</text>
+    <text x="%s" y="%s" font-size="26" font-weight="700" fill="%s" letter-spacing="-0.5">%s</text>
+  </g>""" % (x, y - 1, SIG, x + 20, y - 1, SIG, esc(kicker.replace(" ", "_")), x, y + 29, INK, esc(title)))
 
 
-def particles(scope, w, h, n=16, col=CREAM, seed=7):
-    """Slow upward motes - cheap life without stealing attention."""
+def particles(scope, w, h, n=16, col=SIG, seed=7):
+    """A few slow motes; kept very faint."""
     import random
     rnd = random.Random(seed)
     out = []
     for i in range(n):
         x = rnd.uniform(30, w - 30)
         y = rnd.uniform(h * 0.35, h - 12)
-        r = rnd.uniform(0.9, 2.2)
-        d = rnd.uniform(9, 18)
+        r = rnd.uniform(0.8, 1.6)
+        d = rnd.uniform(10, 18)
         dl = rnd.uniform(0, 12)
-        c = col if i % 3 else ROSE
-        # kept faint: any brighter and a mote drifting behind a glass card
-        # reads as a stray full stop next to the text
-        out.append('<circle cx="%.0f" cy="%.0f" r="%.1f" fill="%s" opacity="0.3" '
-                   'style="animation:rise %.1fs linear %.1fs infinite"/>' % (x, y, r, c, d, dl))
+        out.append('<circle cx="%.0f" cy="%.0f" r="%.1f" fill="%s" opacity="0.18" '
+                   'style="animation:rise %.1fs linear %.1fs infinite"/>' % (x, y, r, SIG, d, dl))
     return "\n  ".join(out)
 
 
@@ -407,9 +352,9 @@ def svg_open(w, h):
 def bump(fs):
     """Readable size for a label drawn on the 1200-wide canvas.
 
-    GitHub shows these panels at roughly 840px, so everything renders at
-    about 70% - a 10px label lands near 7px. Small text gets the biggest
-    lift; headings are already large enough and barely move."""
+    GitHub shows these panels at roughly 846px on a 1440px screen (70.5%).
+    Small text gets the biggest lift, headings barely move, and nothing goes
+    below MIN_FS (~9px on screen)."""
     fs = float(fs)
     if fs <= 10.5:
         out = fs * 1.2
@@ -419,8 +364,6 @@ def bump(fs):
         out = fs * 1.05
     else:
         out = fs
-    # Floor: measured on the live profile at 1440px, panels render at 70.5%,
-    # so 12.6 here is ~9px on screen - the smallest anything is allowed to be.
     return round(max(out, MIN_FS), 1)
 
 
@@ -433,12 +376,8 @@ _LS = re.compile(r'letter-spacing="([0-9.]+)"')
 def _scale_fonts(body):
     """Apply bump() to every font-size in the panel. Text pinned with
     textLength is skipped: its width is exact on purpose (typed lines,
-    ticker loops, pills that size themselves), and scaling it would squash
-    the glyphs or break the animation that depends on that width.
-
-    Small caps labels carry wide letter-spacing; when a label is lifted to
-    the floor size its tracking is tightened so it grows in height more
-    than in width and still fits where it was laid out."""
+    ticker loops, tags that size themselves). Labels lifted to the floor get
+    tighter tracking so they grow in height more than in width."""
     def fix(m):
         tag = m.group(0)
         if "textLength=" in tag:
@@ -455,66 +394,84 @@ def _scale_fonts(body):
     return _TAG.sub(fix, body)
 
 
-_FILTER_ATTR = re.compile(r'\s+filter="url\(#(?:glow|glowS|drop|dropS|soft|blob)_[A-Za-z0-9]+\)"')
+_FILTER_ATTR = re.compile(r'\s+filter="url\(#(?:glow|glowS|drop|dropS|soft|blob|grain)_[A-Za-z0-9]+\)"')
 
 
 def page(scope, w, h, css, body, blobs=None, grid=True, use_grain=False,
-         use_particles=0, pcol=CREAM):
-    # Every blur / drop-shadow filter is stripped from the finished panel.
-    # In an animated <img> SVG they are re-run on every frame, which is what
-    # made the profile stutter. Glows are carried by gradients and layered
-    # strokes instead; grain (a full-canvas feTurbulence in overlay blend)
-    # is off for the same reason.
+         use_particles=0, pcol=SIG):
+    """Assemble a panel. Every blur / drop-shadow filter reference is
+    stripped: in an animated <img> SVG they would be re-run every frame."""
     body = _FILTER_ATTR.sub("", body)
     body = _scale_fonts(body)
     parts = [svg_open(w, h), base_defs(scope),
              "<style>" + BASE_CSS + css + "</style>",
              frame(scope, w, h, blobs, grid)]
     if use_particles:
-        parts.append(particles(scope, w, h, use_particles, pcol))
+        parts.append(particles(scope, w, h, min(use_particles, 8), pcol))
     parts.append(body)
-    if use_grain:
-        parts.append(grain(scope, w, h))
     parts.append("</svg>")
     return "\n".join(parts)
 
 
-# ---------------------------------------------------------------- neo-brutalism
-# The story layer (chapter cards, stickers, the PRESS START tag) is drawn
-# neo-brutalist on purpose: solid saturated blocks, a thick ink border and a
-# hard zero-blur offset shadow. Against the soft glass panels that contrast is
-# what makes a chapter break read as a chapter break.
-INKK = "#0a0f14"   # brutalist ink - near-black, used for borders and text on blocks
+# ---------------------------------------------------------------- signal blocks
+INKK = "#050505"   # text drawn on top of a lime block
 
 
 def brut(x, y, w, h, fill, shadow=None, r=10, off=6, bw=2.6, cls="", style=""):
-    """A solid accent block - the 'story layer' surface.
-
-    It used to be neo-brutalist (ink border, hard coloured offset shadow);
-    that read as cartoonish. Now it is a clean solid fill with a soft
-    shadow and a hairline highlight on the top edge. The old parameters are
-    accepted so call sites stay unchanged; shadow/off/bw are ignored.
-    """
+    """A flat solid block - the portfolio's lime pill / rank block. The old
+    neo-brutalist parameters (shadow, off, bw) are accepted and ignored."""
     attrs = (' class="%s"' % cls if cls else "") + (' style="%s"' % style if style else "")
-    r = min(r, 12)
-    return ('<g%s><rect x="%s" y="%.1f" width="%s" height="%s" rx="%s" fill="#000000" fill-opacity="0.35"/>'
-            '<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>'
-            '<rect x="%.1f" y="%.1f" width="%.1f" height="1" fill="#ffffff" opacity="0.45"/></g>'
-            % (attrs, x, y + 3, w, h, r, x, y, w, h, r, fill, x + r * 0.8, y + 0.6, max(0, w - r * 1.6)))
+    return ('<g%s><rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/></g>'
+            % (attrs, x, y, w, h, min(r, 6), fill))
 
 
-def sticker(x, y, label, fill=CREAM, shadow=None, fs=11, h=26, rot=0, off=4):
-    """A label tag: a tinted translucent pill with a hairline border in the
-    accent colour and accent text. Returns (svg, width). rot/shadow/off are
-    accepted for older call sites and ignored - nothing tilts any more."""
+def sticker(x, y, label, fill=SIG, shadow=None, fs=11, h=26, rot=0, off=4, solid=False):
+    """A tag in the portfolio's two styles. solid: a lime pill with black mono
+    text (its CH.01 tag). Otherwise a hairline badge in the accent colour (its
+    UID badge). Returns (svg, width); rot / shadow / off are ignored."""
     fs = bump(min(fs, 10.5))
-    tw = len(label) * (fs * 0.6 + 1.6) - 1.6
-    w = int(tw + 32)
-    sv = ('<g><rect x="%s" y="%s" width="%s" height="%s" rx="%.1f" fill="%s" fill-opacity="0.12" '
-          'stroke="%s" stroke-opacity="0.45" stroke-width="1"/>'
-          '<circle cx="%.1f" cy="%.1f" r="2.4" fill="%s"/>'
-          '<text class="mono" x="%.1f" y="%.1f" font-size="%s" font-weight="600" letter-spacing="1.6" '
+    tw = len(label) * (fs * 0.6 + 1.2) - 1.2
+    w = int(tw + 22)
+    col = fill if fill not in (INK, DIM, FAINT) else SIG
+    if solid:
+        box = ('<rect x="%s" y="%s" width="%s" height="%s" rx="4" fill="%s"/>' % (x, y, w, h, col))
+        tcol = INKK
+    else:
+        box = ('<rect x="%s" y="%s" width="%s" height="%s" rx="4" fill="%s" fill-opacity="0.08" '
+               'stroke="%s" stroke-opacity="0.55" stroke-width="1"/>' % (x, y, w, h, col, col))
+        tcol = col
+    sv = ('<g>%s<text class="mono" x="%.1f" y="%.1f" font-size="%s" font-weight="700" letter-spacing="1.2" '
           'fill="%s" textLength="%.1f" lengthAdjust="spacing">%s</text></g>'
-          % (x, y, w, h, h / 2.0, fill, fill, x + 12, y + h / 2.0, fill,
-             x + 21, y + h / 2 + fs * 0.36, fs, fill, tw, esc(label)))
+          % (box, x + 11, y + h / 2 + fs * 0.36, fs, tcol, tw, esc(label)))
     return sv, w
+
+
+def transmission(scope, y, w, label, left="NOW READING", right="", step=None):
+    """The chapter-break strip: a hairline band with a live dot and a mono
+    status on the left, the chapter title in amber display type in the centre,
+    and on the right a segmented scan meter showing how far into the story
+    the reader is (step = (index, total)). The portfolio's equivalent uses
+    signal bars; this one measures progress instead. Returns svg."""
+    out = ['<g class="ev0">',
+           '<rect x="24" y="%s" width="%s" height="44" rx="8" fill="#ffffff" fill-opacity="0.02" '
+           'stroke="#ffffff" stroke-opacity="0.07"/>' % (y, w - 48),
+           '<circle cx="46" cy="%s" r="3.5" fill="%s" style="animation:breathe 1.6s ease-in-out infinite"/>' % (y + 22, LIME),
+           '<text class="mono" x="60" y="%s" font-size="10" letter-spacing="2" fill="%s">%s</text>' % (y + 26, DIM, esc(left)),
+           '<text class="disp" x="%s" y="%s" text-anchor="middle" font-size="16" letter-spacing="1" fill="%s">%s</text>'
+           % (w / 2, y + 28, SIG, esc(label))]
+    meter_w = 0
+    if step:
+        i, n = step
+        sw_, gap = 18, 4
+        meter_w = n * (sw_ + gap)
+        x0 = w - 44 - meter_w
+        for k in range(n):
+            on = k <= i
+            anim = ' style="animation:breathe 1.4s ease-in-out infinite"' if k == i else ""
+            out.append('<rect x="%s" y="%s" width="%s" height="6" rx="1.5" fill="%s" fill-opacity="%s"%s/>'
+                       % (x0 + k * (sw_ + gap), y + 19, sw_, SIG if on else "#ffffff", 1 if on else 0.1, anim))
+    if right:
+        out.append('<text class="mono" x="%s" y="%s" text-anchor="end" font-size="10" letter-spacing="2" fill="%s">%s</text>'
+                   % (w - 56 - meter_w, y + 26, DIM, esc(right)))
+    out.append('</g>')
+    return "".join(out)
