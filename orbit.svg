@@ -111,21 +111,21 @@
   </g>
   <circle cx="400" cy="250" r="26" fill="#ffb020" fill-opacity="0.12" stroke="#ffb020" stroke-opacity="0.5"/><text class="mono" x="400" y="254" text-anchor="middle" font-size="12.6" font-weight="700" fill="#ffb020">CODE</text>
   <circle cx="400" cy="250" r="46" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
-  <g class="orb0" transform="rotate(0 400 250)"><circle cx="446" cy="250" r="10.8" fill="#ffb020"/><g class="cor0" transform="rotate(0 446 250)"><text class="mono" x="462.8" y="254" font-size="12.6" fill="#ececec">TypeScript</text></g></g>
+  <g class="orb0" transform="rotate(0 400 250)"><circle cx="446" cy="250" r="10.9" fill="#ffb020"/><g class="cor0" transform="rotate(0 446 250)"><text class="mono" x="462.9" y="254" font-size="12.6" fill="#ececec">TypeScript</text></g></g>
   <circle cx="400" cy="250" r="71" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
-  <g class="orb1" transform="rotate(67 400 250)"><circle cx="471" cy="250" r="9.1" fill="#e3a129"/><g class="cor1" transform="rotate(-67 471 250)"><text class="mono" x="486.1" y="254" font-size="12.6" fill="#8b8b8b">Python</text></g></g>
+  <g class="orb1" transform="rotate(67 400 250)"><circle cx="471" cy="250" r="9.2" fill="#e3a129"/><g class="cor1" transform="rotate(-67 471 250)"><text class="mono" x="486.2" y="254" font-size="12.6" fill="#8b8b8b">Python</text></g></g>
   <circle cx="400" cy="250" r="96" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
   <g class="orb2" transform="rotate(134 400 250)"><circle cx="496" cy="250" r="8.9" fill="#c89333"/><g class="cor2" transform="rotate(-134 496 250)"><text class="mono" x="510.9" y="254" font-size="12.6" fill="#8b8b8b">JavaScript</text></g></g>
   <circle cx="400" cy="250" r="121" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
-  <g class="orb3" transform="rotate(201 400 250)"><circle cx="521" cy="250" r="8.8" fill="#ac853d"/><g class="cor3" transform="rotate(-201 521 250)"><text class="mono" x="535.8" y="254" font-size="12.6" fill="#8b8b8b">CSS</text></g></g>
+  <g class="orb3" transform="rotate(201 400 250)"><circle cx="521" cy="250" r="8.7" fill="#ac853d"/><g class="cor3" transform="rotate(-201 521 250)"><text class="mono" x="535.7" y="254" font-size="12.6" fill="#8b8b8b">CSS</text></g></g>
   <circle cx="400" cy="250" r="146" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
-  <g class="orb4" transform="rotate(268 400 250)"><circle cx="546" cy="250" r="7.5" fill="#917646"/><g class="cor4" transform="rotate(-268 546 250)"><text class="mono" x="559.5" y="254" font-size="12.6" fill="#8b8b8b">PHP</text></g></g>
+  <g class="orb4" transform="rotate(268 400 250)"><circle cx="546" cy="250" r="7.4" fill="#917646"/><g class="cor4" transform="rotate(-268 546 250)"><text class="mono" x="559.4" y="254" font-size="12.6" fill="#8b8b8b">PHP</text></g></g>
   <circle cx="400" cy="250" r="171" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="2 5"/>
   <g class="orb5" transform="rotate(335 400 250)"><circle cx="571" cy="250" r="6.7" fill="#756850"/><g class="cor5" transform="rotate(-335 571 250)"><text class="mono" x="583.7" y="254" font-size="12.6" fill="#8b8b8b">C++</text></g></g>
-  <g class="ev2"><circle cx="52" cy="116" r="5" fill="#ffb020"/><text x="66" y="120" font-size="13.7" font-weight="600" fill="#ececec">TypeScript</text><text class="mono" x="66" y="136" font-size="12.6" fill="#8b8b8b">31.9%</text></g>
-  <g class="ev3"><circle cx="52" cy="156" r="5" fill="#e3a129"/><text x="66" y="160" font-size="13.7" font-weight="600" fill="#ececec">Python</text><text class="mono" x="66" y="176" font-size="12.6" fill="#8b8b8b">18.9%</text></g>
-  <g class="ev4"><circle cx="52" cy="196" r="5" fill="#c89333"/><text x="66" y="200" font-size="13.7" font-weight="600" fill="#ececec">JavaScript</text><text class="mono" x="66" y="216" font-size="12.6" fill="#8b8b8b">17.4%</text></g>
-  <g class="ev5"><circle cx="52" cy="236" r="5" fill="#ac853d"/><text x="66" y="240" font-size="13.7" font-weight="600" fill="#ececec">CSS</text><text class="mono" x="66" y="256" font-size="12.6" fill="#8b8b8b">16.3%</text></g>
-  <g class="ev6"><circle cx="52" cy="276" r="5" fill="#917646"/><text x="66" y="280" font-size="13.7" font-weight="600" fill="#ececec">PHP</text><text class="mono" x="66" y="296" font-size="12.6" fill="#8b8b8b">9.3%</text></g>
+  <g class="ev2"><circle cx="52" cy="116" r="5" fill="#ffb020"/><text x="66" y="120" font-size="13.7" font-weight="600" fill="#ececec">TypeScript</text><text class="mono" x="66" y="136" font-size="12.6" fill="#8b8b8b">32.0%</text></g>
+  <g class="ev3"><circle cx="52" cy="156" r="5" fill="#e3a129"/><text x="66" y="160" font-size="13.7" font-weight="600" fill="#ececec">Python</text><text class="mono" x="66" y="176" font-size="12.6" fill="#8b8b8b">19.1%</text></g>
+  <g class="ev4"><circle cx="52" cy="196" r="5" fill="#c89333"/><text x="66" y="200" font-size="13.7" font-weight="600" fill="#ececec">JavaScript</text><text class="mono" x="66" y="216" font-size="12.6" fill="#8b8b8b">17.3%</text></g>
+  <g class="ev5"><circle cx="52" cy="236" r="5" fill="#ac853d"/><text x="66" y="240" font-size="13.7" font-weight="600" fill="#ececec">CSS</text><text class="mono" x="66" y="256" font-size="12.6" fill="#8b8b8b">16.2%</text></g>
+  <g class="ev6"><circle cx="52" cy="276" r="5" fill="#917646"/><text x="66" y="280" font-size="13.7" font-weight="600" fill="#ececec">PHP</text><text class="mono" x="66" y="296" font-size="12.6" fill="#8b8b8b">9.2%</text></g>
   <g class="ev7"><circle cx="52" cy="316" r="5" fill="#756850"/><text x="66" y="320" font-size="13.7" font-weight="600" fill="#ececec">C++</text><text class="mono" x="66" y="336" font-size="12.6" fill="#8b8b8b">6.2%</text></g>
 </svg>
