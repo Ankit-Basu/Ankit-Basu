@@ -4872,5 +4872,10 @@
   "longest_end": "2025-12-29",
   "total_contributions": 2331,
   "years_active": 3.3,
-  "synced_at": "2027-01-01 09:51 UTC"
+  "synced_at": "2027-01-01 09:51 UTC",
+  "owasp": {
+    "open": 2,
+    "merged": 0,
+    "issues": 3
+  }
 }

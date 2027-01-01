@@ -1,5 +1,5 @@
 """
-Pull live GitHub numbers for the profile cards.
+Pull live GitHub numbers for the pictures in the README.
 
 Runs in two modes:
   * with a token (GITHUB_TOKEN in Actions) -> GraphQL, gets the full
@@ -282,6 +282,15 @@ def streaks_from_service():
     return out
 
 
+# ---------------------------------------------------------------- open source
+def owasp_counts():
+    """My pull requests and issues in OWASP's repositories."""
+    def count(extra):
+        q = "https://api.github.com/search/issues?per_page=1&q=author:%s+org:OWASP+%s" % (USER, extra)
+        return int(json.loads(get(q, headers={"Authorization": "bearer " + TOKEN} if TOKEN else None))["total_count"])
+    return {"open": count("type:pr+is:open"), "merged": count("type:pr+is:merged"), "issues": count("type:issue")}
+
+
 # ---------------------------------------------------------------- main
 def main():
     prev = {}
@@ -338,6 +347,12 @@ def main():
             print("warning: %s went backwards (%s -> %s); keeping %s"
                   % (k, old_v, new_v, old_v), file=sys.stderr)
             data[k] = old_v
+
+    try:
+        data["owasp"] = owasp_counts()
+    except Exception as e:
+        print("open source counts failed: %s" % e, file=sys.stderr)
+        data["owasp"] = prev.get("owasp") or {}
 
     created = data["created_at"][:10]
     y, m, d = (int(v) for v in created.split("-"))

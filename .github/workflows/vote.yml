@@ -1,7 +1,7 @@
 name: Game Mode vote
 
 # A visitor opens an issue titled "vote: <quest>" from the README links.
-# This counts it into data/votes.json, redraws votes.svg, replies and closes.
+# This counts it into data/votes.json, redraws the ballot boxes, replies and closes.
 #
 # The issue title is attacker-controlled text: it is only ever passed through
 # env vars, never interpolated into a run: script, and scripts/vote.py accepts
@@ -47,7 +47,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- '*.svg' data/votes.json
-          git commit -m "chore: count a Game Mode vote [skip ci]"
+          git commit -m "chore: count a vote [skip ci]"
           for i in 1 2 3; do
             git pull --rebase -q && git push -q && break
             sleep 5

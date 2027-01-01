@@ -1,144 +1,144 @@
 <!--
-  ankit.os / readme - this README is generated; don't hand-edit the .svg files.
+  Every picture here is drawn by Python and refreshed each morning. Don't edit the .svg files by hand.
 
-    python scripts/fetch_stats.py   # pull live numbers from GitHub
-    python scripts/build.py         # redraw every panel and button
+    python scripts/fetch_stats.py   today's numbers from GitHub
+    python scripts/build.py         redraw assets/
+    python scripts/verify.py        check before committing
 
-  Wording        scripts/profile.py    chapters, timeline, projects, quests
-  Design system  scripts/design.py     palette, cards, windows, tags
-  Hero, city     scripts/story.py      neofetch hero, timeline, city, vault
-  Chapters       scripts/chapters.py   chapter breaks + their illustrations
-  Year / orbit   scripts/viz.py        year radar, language orbit
-  Arcade         scripts/arcade.py     BYTE, ticker, game mode, credits
-  Game layer     scripts/game.py       HUD, tech tree, boss
-  Buttons        scripts/buttons.py    every clickable key
-
-  .github/workflows/stats.yml re-runs fetch + build daily.
-  Bump ?v= on the images if GitHub's image proxy serves a stale panel.
+  Votes, the boss fight   scripts/profile.py
+  Everything else         the script named after the picture
 -->
 
-<!-- One unbroken stream of panels: no blank lines or comments between the
-     images, so GitHub lays them out with one even gap and the page reads
-     as a single surface. Links are images inside links (GitHub keeps those
-     clickable; anchors inside an <img>-loaded SVG are not). -->
-<div align="center">
+<p align="center">
+  <a href="https://ankitbasu.vercel.app/"><img src="assets/banner.svg" width="100%" alt="Ankit Basu, spelled out in tower blocks at sunset. BYTE, a pixel robot, flies a kite from a rooftop, and a bus reads: open to SWE and AI engineering roles."></a>
+</p>
 
-<img src="./banner.svg?v=130" width="100%" alt="Ankit Basu: Software Architect and AI Researcher, with a live neofetch of his GitHub stats." />
-<img src="./marquee.svg?v=130" width="100%" alt="" />
-<img src="./hud.svg?v=130" width="100%" alt="HUD: level, streak, XP to the next level, coins and playtime" />
-<img src="./chapter1.svg?v=130" width="100%" alt="Chapter I: Origin story" />
-<img src="./timeline.svg?v=130" width="100%" alt="Timeline from joining GitHub in 2023 to the projects in progress now" />
-<img src="./chapter2.svg?v=130" width="100%" alt="Chapter II: The arsenal" />
-<img src="./loadout.svg?v=130" width="100%" alt="Skill proficiency and certifications" />
-<img src="./skilltree.svg?v=130" width="100%" alt="Tech tree: unlocked skills branch from DSA and Java; locked nodes are in training" />
-<img src="./chapter3.svg?v=130" width="100%" alt="Chapter III: The builds" />
-<img src="./projects.svg?v=130" width="100%" alt="Featured projects: SheShield, Vyapaar, Hirehearsal, BookMyCampus, TimedInk, PII Redaction" />
-<img src="./chapter4.svg?v=130" width="100%" alt="Chapter IV: Battle log" />
-<img src="./stats.svg?v=130" width="100%" alt="Live GitHub activity and reach" />
-<img src="./city.svg?v=130" width="100%" alt="The last 52 weeks of contributions drawn as an isometric city, one tower per day" />
-<img src="./companion.svg?v=130" width="49%" alt="BYTE, a pixel robot companion whose mood follows my commit streak" /> <img src="./ticker.svg?v=130" width="49%" alt="$ANKIT: weekly contributions drawn as trading candles" />
-<img src="./radar.svg?v=130" width="49%" alt="Year radar: the last 365 days as a circular clock, one tick per day" /> <img src="./orbit.svg?v=130" width="49%" alt="Language orbit: languages as planets sized by share of code" />
-<img src="./chapter5.svg?v=130" width="100%" alt="Chapter V: Trophy hall" />
-<img src="./trophies.svg?v=130" width="100%" alt="Achievements and milestones" />
-<img src="./chapter6.svg?v=130" width="100%" alt="Chapter VI: Current quest" />
-<img src="./boss.svg?v=130" width="100%" alt="Boss fight: The Voice Clone, the current main quest Pratirodh, with its HP and phases" />
-<img src="./questlog.svg?v=130" width="100%" alt="What I'm building right now" />
-<img src="./votes.svg?v=130" width="100%" alt="Game Mode: vote for my next quest" />
-<a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue.&amp;title=vote%3A+pratirodh"><img src="./btn/vote-pratirodh.svg?v=130" alt="Vote: ship Pratirodh v1" /></a>&nbsp;<a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue.&amp;title=vote%3A+ios"><img src="./btn/vote-ios.svg?v=130" alt="Vote: SheShield on iOS" /></a>&nbsp;<a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue.&amp;title=vote%3A+rust"><img src="./btn/vote-rust.svg?v=130" alt="Vote: a Rust side quest" /></a>&nbsp;<a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue.&amp;title=vote%3A+oss"><img src="./btn/vote-oss.svg?v=130" alt="Vote: open-source arc" /></a>
-<img src="./marquee2.svg?v=130" width="100%" alt="" />
-<img src="./credits.svg?v=130" width="100%" alt="The End: end credits starring my projects" />
-<img src="./footer.svg?v=130" width="100%" alt="Epilogue: connect with Ankit Basu" />
-<a href="https://github.com/Ankit-Basu"><img src="./btn/social-github.svg?v=130" alt="GitHub" /></a>&nbsp;<a href="https://www.linkedin.com/in/ankit-basu-4a6774297/"><img src="./btn/social-linkedin.svg?v=130" alt="LinkedIn" /></a>&nbsp;<a href="https://ankitbasu.vercel.app/"><img src="./btn/social-portfolio.svg?v=130" alt="Portfolio" /></a>&nbsp;<a href="https://instagram.com/_ank1t._"><img src="./btn/social-instagram.svg?v=130" alt="Instagram" /></a>&nbsp;<a href="mailto:ankitbasu935@gmail.com"><img src="./btn/social-email.svg?v=130" alt="Email" /></a>
+**Most of what I build starts with something near me that isn't working:** an unsafe walk back to the hostel, a lab nobody can book, a farmer guessing at a sick leaf. I'm a B.Tech CSE student at LPU, and I build full-stack apps and AI agents. Lately I've also been fixing Windows bugs in [OWASP's CVE Lite CLI](https://github.com/OWASP/cve-lite-cli/pulls?q=is%3Apr+author%3AAnkit-Basu). I'm open to SWE and AI engineering roles.
 
-<img src="https://komarev.com/ghpvc/?username=Ankit-Basu&style=flat-square&color=ffb020&label=PLAYERS+WHO+VISITED"
-     alt="Profile views" />
+<p align="center">
+  <a href="https://ankitbasu.vercel.app/"><img src="assets/shop-portfolio.svg" width="24%" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/ankit-basu-4a6774297/"><img src="assets/shop-linkedin.svg" width="24%" alt="LinkedIn"></a>
+  <a href="mailto:ankitbasu935@gmail.com"><img src="assets/shop-email.svg" width="24%" alt="Email"></a>
+  <a href="https://instagram.com/_ank1t._"><img src="assets/shop-instagram.svg" width="24%" alt="Instagram"></a>
+</p>
 
-</div>
+## Main street
 
-<br/>
+Every building acts out what the project does. Click one to open its code.
+
+<p align="center">
+  <a href="https://github.com/Ankit-Basu/SheShield"><img src="assets/card-sheshield.svg" width="49%" alt="SheShield: SOS in one tap without signing in, and a verified walker to see you home"></a>
+  <a href="https://github.com/Ankit-Basu/Vyapaar"><img src="assets/card-vyapaar.svg" width="49%" alt="Vyapaar: an AI agent can shop here once it proves a person agreed and passes nine checks"></a>
+  <a href="https://github.com/Ankit-Basu/KrishiVaaniAI"><img src="assets/card-krishivaani.svg" width="49%" alt="KrishiVaani: farmers photograph a sick leaf and hear what to do, in any of 13 languages"></a>
+  <a href="https://github.com/Ankit-Basu/BookMyCampus"><img src="assets/card-bookmycampus.svg" width="49%" alt="BookMyCampus: book a free lab and scan in at the door. If nobody shows up, the room opens again"></a>
+  <a href="https://github.com/Ankit-Basu/TimedInk"><img src="assets/card-timedink.svg" width="49%" alt="TimedInk: emails that leave on time, even if the server restarts or the queue is wiped"></a>
+  <a href="https://github.com/Ankit-Basu/Hirehearsal"><img src="assets/card-hirehearsal.svg" width="49%" alt="Hirehearsal: rehearse the interview out loud with Ora, an AI that scores every answer you give"></a>
+</p>
+
+- **SheShield** calls 112, 1091 or 100 in one tap from any page, with no account. Reports can be fully anonymous. [Website](https://sheshield-ab.vercel.app), [Android app](https://github.com/Ankit-Basu/SheShield/releases)
+- **Vyapaar** holds the shop's own AI to the same rules, so it can't fake a discount or sell below cost. It has 178 tests and runs on test payments only. [Control room](https://vyapaar-web.vercel.app/dashboard)
+- **KrishiVaani** reads a leaf photo in about 50 ms and shows today's prices from 500+ markets. Built with [Ankan Basu](https://github.com/ankan123basu). [Website](https://krishivaaniai.vercel.app)
+- **BookMyCampus** also finds a time when the class, the teacher and a room are all free for a make-up lecture. Built with [Ankan Basu](https://github.com/ankan123basu). [Demo](https://book-my-campus-ab.vercel.app)
+- **TimedInk** had its queue wiped on purpose. It put all three waiting emails back in 96 ms. [App](https://timed-ink.vercel.app)
+- **Hirehearsal** makes the next question harder or easier based on your last answer. It has 63 tests covering 92% of its lines.
 
 <details>
-<summary><b>Open the codex</b> &nbsp;·&nbsp; every build, its stack, and where to play it</summary>
+<summary><b>The side streets: eleven more projects</b></summary>
+<br>
 
-<br/>
-
-| Build | What it is | Stack | Play it |
-|---|---|---|---|
-| [**SheShield**](https://github.com/Ankit-Basu/SheShield) | Women's safety platform for LPU: one-tap SOS without sign-in, verified Walk-With-Us escorts, anonymous incident reports, live campus safety map, and an Android app | PHP · MySQL · React Native · Expo SDK 58 · Leaflet | [web](https://sheshield-ab.vercel.app) · [APK](https://github.com/Ankit-Basu/SheShield/releases) |
-| [**Vyapaar**](https://github.com/Ankit-Basu/Vyapaar) | Agent-commerce layer for a Razorpay merchant: an outside AI agent proves human consent and clears nine guardrails before it pays; the merchant's growth agent can't fake a discount | FastAPI · Next.js · Razorpay (test mode) · JWT mandates | [control room](https://vyapaar-web.vercel.app/dashboard) |
-| [**Hirehearsal**](https://github.com/Ankit-Basu/Hirehearsal) | AI mock-interview platform. Ora runs technical, project and HR rounds out loud, adapts difficulty and hands back a scorecard | Next.js 16 · React 19 · Java · Docker | — |
-| [**BookMyCampus**](https://github.com/Ankit-Basu/BookMyCampus) | One booking system for every room, lab and instrument on campus, with approval chains, QR check-in, no-show release and a make-up class finder | Django · PostgreSQL · React | [demo](https://book-my-campus-ab.vercel.app) |
-| [**TimedInk**](https://github.com/Ankit-Basu/TimedInk) | Fault-tolerant, rate-paced email scheduler that survives restarts and a wiped Redis; 73 hermetic tests | Node · BullMQ · Redis · MySQL | [app](https://timed-ink.vercel.app) |
-| [**PII Redaction Engine**](https://github.com/Ankit-Basu/PII-Redaction-Tool) | Detects 10 PII types in .docx with hybrid regex + NER and swaps in realistic fakes, keeping formatting intact; benchmarked on a 1,006-paragraph prospectus | Python · spaCy · python-docx | — |
-| [**Pratirodh**](https://github.com/Ankit-Basu/Pratirodh) | *In progress.* Channel-conditioned detection of AI voice-clone fraud on Indian phone calls | Python · FastAPI · Next.js 15 · MLflow | — |
-| [**GridSense**](https://github.com/Ankit-Basu/GridSense) | Cyber-physical smart-grid digital twin with 3D asset inspection and ML forecasting | React Three Fiber · Flask · scikit-learn | — |
-| [**MindBloom**](https://github.com/Ankit-Basu/MindBloom) | AI emotional-wellness platform connecting children, parents and counsellors | Laravel · Gemini | — |
-| [**Pixel-Board**](https://github.com/Ankit-Basu/Pixel-Board) | 8-bit real-time collaborative whiteboard with an AI vision maths solver and an arcade | MERN · Socket.IO · WebRTC · Groq | — |
-| [**CampusWhisper**](https://github.com/Ankit-Basu/CampusWhisper) | Anonymous campus confessions with live chat, video calls and a confession map | React 19 · Express 5 · Socket.IO · Firebase | — |
-| [**AlgoTrail**](https://github.com/Ankit-Basu/AlgoTrail) | Algorithm playground: pathfinding, maze generation and puzzles with an AI explainer | JavaScript · CSS | — |
-| [**Adobe Hackathon**](https://github.com/Ankit-Basu/Adobe_hackathon) | Offline PDF outline extractor (title + H1–H3) in under 10 s on CPU | Python · PyMuPDF · Docker | — |
+| Project | What it does | Built with |
+|---|---|---|
+| [Krikbuzz Live](https://github.com/Ankit-Basu/Krikbuzz) | A cricket match centre for a simulated T20, with a ball every 2.5 seconds ([live](https://krikbuzz-live-b6if.onrender.com)) | TypeScript, WebSockets, Postgres, Redis |
+| [FaultRoot](https://github.com/Ankit-Basu/FaultRoot) | Ranks the recent changes that could have caused an outage ([live](https://faultroot.onrender.com)) | TypeScript, MongoDB, Express, React |
+| [PII Redaction](https://github.com/Ankit-Basu/PII-Redaction-Tool) | Swaps personal details in Word files for realistic fakes, keeping the layout ([live](https://ankit-pii-redactor.vercel.app)) | Python, spaCy |
+| [Pixel-Board](https://github.com/Ankit-Basu/Pixel-Board) | An 8-bit whiteboard to draw on together, with an AI that solves the maths you sketch ([live](https://pixel-board-xi.vercel.app)) | React, Node.js, Socket.IO, WebRTC |
+| [GridSense](https://github.com/Ankit-Basu/GridSense) | A 3D twin of a power grid that forecasts load and spots faults | React Three Fiber, Flask, scikit-learn |
+| [MindBloom](https://github.com/Ankit-Basu/MindBloom) | Emotional wellness for kids, with parents and counsellors in the loop | Laravel, Gemini |
+| [CampusWhisper](https://github.com/Ankit-Basu/CampusWhisper) | Anonymous campus confessions with live chat and a map | React, Express, Socket.IO, Firebase |
+| [AlgoTrail](https://github.com/Ankit-Basu/AlgoTrail) | Watch pathfinding, mazes and sorting run step by step ([live](https://algo-trail-ddax.vercel.app/)) | JavaScript |
+| [Crypto Dashboard](https://github.com/Ankit-Basu/Crypto_Trading_Dashboard) | Live prices, indicators and news mood on one screen ([live](https://crypto-trading-dashboard-rose.vercel.app)) | TypeScript |
+| [Virus Vector](https://github.com/Ankit-Basu/Virus_Vector_Game) | A maze game where you play the virus | Java |
+| [SUDARSHAN-X](https://github.com/ankan123basu/SUDARSHAN-X) | An airspace defence prototype. I added the 3D landing page to Ankan's project | JavaScript, Three.js |
 
 </details>
 
+## The city
+
+<img src="assets/city.svg" width="100%" alt="My last 12 months on GitHub as a city at night, one tower per day. Taller towers are busier days and quiet days are parks. An airship shows the total, a flag marks the busiest day, and BYTE the robot reports my streak.">
+
+## Getting around
+
+<img src="assets/metro.svg" width="100%" alt="My skills as a metro map. Frontend: HTML and CSS, JavaScript, React, Next.js, Three.js. Backend: Java and DSA, Node.js, FastAPI, Django. AI and ML: Python, PyTorch, LangChain. Cloud: Linux, Docker, Kubernetes, AWS. Under construction: distributed systems, speech ML, MLOps and Rust.">
+
+## Trouble downtown
+
+<img src="assets/boss.svg" width="100%" alt="Boss fight: The Voice Clone. A phone that copies a family member's voice calls to ask for money, and BYTE holds it off with a shield. I'm building Pratirodh, which will listen to a call and say safe, fraud or unsure.">
+
+## Up in lights
+
+<a href="https://github.com/OWASP/cve-lite-cli/pulls?q=is%3Apr+author%3AAnkit-Basu"><img src="assets/wins.svg" width="100%" alt="Rooftop hoardings. Open source at OWASP, fixing CVE Lite CLI on Windows. 5+ hackathon wins, and finalist at Adobe India and Smart India Hackathon 2025. 1590 on LeetCode, top 25%. 9.2 CGPA, B.Tech CSE at LPU."></a>
+
+## City election
+
+What should I build next? Click a box and submit the issue that opens. A bot counts your vote, redraws the box and closes the issue.
+
+<p align="center">
+  <a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?title=vote%3A+pratirodh&amp;body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue."><img src="assets/vote-pratirodh.svg" width="24%" alt="Vote: ship Pratirodh"></a>
+  <a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?title=vote%3A+ios&amp;body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue."><img src="assets/vote-ios.svg" width="24%" alt="Vote: SheShield on iPhone"></a>
+  <a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?title=vote%3A+rust&amp;body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue."><img src="assets/vote-rust.svg" width="24%" alt="Vote: build a Rust tool"></a>
+  <a href="https://github.com/Ankit-Basu/Ankit-Basu/issues/new?title=vote%3A+oss&amp;body=Just+press+Submit.+A+bot+counts+your+vote+and+closes+this+issue."><img src="assets/vote-oss.svg" width="24%" alt="Vote: more open source"></a>
+</p>
+
 <details>
-<summary><b>Talk to BYTE</b> &nbsp;·&nbsp; pick a line of dialogue</summary>
+<summary><b>Talk to BYTE, the robot on the roof</b></summary>
+<br>
 
-<br/>
-
-> **BYTE:** *Beep.* You found the companion menu. Ask me anything.
+> **BYTE:** *Beep.* Mind the kite string. What do you want to know?
 
 <details>
 <summary>"What are you?"</summary>
 
-> **BYTE:** A pixel robot that runs on Ankit's real commit streak. Three days or more and I'm hyped. Zero and I fall asleep, and the streak guard pings him before midnight.
+> **BYTE:** A pixel robot that runs on Ankit's commit streak. Three days or more and I'm grinning. Zero and I'm asleep, and a bot nudges Ankit before midnight.
 
 </details>
 <details>
-<summary>"What is Ankit fighting right now?"</summary>
+<summary>"Which building should I visit first?"</summary>
 
-> **BYTE:** The Voice Clone: AI-faked voices of family members asking for money over the phone. The fight is called [Pratirodh](https://github.com/Ankit-Basu/Pratirodh), and it's the boss in [Chapter VI](#quest).
+> **BYTE:** [SheShield](https://sheshield-ab.vercel.app). Open the campus safety map first. If you like AI agents, go to the [Vyapaar control room](https://vyapaar-web.vercel.app/dashboard) next.
 
 </details>
 <details>
-<summary>"Which build should I play first?"</summary>
+<summary>"Who is that phone with the horns?"</summary>
 
-> **BYTE:** [SheShield](https://sheshield-ab.vercel.app). Try the SOS flow, then grab the [Android APK](https://github.com/Ankit-Basu/SheShield/releases). If you like agents, open the [Vyapaar control room](https://vyapaar-web.vercel.app/dashboard).
+> **BYTE:** The Voice Clone. It sounds like your mother and it wants your money. Ankit is building Pratirodh to catch it. I'm holding the shield until then.
 
 </details>
 <details>
 <summary>"Is Ankit open to work?"</summary>
 
-> **BYTE:** Yes: SWE and AI engineering roles. Send a party invite on [LinkedIn](https://www.linkedin.com/in/ankit-basu-4a6774297/) or by [email](mailto:ankitbasu935@gmail.com).
+> **BYTE:** Yes, for SWE and AI engineering roles. Knock on [LinkedIn](https://www.linkedin.com/in/ankit-basu-4a6774297/) or [drop a letter](mailto:ankitbasu935@gmail.com).
 
 </details>
 <details>
 <summary>"Tell me a secret."</summary>
 
-> **BYTE:** The `neofetch` at the top isn't decoration. Every line under the logo is rebuilt from Ankit's GitHub data each morning.
-
-<details>
-<summary>"Another one."</summary>
-
-> **BYTE:** The city in Chapter IV is rebuilt every morning from real data. Come back tomorrow and it will have grown a tower.
+> **BYTE:** Skipped days aren't empty plots in the city. They're parks. Even a city needs a Sunday.
 
 </details>
-</details>
-
 </details>
 
 <details>
-<summary><b>Behind the scenes</b> &nbsp;·&nbsp; how this profile is built</summary>
+<summary><b>City hall: how this page works</b></summary>
+<br>
 
-<br/>
+Python in [`scripts/`](scripts/) draws every picture as an SVG. Each morning a [GitHub Action](.github/workflows/stats.yml) fetches my numbers, redraws the pictures and checks them before they go live.
 
-Every panel above is an SVG generated by Python in [`scripts/`](scripts/). No third-party stats services, so nothing can rate-limit it into a broken image. A GitHub Action refreshes the numbers every day.
-
-- **The look** is a sibling of my [portfolio](https://ankitbasu.vercel.app/): the same dark terminal desktop, with hairline borders, mono metadata, wide display type and windows with traffic lights. The portfolio leads with lime; this README leads with amber phosphor, and lime appears only as the "live" marker the two share. On a dark theme the panels have no background of their own, so whichever dark GitHub theme you use shows straight through and the README reads as one surface.
-- **The hero** is a live `neofetch`: every line under the logo comes from my GitHub data.
-- **The city** is my last 52 weeks of contributions in isometric 3D, one tower per day. **The year radar** shows the same days as a clock, one tick per day under a sweeping hand, and **the orbit** turns my languages into planets sized by share of code.
-- **The game layer:** a HUD (streak, XP to the next level, coins), a tech tree whose locked nodes are what I'm learning, and the current quest drawn as a boss whose HP falls as its phases ship. BYTE reads my streak every day and has a dialogue tree you can click through.
-- **Game Mode** is a real vote: each link opens an issue, and [a workflow](.github/workflows/vote.yml) validates it, counts one vote per player, redraws the panel and closes the issue.
-- **Streak guard:** at 9 PM and 11 PM IST [a workflow](.github/workflows/streak-guard.yml) checks whether today has any contributions. If not, it opens an issue that pings me, then closes it once I've shipped something. It nudges; it never commits.
-- **Smooth by design:** these panels load as `<img>`, so the browser repaints the whole image on every animation frame. There are no blur or drop-shadow filters anywhere, only transforms and opacity, and every animation's resting state is the finished frame. `scripts/verify.py` checks every panel before each commit.
+- **Votes** are counted by [a small workflow](.github/workflows/vote.yml): one vote per person for each option.
+- **The streak guard** [checks at 9 and 11 PM](.github/workflows/streak-guard.yml) whether I've committed that day. If I haven't, it opens an issue to remind me. It never commits for me.
+- **Less motion:** if your device is set to reduce motion, the whole city stands still.
 
 </details>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=Ankit-Basu&style=flat-square&color=f2502b&label=visitors+to+the+city" alt="Profile views">
+</p>

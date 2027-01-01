@@ -1,6 +1,6 @@
 name: Refresh profile stats
 
-# Redraws the README panels from live GitHub data.
+# Redraws the README pictures from live GitHub data.
 #
 # The cards are generated here rather than pulled from a third-party stats
 # service, because those services rate-limit hard: github-readme-stats.vercel.app
@@ -45,12 +45,12 @@ jobs:
           GH_USER: ${{ github.repository_owner }}
         run: python scripts/fetch_stats.py
 
-      - name: Rebuild SVG panels
+      - name: Redraw the pictures
         run: python scripts/build.py
 
-      # Gate the auto-commit: a malformed panel renders as a broken image on
+      # Gate the auto-commit: a malformed picture renders as a broken image on
       # the profile, and nothing in the diff would make that obvious.
-      - name: Verify panels
+      - name: Check the pictures
         run: python scripts/verify.py
 
       - name: Commit if anything changed
