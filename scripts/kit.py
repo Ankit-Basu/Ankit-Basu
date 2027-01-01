@@ -147,6 +147,13 @@ def group(body, move=None, cls=None, extra=""):
     return '<g transform="translate(%s %s)%s">%s</g>' % (n(move[0]), n(move[1]), s, inner)
 
 
+def drive(vehicle, x, y, cls, width, lap, seconds):
+    """Starts at x, leaves on the right and comes back on the left. With motion off it waits at x."""
+    css = (".%s{animation:%s %ss linear -%ss infinite}@keyframes %s{from{transform:translateX(%spx)}to{transform:translateX(%spx)}}"
+           % (cls, cls, seconds, n((lap - width + x) * seconds / lap), cls, n(width - lap - x), n(width - x)))
+    return group(vehicle, (x, y), cls), css
+
+
 def squares(cells, px, fill, x=0, y=0, gap=0, extra=""):
     """Many equal squares as one path. cells are (col, row)."""
     s = n(px - gap)

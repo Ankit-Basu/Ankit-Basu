@@ -12,8 +12,8 @@ SKY = mix(NIGHT, TOMATO, 0.34)
 def clone():
     """A phone wearing somebody's smile. Origin is the middle of its feet."""
     b = [line("M-58 -60L-96 0M58 -60L96 0", DEEP, 24), rect(-122, -12, 52, 14, DEEP, 7), rect(70, -12, 52, 14, DEEP, 7)]
-    b.append(group(line("M-100 -210L-176 -262L-204 -214", DEEP, 24) + line("M-204 -214l-22 20M-204 -214l-4 30M-204 -214l18 24", DEEP, 9),
-                   cls="claw", extra='style="transform-origin:-100px -210px"'))
+    b.append(group(line("M-100 -200L-160 -148L-214 -174", DEEP, 24) + line("M-214 -174l-30 -14M-214 -174l-32 8M-214 -174l-20 26", DEEP, 9),
+                   cls="claw", extra='style="transform-origin:-100px -200px"'))
     b.append(line("M100 -210L172 -170L186 -232", DEEP, 24) + line("M186 -232l-18 -24M186 -232l4 -30M186 -232l24 -18", DEEP, 9))
     b.append(poly([(-92, -336), (-64, -398), (-40, -336)], DEEP) + poly([(92, -336), (64, -398), (40, -336)], DEEP))
     b.append(rect(-112, -346, 224, 300, DEEP, 30) + rect(-96, -324, 192, 250, TOMATO, 10) + rect(-26, -62, 52, 8, mix(DEEP, CREAM, 0.4), 4))
@@ -33,7 +33,7 @@ def draw():
 
     bubble = rect(0, 0, 250, 78, CREAM, 14) + poly([(232, 24), (272, 40), (232, 56)], CREAM)
     bubble += text("Beta, it\u2019s urgent.", 22, 34, 23, NIGHT) + text("Send money now!", 22, 62, 23, TOMATO)
-    out.append(group(bubble, (478, 196), "say"))
+    out.append(group(bubble, (494, 180), "say"))
 
     bx, by = 330, ROOF - 120
     out.append(poly([(bx + 150, by + 52), (790, 300), (790, 400), (bx + 150, by + 68)], TEAL, 'class="beam" opacity=".55"'))
@@ -45,7 +45,7 @@ def draw():
     hp = 100 - P.PRATIRODH_DONE
     out.append(rect(50, 114, 420, 30, DEEP, 8) + rect(55, 119, 410 * hp / 100, 20, TOMATO, 5) + "".join(rect(55 + i * 41 - 1.5, 119, 3, 20, DEEP) for i in range(1, 10)))
     out.append(number(hp, 486, 139, 30, CREAM) + text("% health left", 486 + number_width(hp, 30) + 3, 138, 22, CREAM))
-    out.append(text("It copies a family member\u2019s voice, calls,", 52, 190, 23, CREAM) + text("and asks for money.", 52, 219, 23, CREAM))
+    out.append(text("It copies a family member\u2019s voice,", 52, 190, 23, CREAM) + text("calls, and asks for money.", 52, 219, 23, CREAM))
 
     out.append(rect(0, ROOF, W, H - ROOF, DEEP) + rect(0, ROOF, W, 9, mix(DEEP, CREAM, 0.35)))
     out.append(text("My answer is Pratirodh. It will listen to a call and say safe, fraud or unsure.", 50, ROOF + 54, 25, CREAM, fit=1100))
@@ -59,7 +59,7 @@ def draw():
         x += w + 18
     css = """
     .loom{animation:lo 5s ease-in-out infinite}@keyframes lo{0%,100%{transform:none}50%{transform:translateY(-9px)}}
-    .claw{animation:cw 2.5s ease-in-out infinite}@keyframes cw{0%,100%{transform:none}50%{transform:rotate(9deg)}}
+    .claw{animation:cw 2.5s ease-in-out infinite}@keyframes cw{0%,100%{transform:none}50%{transform:rotate(-8deg)}}
     .j0,.j1,.j2{animation:jw .9s ease-in-out infinite}.j1{animation-delay:-.3s}.j2{animation-delay:-.6s}
     @keyframes jw{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
     .beam{animation:be 3s ease-in-out infinite}@keyframes be{0%,100%{opacity:.55}50%{opacity:.15}}

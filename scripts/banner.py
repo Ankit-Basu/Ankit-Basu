@@ -1,7 +1,7 @@
 """The banner: ANKIT BASU as nine tower blocks at sunset, and BYTE flying a kite."""
 import random
 
-from kit import (CREAM, DEEP, MARIGOLD, NIGHT, PINK, SKIN, TEAL, TOMATO, byte, circle, group, line, mix,
+from kit import (CREAM, DEEP, MARIGOLD, NIGHT, PINK, SKIN, TEAL, TOMATO, byte, circle, drive, group, line, mix,
                  n, poly, rect, save, text)
 
 W, H, GROUND = 1200, 640, 516
@@ -119,13 +119,6 @@ def wheel(x, y, r, cls):
     return group(circle(0, 0, r, DEEP) + spokes + circle(0, 0, r * 0.38, CREAM), (x, y), cls)
 
 
-def drive(vehicle, x, y, cls):
-    """Starts at x, leaves on the right, comes back on the left. With motion off it waits at x."""
-    css = (".%s{animation:%s %ss linear -%ss infinite}@keyframes %s{from{transform:translateX(%spx)}to{transform:translateX(%spx)}}"
-           % (cls, cls, LAP_SECONDS, n((LAP - W + x) * LAP_SECONDS / LAP), cls, n(W - LAP - x), n(W - x)))
-    return group(vehicle, (x, y), cls), css
-
-
 def bus():
     b = [rect(0, 0, 470, 84, TEAL, 14), rect(0, 54, 470, 8, mix(TEAL, NIGHT, 0.35))]
     b.append(rect(12, 9, 384, 42, CREAM, 6))
@@ -183,7 +176,7 @@ def draw():
     out += [rect(20 + i * 104, 634 - 3, 56, 4, mix(NIGHT, CREAM, 0.45)) for i in range(12)]
     css = ""
     for vehicle, x, y, cls in ((auto(), 760, 554, "ride"), (bus(), 48, 537, "route")):
-        drawn, moving = drive(vehicle, x, y, cls)
+        drawn, moving = drive(vehicle, x, y, cls, W, LAP, LAP_SECONDS)
         out.append(drawn)
         css += moving
     css += """
