@@ -107,23 +107,39 @@ def back_street():
     return "".join(out)
 
 
+# Traffic: everything drives at one speed round one loop, so nothing ever overtakes.
+LAP, LAP_SECONDS = 1700, 17
+
+
+def wheel(x, y, r, cls):
+    """The spokes are what make the turning visible."""
+    a, b = r * 0.78, r * 0.55
+    spokes = line("M%s 0H%sM0 %sV%sM%s %sL%s %sM%s %sL%s %s" % tuple(n(v) for v in (
+        -a, a, -a, a, -b, -b, b, b, -b, b, b, -b)), mix(DEEP, CREAM, 0.55), r * 0.14)
+    return group(circle(0, 0, r, DEEP) + spokes + circle(0, 0, r * 0.38, CREAM), (x, y), cls)
+
+
+def drive(vehicle, x, y, cls):
+    """Starts at x, leaves on the right, comes back on the left. With motion off it waits at x."""
+    css = (".%s{animation:%s %ss linear -%ss infinite}@keyframes %s{from{transform:translateX(%spx)}to{transform:translateX(%spx)}}"
+           % (cls, cls, LAP_SECONDS, n((LAP - W + x) * LAP_SECONDS / LAP), cls, n(W - LAP - x), n(W - x)))
+    return group(vehicle, (x, y), cls), css
+
+
 def bus():
-    """Parked at the stop, so the words are always there to read."""
-    wheel = circle(0, 0, 17, DEEP) + circle(0, 0, 7, CREAM)
     b = [rect(0, 0, 470, 84, TEAL, 14), rect(0, 54, 470, 8, mix(TEAL, NIGHT, 0.35))]
     b.append(rect(12, 9, 384, 42, CREAM, 6))
     b.append(text("Open to SWE and AI engineering roles", 204, 38, 24, NIGHT, anchor="m", fit=364))
     b.append(rect(408, 9, 50, 36, mix(CREAM, TEAL, 0.25), 6) + circle(433, 30, 9, SKIN) + rect(422, 38, 22, 8, TOMATO, 3))
     b.append(circle(461, 66, 5, MARIGOLD) + rect(4, 62, 7, 9, TOMATO, 2))
-    return "".join(b) + group(wheel, (88, 84)) + group(wheel, (374, 84))
+    return group("".join(b), None, "bump") + wheel(88, 84, 17, "spin") + wheel(374, 84, 17, "spin")
 
 
 def auto():
     """An auto-rickshaw in green and yellow."""
     return (poly([(6, 22), (16, 2), (74, 0), (92, 26)], MARIGOLD) + rect(0, 24, 100, 30, "#1E7F4F", 8)
             + rect(20, 8, 22, 18, NIGHT, 2) + rect(48, 8, 28, 18, mix(CREAM, TEAL, 0.25), 2) + circle(60, 18, 7, SKIN)
-            + circle(97, 40, 4, CREAM) + circle(22, 56, 11, DEEP) + circle(22, 56, 4, CREAM)
-            + circle(82, 56, 11, DEEP) + circle(82, 56, 4, CREAM))
+            + circle(97, 40, 4, CREAM) + wheel(22, 56, 11, "spin2") + wheel(82, 56, 11, "spin2"))
 
 
 def draw():
@@ -165,16 +181,19 @@ def draw():
 
     out.append(rect(0, GROUND, W, H - GROUND, NIGHT) + rect(0, GROUND, W, 9, mix(NIGHT, CREAM, 0.3)))
     out += [rect(20 + i * 104, 634 - 3, 56, 4, mix(NIGHT, CREAM, 0.45)) for i in range(12)]
-    out.append(group(auto(), (760, 554), "ride"))
-    out.append(group(bus(), (48, 537)))
-    css = """
+    css = ""
+    for vehicle, x, y, cls in ((auto(), 760, 554, "ride"), (bus(), 48, 537, "route")):
+        drawn, moving = drive(vehicle, x, y, cls)
+        out.append(drawn)
+        css += moving
+    css += """
     .w1{animation:w 5s steps(1) infinite}.w2{animation:w 7s steps(1) 2s infinite}
     @keyframes w{0%,70%{opacity:1}71%,92%{opacity:.15}93%{opacity:1}}
     .sway{animation:s 6s ease-in-out infinite}@keyframes s{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
     .drift{animation:d 8s ease-in-out infinite}.drift2{animation:d 10s ease-in-out -3s infinite}
     @keyframes d{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,12px)}}
-    .ride{animation:r 14s linear infinite}
-    @keyframes r{0%{transform:translateX(0)}35%{transform:translateX(480px)}35.01%{transform:translateX(-900px)}100%{transform:translateX(0)}}
+    .spin{animation:sp 1.07s linear infinite}.spin2{animation:sp .69s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+    .bump{animation:b .8s ease-in-out infinite}@keyframes b{0%,100%{transform:none}50%{transform:translateY(-2px)}}
     """
     return save("banner", W, H, "".join(out), css, "Ankit Basu, spelled out in tower blocks at sunset, with BYTE the "
                 "pixel robot flying a kite from a rooftop. A bus reads: open to SWE and AI engineering roles.", TOMATO)
